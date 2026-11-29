@@ -1,0 +1,46 @@
+=== PHASE2F_START ===  
+phase2f_start
+wrote=environment.json
+wrote=validation_selection.json
+wrote=dataset_hashes.json
+wrote=network_projection_audit.json
+wrote=perturbation_fraction_explanation.json
+wrote=radio_clean_equivalence.json
+wrote=radio_descriptor.json
+wrote=multimodal_clean_equivalence.json
+wrote=multimodal_descriptor.json
+wrote=c12_alignment_audit.json
+wrote=checkpoint_hashes.json
+wrote=phase2f_summary.json
+network_projection_status=FAILED
+perturbation_fraction_status=VERIFIED
+radio_clean_status=VERIFIED WITH LIMITATIONS
+radio_max_probability_difference=2.220446049250313e-16
+multimodal_clean_status=VERIFIED WITH LIMITATIONS
+multimodal_max_probability_difference=4.336808689942018e-19
+c12_alignment_status=VERIFIED WITH LIMITATIONS
+phase2f_complete
+EXIT_CODE=0  
+=== RETRY_PROJECTION_AUDIT ===  
+phase2f_start
+wrote=environment.json
+wrote=validation_selection.json
+wrote=dataset_hashes.json
+wrote=network_projection_audit.json
+wrote=perturbation_fraction_explanation.json
+wrote=radio_clean_equivalence.json
+wrote=radio_descriptor.json
+wrote=multimodal_clean_equivalence.json
+wrote=multimodal_descriptor.json
+wrote=c12_alignment_audit.json
+wrote=checkpoint_hashes.json
+wrote=phase2f_summary.json
+network_projection_status=VERIFIED WITH LIMITATIONS
+perturbation_fraction_status=VERIFIED
+radio_clean_status=VERIFIED WITH LIMITATIONS
+radio_max_probability_difference=2.220446049250313e-16
+multimodal_clean_status=VERIFIED WITH LIMITATIONS
+multimodal_max_probability_difference=4.336808689942018e-19
+c12_alignment_status=VERIFIED WITH LIMITATIONS
+phase2f_complete
+EXIT_CODE=0  

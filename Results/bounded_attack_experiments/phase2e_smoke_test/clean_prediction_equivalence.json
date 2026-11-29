@@ -1,0 +1,25 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "pass": true,
+  "partition": "validation",
+  "saved_validation_reference_predictions_available": false,
+  "reference_source": "in-session dl_comparison_models.predict_proba on validation raw rows",
+  "reference_prediction_api": "dl_comparison_models.predict_proba",
+  "evaluator_prediction_api": "dl_comparison_models.predict_logits + sigmoid",
+  "threshold": 0.5,
+  "sample_count": 635,
+  "max_absolute_probability_difference": 2.220446049250313e-16,
+  "exact_probability_agreement": false,
+  "exact_class_agreement": 1.0,
+  "threshold_decision_agreement": 1.0,
+  "checks": {
+    "sample_ids_match": true,
+    "row_index_match": true,
+    "probability_shape_match": true,
+    "max_probability_difference_le_1e_6": true,
+    "exact_class_agreement": true,
+    "threshold_decision_agreement": true,
+    "checkpoint_descriptor_validated": true
+  },
+  "limitation": "No saved validation reference prediction file exists; the reference was generated in-session from the existing production API."
+}

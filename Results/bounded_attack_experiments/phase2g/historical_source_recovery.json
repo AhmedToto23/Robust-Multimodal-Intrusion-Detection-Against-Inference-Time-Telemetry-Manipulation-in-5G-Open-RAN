@@ -1,0 +1,43 @@
+{
+  "status": "UNVERIFIED",
+  "task": "Phase 2G historical source recovery",
+  "target": "Results/bounded_attack_experiments/tests/test_phase2d_remediation.py",
+  "recorded_original_sha256": "f25d78e23b1a542877578a9763d562177c677daa6f50e48c20ef8d649d8e82ad",
+  "current_validation_safe_sha256": "4bcc0884bfaf6ecff2cdaeae95db9ac00ebc5e204f95f2af71e96977e271b3c5",
+  "recovery_attempts": {
+    "git_history_all_refs": {
+      "command": "git log --all --oneline -- \"Results/bounded_attack_experiments/tests/test_phase2d_remediation.py\"",
+      "result": "no commits",
+      "recovered": false
+    },
+    "git_reflog_all": {
+      "command": "git reflog --all --oneline",
+      "result": "only branch/commit/checkout records; no file contents",
+      "recovered": false
+    },
+    "git_stash": {
+      "command": "git stash list",
+      "result": "empty",
+      "recovered": false
+    },
+    "filesystem_glob": {
+      "command": "glob **/test_phase2d_remediation.py",
+      "result": "only the current validation-safe source file was found",
+      "recovered": false
+    },
+    "content_hash_search": {
+      "target": "f25d78e23b1a542877578a9763d562177c677daa6f50e48c20ef8d649d8e82ad",
+      "result": "only manifest/report references; no source copy",
+      "recovered": false
+    }
+  },
+  "original_preserved": false,
+  "fabricated_or_reconstructed": false,
+  "validation_safe_copy": {
+    "path": "Results/bounded_attack_experiments/phase2g/historical_archive/test_phase2d_remediation_phase2f_validation_safe.py",
+    "sha256": "4bcc0884bfaf6ecff2cdaeae95db9ac00ebc5e204f95f2af71e96977e271b3c5",
+    "match_to_current": true
+  },
+  "historical_manifests_or_logs_rewritten": false,
+  "conclusion": "The exact original Phase 2D test source is not recoverable from recorded Git history or preserved artifacts. Historical source recovery is UNVERIFIED. No reconstruction was attempted."
+}

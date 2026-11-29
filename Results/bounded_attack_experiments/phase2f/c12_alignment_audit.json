@@ -1,0 +1,132 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "partition": "validation",
+  "attack_executed": false,
+  "network_sample_count": 635,
+  "radio_sample_count": 635,
+  "paired_sample_count": 635,
+  "no_sample_drop": true,
+  "no_reorder": true,
+  "validation_status": {
+    "checks": {
+      "unique_ids": true,
+      "cross_block_ids_disjoint": true,
+      "positive_sample_counts": true,
+      "multimodal_lengths_match": true,
+      "paired_ids_present_when_needed": true,
+      "paired_ids_match": true,
+      "independent_mapping_evidence_present": true,
+      "network_scenario_ids_verified": true,
+      "radio_scenario_ids_verified": true,
+      "network_order_ids_verified": true,
+      "radio_order_ids_verified": true,
+      "radio_mapping_flag_verified": true,
+      "scenario_ids_agree": true,
+      "within_scenario_relative_order_consistent": true,
+      "ordering_metadata_present": true,
+      "production_alignment_evidence_verified": true,
+      "multimodal_alignment_applicable": true,
+      "within_scenario_order_consistent": true,
+      "ok": true
+    },
+    "unverified": [],
+    "not_applicable": [],
+    "evidence": {
+      "network_scenario_source": "scenario_ids",
+      "network_order_source": "row_index",
+      "radio_scenario_source": "radio_records.scenario",
+      "radio_order_source": "radio_records.timestamp_s",
+      "radio_record_rows": 7490,
+      "production_alignment": {
+        "ok": true,
+        "aligned_one_to_one": true,
+        "status": "VERIFIED",
+        "checks": {
+          "rows_positive": true,
+          "window_id_unique": true,
+          "radio_window_id_unique": true,
+          "mapping_columns_non_null": true,
+          "normalized_scenarios_agree": true,
+          "radio_window_ids_parse": true,
+          "radio_prefix_agrees": true,
+          "radio_timestamp_agrees": true,
+          "selected_radio_ids_present": true
+        },
+        "source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Multimodal Datasets\\multimodal_dataset_v2.csv",
+        "sha256": "47b867bcec55615442d37d7d00d1f71d8f51e65949d54b76ecfbaacceb8dd7f5",
+        "row_count": 4139,
+        "selected_radio_id_count": 635,
+        "join_rule": "one-to-one on normalized scenario and timestamp_s as implemented in multimodal_alignment_v2.py"
+      },
+      "paired_ids_supplied_only": false,
+      "scenario_counts": {
+        "DDOSICMP2": 108,
+        "TCP1": 124,
+        "UDP1": 121,
+        "BENIGN3": 177,
+        "PORTSCAN2": 4,
+        "DDOSSYN1": 101
+      }
+    },
+    "unique_ids": true,
+    "cross_block_ids_disjoint": true,
+    "positive_sample_counts": true,
+    "multimodal_lengths_match": true,
+    "paired_ids_present_when_needed": true,
+    "paired_ids_match": true,
+    "independent_mapping_evidence_present": true,
+    "network_scenario_ids_verified": true,
+    "radio_scenario_ids_verified": true,
+    "network_order_ids_verified": true,
+    "radio_order_ids_verified": true,
+    "radio_mapping_flag_verified": true,
+    "scenario_ids_agree": true,
+    "within_scenario_relative_order_consistent": true,
+    "ordering_metadata_present": true,
+    "production_alignment_evidence_verified": true,
+    "multimodal_alignment_applicable": true,
+    "within_scenario_order_consistent": true,
+    "ok": true
+  },
+  "builder_alignment_metadata": {
+    "ok": true,
+    "aligned_one_to_one": true,
+    "status": "VERIFIED",
+    "checks": {
+      "rows_positive": true,
+      "window_id_unique": true,
+      "radio_window_id_unique": true,
+      "mapping_columns_non_null": true,
+      "normalized_scenarios_agree": true,
+      "radio_window_ids_parse": true,
+      "radio_prefix_agrees": true,
+      "radio_timestamp_agrees": true,
+      "selected_radio_ids_present": true
+    },
+    "source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Multimodal Datasets\\multimodal_dataset_v2.csv",
+    "sha256": "47b867bcec55615442d37d7d00d1f71d8f51e65949d54b76ecfbaacceb8dd7f5",
+    "row_count": 4139,
+    "selected_radio_id_count": 635,
+    "join_rule": "one-to-one on normalized scenario and timestamp_s as implemented in multimodal_alignment_v2.py"
+  },
+  "radio_mapping_validation": {
+    "status": "VERIFIED",
+    "checks": {
+      "targets_nonempty": true,
+      "required_columns": true,
+      "unique_targets": true,
+      "targets_present": true,
+      "window_ids_parse": true,
+      "scenario_timestamp_consistent": true
+    },
+    "errors": [],
+    "metadata": {
+      "target_count": 635,
+      "available_window_count": 4590,
+      "missing_window_ids": [],
+      "mapping_verified": true
+    },
+    "ok": true
+  },
+  "limitation": "Validation-only pre-execution alignment audit; no C12 attack execution was performed."
+}

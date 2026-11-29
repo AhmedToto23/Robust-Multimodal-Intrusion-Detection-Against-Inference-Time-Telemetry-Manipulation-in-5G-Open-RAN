@@ -1,0 +1,129 @@
+{
+  "case": {
+    "architecture": "mlp",
+    "modality": "network",
+    "model_seed": 101,
+    "condition": "network:network",
+    "config_id": "C01",
+    "severity_id": "s10",
+    "realization_id": "r01",
+    "master_seed": 20260,
+    "execution_id": "C01__network_network__s10__r01__mlp__network__101",
+    "evaluation_id": "C01__network_network__s10__r01__mlp__network__101",
+    "target_block": "network",
+    "test_only_master_seed": false
+  },
+  "checkpoint_descriptor": {
+    "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_mlp.pt",
+    "modality": "network",
+    "architecture": "mlp",
+    "feature_names": [
+      "pkts",
+      "bytes",
+      "mean_len",
+      "std_len",
+      "min_len",
+      "max_len",
+      "burst_cv",
+      "tcp_frac",
+      "udp_frac",
+      "icmp_frac",
+      "other_frac",
+      "gtp_frac",
+      "syn_frac",
+      "synack_frac",
+      "rst_frac",
+      "fin_frac",
+      "ackonly_frac",
+      "tcp_payload_mean",
+      "udp_len_mean",
+      "n_src",
+      "n_dst",
+      "n_sport",
+      "n_dport",
+      "ent_src",
+      "ent_dst",
+      "ent_dport",
+      "top_src_share",
+      "top_dst_share",
+      "top_dport_share"
+    ],
+    "feature_count": 29,
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "model_run_count": 5
+  },
+  "checkpoint_sha256": "cc736ce0eecb4375ef2b1ac8c129a48d42d12fd6b7c95227150766fc3590af8a",
+  "evaluator_metadata": {
+    "status": "REAL_EVALUATOR_READY",
+    "checkpoint_loading_performed": true,
+    "loaded_checkpoints": {
+      "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_mlp.pt": {
+        "sha256": "cc736ce0eecb4375ef2b1ac8c129a48d42d12fd6b7c95227150766fc3590af8a",
+        "modality": "network",
+        "architecture": "mlp",
+        "seeds": [
+          101,
+          202,
+          303,
+          404,
+          505
+        ],
+        "source": "dl_comparison_models.load_checkpoint"
+      }
+    },
+    "prediction_api": "dl_comparison_models.predict_logits + sigmoid",
+    "input_representation": "standardized_model_space_float32",
+    "probability_order": [
+      "class_0",
+      "class_1_attack"
+    ],
+    "device": "cpu",
+    "validation_level": "requested checkpoint only; static inventory and live descriptor validation"
+  },
+  "last_prediction_record": {
+    "case": {
+      "architecture": "mlp",
+      "modality": "network",
+      "model_seed": 101,
+      "condition": "network:network",
+      "config_id": "C01",
+      "severity_id": "s10",
+      "realization_id": "r01",
+      "master_seed": 20260,
+      "execution_id": "C01__network_network__s10__r01__mlp__network__101",
+      "evaluation_id": "C01__network_network__s10__r01__mlp__network__101",
+      "target_block": "network",
+      "test_only_master_seed": false
+    },
+    "checkpoint_path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_mlp.pt",
+    "checkpoint_sha256": "cc736ce0eecb4375ef2b1ac8c129a48d42d12fd6b7c95227150766fc3590af8a",
+    "prediction_api": "dl_comparison_models.predict_logits + sigmoid",
+    "input_representation": "standardized_model_space_float32",
+    "probability_order": [
+      "class_0",
+      "class_1_attack"
+    ],
+    "threshold": 0.5,
+    "positive_class": 1,
+    "input_shape": [
+      635,
+      29
+    ],
+    "output_shape": [
+      635,
+      2
+    ]
+  },
+  "static_inventory_sha256": {
+    "configuration": "9dfe78c62f05616d80d46d9facbf0da799dc8e0d2e3610ad47ded801cd135b43",
+    "preprocessing": "7b3ab96baa52d252b0fa518d90dcf5ef731f4b7648f1ee04cc8e2df39e3944c8",
+    "model_source": "14d7ce53a0c1d7933cde93a0346a05e9ac43a8de10fbdecf83f40905a96d6597"
+  },
+  "static_validation_level": "static artifact and source inspection only; checkpoint tensors were not loaded"
+}

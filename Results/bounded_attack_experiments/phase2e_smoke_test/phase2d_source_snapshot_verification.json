@@ -1,0 +1,343 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "historical_manifest": {
+    "path": "Results/bounded_attack_experiments/PHASE2D_SOURCE_MANIFEST.csv",
+    "sha256_before": "3ef1738e35565aa020a11df429a488b3624c7177714ffa0eea6ec1f1e7945aaa",
+    "sha256_after": "3ef1738e35565aa020a11df429a488b3624c7177714ffa0eea6ec1f1e7945aaa",
+    "unchanged": true,
+    "row_count": 22
+  },
+  "hash_verification": [
+    {
+      "path": "Results/bounded_attack_experiments/feature_semantics.py",
+      "expected_sha256": "ad5e127d306e762224730810cc820d0ece00dcb049f592c7a13c0bbc69cb3ace",
+      "actual_sha256": "ad5e127d306e762224730810cc820d0ece00dcb049f592c7a13c0bbc69cb3ace",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/bounded_attack_experiments/production_attack_adapter.py",
+      "expected_sha256": "5392c11985b8666dfa96493c24c26d86f50c0c97fbc37fcdbf7722ed355ab581",
+      "actual_sha256": "5392c11985b8666dfa96493c24c26d86f50c0c97fbc37fcdbf7722ed355ab581",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/bounded_attack_experiments/attack_executors.py",
+      "expected_sha256": "2e4d126c555728d6fb7f2c50cca1af1995fd81ff56cec4ad745bfb915a11647e",
+      "actual_sha256": "2e4d126c555728d6fb7f2c50cca1af1995fd81ff56cec4ad745bfb915a11647e",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/bounded_attack_experiments/perturbations.py",
+      "expected_sha256": "302be5d09ec582f292f6550d7c317582fe1db65b1c0e2f9de5f6b6ac1cda9843",
+      "actual_sha256": "302be5d09ec582f292f6550d7c317582fe1db65b1c0e2f9de5f6b6ac1cda9843",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/bounded_attack_experiments/phase2b_config.py",
+      "expected_sha256": "0649321acff74cb5611b746514bd59a875e01fc29bd0635edfee1a99300eda5b",
+      "actual_sha256": "0649321acff74cb5611b746514bd59a875e01fc29bd0635edfee1a99300eda5b",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/bounded_attack_experiments/evaluator_interface.py",
+      "expected_sha256": "eced580b1064899178029dc610bc1415a17e12f1a746de491a14e03cc0d311b3",
+      "actual_sha256": "eced580b1064899178029dc610bc1415a17e12f1a746de491a14e03cc0d311b3",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_phase2d_remediation.py",
+      "expected_sha256": "f25d78e23b1a542877578a9763d562177c677daa6f50e48c20ef8d649d8e82ad",
+      "actual_sha256": "f25d78e23b1a542877578a9763d562177c677daa6f50e48c20ef8d649d8e82ad",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/bounded_attack_experiments/logs/phase2d_tests.log",
+      "expected_sha256": "a32ddf8f7312bad3efa41fedc90937959ef82ce4529b83518dd08bffec0c7a5e",
+      "actual_sha256": "a32ddf8f7312bad3efa41fedc90937959ef82ce4529b83518dd08bffec0c7a5e",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Radio Dataset/radio_preprocessing_v2.py",
+      "expected_sha256": "ba2cb2e3d2da5d106769c0b544145bf30ce829594bbadbf7291d92830e116674",
+      "actual_sha256": "ba2cb2e3d2da5d106769c0b544145bf30ce829594bbadbf7291d92830e116674",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Radio Dataset/radio_clean.csv",
+      "expected_sha256": "14b277ce8225c5098c442c7435987de5a6b48ba4b2472772bfd78fe28684a78b",
+      "actual_sha256": "14b277ce8225c5098c442c7435987de5a6b48ba4b2472772bfd78fe28684a78b",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Radio Dataset/radio_window_features_v2.csv",
+      "expected_sha256": "34e688c5d42a45c60872dd16fd66804ef2438e9762802cb0b58595a841cc0add",
+      "actual_sha256": "34e688c5d42a45c60872dd16fd66804ef2438e9762802cb0b58595a841cc0add",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Radio Dataset/radio_feature_columns_v2.json",
+      "expected_sha256": "fa624b6c97055b16dbeed67316144b6c6672b3bc182ead3debb59a7fd80a6bfb",
+      "actual_sha256": "fa624b6c97055b16dbeed67316144b6c6672b3bc182ead3debb59a7fd80a6bfb",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Multimodal Datasets/multimodal_dataset_v2.csv",
+      "expected_sha256": "47b867bcec55615442d37d7d00d1f71d8f51e65949d54b76ecfbaacceb8dd7f5",
+      "actual_sha256": "47b867bcec55615442d37d7d00d1f71d8f51e65949d54b76ecfbaacceb8dd7f5",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Multimodal Datasets/multimodal_alignment_v2.py",
+      "expected_sha256": "2eeba3761e5a95269ed3f242bba8057ef4e3ebabf0a90bb6565f83fc4ab1f78b",
+      "actual_sha256": "2eeba3761e5a95269ed3f242bba8057ef4e3ebabf0a90bb6565f83fc4ab1f78b",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/split_manifest.csv",
+      "expected_sha256": "e9090530e0ee8b753402d58d9829e662edafed307535d03f2deed7be25454c9e",
+      "actual_sha256": "e9090530e0ee8b753402d58d9829e662edafed307535d03f2deed7be25454c9e",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Network Dataset/network_feature_columns.json",
+      "expected_sha256": "56adc71c635e5acdba4d04e2d6e15cb63bb4bebf8143e47141bf332b11fd6e1d",
+      "actual_sha256": "56adc71c635e5acdba4d04e2d6e15cb63bb4bebf8143e47141bf332b11fd6e1d",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+      "expected_sha256": "7b3ab96baa52d252b0fa518d90dcf5ef731f4b7648f1ee04cc8e2df39e3944c8",
+      "actual_sha256": "7b3ab96baa52d252b0fa518d90dcf5ef731f4b7648f1ee04cc8e2df39e3944c8",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/deep_learning_comparison/configuration_used.json",
+      "expected_sha256": "9dfe78c62f05616d80d46d9facbf0da799dc8e0d2e3610ad47ded801cd135b43",
+      "actual_sha256": "9dfe78c62f05616d80d46d9facbf0da799dc8e0d2e3610ad47ded801cd135b43",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Models/deep_learning/comparison/dl_comparison_models.py",
+      "expected_sha256": "14d7ce53a0c1d7933cde93a0346a05e9ac43a8de10fbdecf83f40905a96d6597",
+      "actual_sha256": "14d7ce53a0c1d7933cde93a0346a05e9ac43a8de10fbdecf83f40905a96d6597",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "05_deep_learning_comparison.ipynb",
+      "expected_sha256": "a69b317a0c6d917ae5e7f77870840993f53d0ca35533638c6c31cfe36e913747",
+      "actual_sha256": "a69b317a0c6d917ae5e7f77870840993f53d0ca35533638c6c31cfe36e913747",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "04_baseline_models.ipynb",
+      "expected_sha256": "89c93a15c65da8a2fbbb78998629daa972f070375aee658f794967b95ac6667b",
+      "actual_sha256": "89c93a15c65da8a2fbbb78998629daa972f070375aee658f794967b95ac6667b",
+      "match": true,
+      "exists": true
+    },
+    {
+      "path": "Results/bounded_attack_experiments/PHASE2C_PRODUCTION_PREFLIGHT_REPORT.md",
+      "expected_sha256": "1b24d96998eebcc5d5fdf4714370031850de2dfea18275d25fc6c74715e9d641",
+      "actual_sha256": "1b24d96998eebcc5d5fdf4714370031850de2dfea18275d25fc6c74715e9d641",
+      "match": true,
+      "exists": true
+    }
+  ],
+  "test_log_hash_verification": {
+    "expected_sha256": "a32ddf8f7312bad3efa41fedc90937959ef82ce4529b83518dd08bffec0c7a5e",
+    "actual_sha256": "a32ddf8f7312bad3efa41fedc90937959ef82ce4529b83518dd08bffec0c7a5e",
+    "match": true
+  },
+  "coverage": {
+    "relevant_imported_modules": {
+      "required": [
+        "Results/bounded_attack_experiments/attack_executors.py",
+        "Results/bounded_attack_experiments/attack_rng.py",
+        "Results/bounded_attack_experiments/evaluation_harness.py",
+        "Results/bounded_attack_experiments/evaluator_interface.py",
+        "Results/bounded_attack_experiments/feature_semantics.py",
+        "Results/bounded_attack_experiments/perturbations.py",
+        "Results/bounded_attack_experiments/phase2b_config.py",
+        "Results/bounded_attack_experiments/preprocessing.py",
+        "Results/bounded_attack_experiments/production_attack_adapter.py",
+        "Results/bounded_attack_experiments/production_data_validation.py",
+        "Models/deep_learning/comparison/dl_comparison_models.py"
+      ],
+      "covered": [
+        "Results/bounded_attack_experiments/attack_executors.py",
+        "Results/bounded_attack_experiments/evaluator_interface.py",
+        "Results/bounded_attack_experiments/feature_semantics.py",
+        "Results/bounded_attack_experiments/perturbations.py",
+        "Results/bounded_attack_experiments/phase2b_config.py",
+        "Results/bounded_attack_experiments/production_attack_adapter.py",
+        "Models/deep_learning/comparison/dl_comparison_models.py"
+      ],
+      "missing": [
+        "Results/bounded_attack_experiments/attack_rng.py",
+        "Results/bounded_attack_experiments/evaluation_harness.py",
+        "Results/bounded_attack_experiments/preprocessing.py",
+        "Results/bounded_attack_experiments/production_data_validation.py"
+      ],
+      "complete": false
+    },
+    "test_modules": {
+      "required": [
+        "Results/bounded_attack_experiments/tests/test_attack_rng.py",
+        "Results/bounded_attack_experiments/tests/test_evaluation_harness.py",
+        "Results/bounded_attack_experiments/tests/test_evaluator_interface.py",
+        "Results/bounded_attack_experiments/tests/test_feature_constraints.py",
+        "Results/bounded_attack_experiments/tests/test_output_pipeline.py",
+        "Results/bounded_attack_experiments/tests/test_perturbations.py",
+        "Results/bounded_attack_experiments/tests/test_phase2b3_remediation.py",
+        "Results/bounded_attack_experiments/tests/test_phase2b_config.py",
+        "Results/bounded_attack_experiments/tests/test_phase2b_executors.py",
+        "Results/bounded_attack_experiments/tests/test_phase2d_remediation.py",
+        "Results/bounded_attack_experiments/tests/test_production_data_validation.py"
+      ],
+      "covered": [
+        "Results/bounded_attack_experiments/tests/test_phase2d_remediation.py"
+      ],
+      "missing": [
+        "Results/bounded_attack_experiments/tests/test_attack_rng.py",
+        "Results/bounded_attack_experiments/tests/test_evaluation_harness.py",
+        "Results/bounded_attack_experiments/tests/test_evaluator_interface.py",
+        "Results/bounded_attack_experiments/tests/test_feature_constraints.py",
+        "Results/bounded_attack_experiments/tests/test_output_pipeline.py",
+        "Results/bounded_attack_experiments/tests/test_perturbations.py",
+        "Results/bounded_attack_experiments/tests/test_phase2b3_remediation.py",
+        "Results/bounded_attack_experiments/tests/test_phase2b_config.py",
+        "Results/bounded_attack_experiments/tests/test_phase2b_executors.py",
+        "Results/bounded_attack_experiments/tests/test_production_data_validation.py"
+      ],
+      "complete": false
+    },
+    "configuration_preprocessing_registry": {
+      "required": [
+        "Results/bounded_attack_experiments/DESIGN_SPECIFICATION.md",
+        "Results/bounded_attack_experiments/feature_constraints.json",
+        "Results/deep_learning_comparison/configuration_used.json",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Network Dataset/network_feature_columns.json",
+        "Radio Dataset/radio_feature_columns_v2.json",
+        "Results/split_manifest.csv"
+      ],
+      "covered": [
+        "Results/deep_learning_comparison/configuration_used.json",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Network Dataset/network_feature_columns.json",
+        "Radio Dataset/radio_feature_columns_v2.json",
+        "Results/split_manifest.csv"
+      ],
+      "missing": [
+        "Results/bounded_attack_experiments/DESIGN_SPECIFICATION.md",
+        "Results/bounded_attack_experiments/feature_constraints.json"
+      ],
+      "complete": false
+    }
+  },
+  "supplemental_manifest": [
+    {
+      "path": "Results/bounded_attack_experiments/DESIGN_SPECIFICATION.md",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "56c6eeab9b6dc360ea71fe5d7337ff56c69e5b0f41339e93a24de83bbd4be7bc"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/attack_rng.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "85a58624e95f7425b96a7dfb66d4da73ce04b6e220d73e2b7c9336edb017fe28"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/evaluation_harness.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "67f9926db97b167d99e7bb73290fc6e63795891cb5d91ed3d4b043a3c1cbbf1a"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/feature_constraints.json",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "45964cd8f7de3c407cf390528fc12a9a4ba5243e25f027e856d59e7c18781a25"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/preprocessing.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "c23bbad6e6c118f42ed3fca58511c563eba1e3bb371bd0988c3d404731a67506"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/production_data_validation.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "a6a9fdb679f57aa2c4dfdb38570f5c05da24d12aebe89f1dcd1f9fdd8f5a630b"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_attack_rng.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "48c0424128ecf62ad21d00b67bcd85fa11834d75808f7fd88b741e384ce5e504"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_evaluation_harness.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "2cfd45c169ad322791c26faac7facb8fc73da6e4bcfcc4ae283b507e8ec0cb2c"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_evaluator_interface.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "f3f14b0459f90e3773cbf0d5a25ee97ec49a5c662a35eb865f54f37d5dbb1cde"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_feature_constraints.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "4c49b18809ab196eba98d8b67b744766e90c485f2666358a5397f0d05a3afc4f"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_output_pipeline.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "799cf311088e4388f11289fd60a021ee03708254006bf90f20b5f33e668e68df"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_perturbations.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "65d6273e8d2967510edc90a762fc212721f7d47b517633ab5708d169ae2abbcf"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_phase2b3_remediation.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "5546e7f2ef9b5b710ee6751131798a88632e37345f52c87b499d6a60802d3a38"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_phase2b_config.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "537524379331b289c6a957095df37b323ed9057962688119bb04f88f84c320f2"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_phase2b_executors.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "71114e25e0af261202190ec429b719914ea02ce2ddbf74df21351bfdb3b87d3f"
+    },
+    {
+      "path": "Results/bounded_attack_experiments/tests/test_production_data_validation.py",
+      "role": "Phase 2E supplemental source coverage",
+      "sha256": "4fc8d69f50be2a9421c52b54224f44758c447094f19e0ceb0b3b786e7deb2503"
+    }
+  ],
+  "discrepancies": [
+    "Phase 2D manifest coverage gaps: ['Results/bounded_attack_experiments/DESIGN_SPECIFICATION.md', 'Results/bounded_attack_experiments/attack_rng.py', 'Results/bounded_attack_experiments/evaluation_harness.py', 'Results/bounded_attack_experiments/feature_constraints.json', 'Results/bounded_attack_experiments/preprocessing.py', 'Results/bounded_attack_experiments/production_data_validation.py', 'Results/bounded_attack_experiments/tests/test_attack_rng.py', 'Results/bounded_attack_experiments/tests/test_evaluation_harness.py', 'Results/bounded_attack_experiments/tests/test_evaluator_interface.py', 'Results/bounded_attack_experiments/tests/test_feature_constraints.py', 'Results/bounded_attack_experiments/tests/test_output_pipeline.py', 'Results/bounded_attack_experiments/tests/test_perturbations.py', 'Results/bounded_attack_experiments/tests/test_phase2b3_remediation.py', 'Results/bounded_attack_experiments/tests/test_phase2b_config.py', 'Results/bounded_attack_experiments/tests/test_phase2b_executors.py', 'Results/bounded_attack_experiments/tests/test_production_data_validation.py']"
+  ]
+}

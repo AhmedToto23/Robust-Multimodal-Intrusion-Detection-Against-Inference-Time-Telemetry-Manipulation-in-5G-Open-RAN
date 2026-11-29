@@ -1,0 +1,37 @@
+{
+  "status": "VERIFIED",
+  "config_id": "C01",
+  "severity_id": "s10",
+  "realization_id": "r01",
+  "requested": 0.5,
+  "recorded_realized": 0.6666666666666666,
+  "eligible_features": [
+    "burst_cv",
+    "tcp_payload_mean",
+    "udp_len_mean"
+  ],
+  "eligible_feature_count": 3,
+  "selection_count_formula": "max(1, ceil(requested_fraction * eligible_feature_count))",
+  "selection_count": 2,
+  "recomputed_realized": 0.6666666666666666,
+  "denominator": "eligible configured features for the attack family, not records, not all 29 Network features, and not modified record-feature pairs",
+  "selected_features_recorded": {
+    "network_feature_subset": {
+      "requested": 0.5,
+      "realized": 0.6666666666666666
+    }
+  },
+  "recorded_selected_features": [
+    "burst_cv",
+    "udp_len_mean"
+  ],
+  "modified_record_count": 635,
+  "checks": {
+    "requested_preserved": true,
+    "realized_preserved": true,
+    "recomputed_realized_matches": true,
+    "selected_feature_count_matches": true,
+    "fraction_scope_present": true
+  },
+  "algorithm_changed": false
+}

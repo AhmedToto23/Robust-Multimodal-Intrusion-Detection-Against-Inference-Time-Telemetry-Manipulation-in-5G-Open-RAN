@@ -1,0 +1,28 @@
+{
+  "partition": "validation",
+  "architecture": "mlp",
+  "model_seed": 101,
+  "realization_id": "r01",
+  "severity_id_for_clean_cases": "s05",
+  "sample_count": 635,
+  "attacks_executed_in_phase2f": 0,
+  "test_partition_used": false,
+  "full_grid_executed": false,
+  "builder_provenance": {
+    "partition": "validation",
+    "partition_lock": "LOCKED",
+    "split_unlock_attempted": false,
+    "master_seed": 20260,
+    "source_paths": {
+      "split_manifest": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\split_manifest.csv",
+      "multimodal": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Multimodal Datasets\\multimodal_dataset_v2.csv",
+      "radio_records": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Radio Dataset\\radio_clean.csv"
+    },
+    "sha256": {
+      "split_manifest": "e9090530e0ee8b753402d58d9829e662edafed307535d03f2deed7be25454c9e",
+      "multimodal": "47b867bcec55615442d37d7d00d1f71d8f51e65949d54b76ecfbaacceb8dd7f5",
+      "radio_records": "14b277ce8225c5098c442c7435987de5a6b48ba4b2472772bfd78fe28684a78b"
+    },
+    "read_only": true
+  }
+}

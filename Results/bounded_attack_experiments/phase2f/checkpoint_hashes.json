@@ -1,0 +1,25 @@
+{
+  "network": "cc736ce0eecb4375ef2b1ac8c129a48d42d12fd6b7c95227150766fc3590af8a",
+  "radio": "d41cf519d77a7d996b6871c506d96238fba1c902363c90c4866ff848ab5b2312",
+  "multimodal": "d5065c34f975c64e132831af8480b2735bfa68e45982c91dd27d3150c35a9585",
+  "all_checkpoints": {
+    "multimodal_cnn.pt": "08fe2223c9349951f1b0292aeae9dea102c6ff05986affff189747299dcbd3f5",
+    "multimodal_ft_transformer.pt": "efef5872bc6983c592276707793caaf320037e0d6f449c3319ea5cf15cc6b8db",
+    "multimodal_gru.pt": "9205e8ec814011413892029b8aa5cc4ad1ae90b1ba62abbd7a0c13da7db52102",
+    "multimodal_lstm.pt": "fec838480e2a0821236b288a7115ad1a856fa306193ac4b1a741911d0beea45a",
+    "multimodal_mlp.pt": "d5065c34f975c64e132831af8480b2735bfa68e45982c91dd27d3150c35a9585",
+    "multimodal_resmlp.pt": "373e52b99180f40b2a550565af72bbca9767243aabad16bccb97f7fc81616be4",
+    "network_cnn.pt": "12a5c9254d071e947ae6bc25b3ab208fd457c62a39151ad282626b117c7c9c77",
+    "network_ft_transformer.pt": "ec9af3c64f9a252e87778892414b2269cf4225528d3e7d9dc50b4822d84bc4ce",
+    "network_gru.pt": "94af81894f55337b6a5e2c6e020ec8157710943501e9f20e84c6541f4c627580",
+    "network_lstm.pt": "db29245790ad058bb3c9c0206576f0f6e22bf4d452210f1e3d7ade3ecb902c2d",
+    "network_mlp.pt": "cc736ce0eecb4375ef2b1ac8c129a48d42d12fd6b7c95227150766fc3590af8a",
+    "network_resmlp.pt": "104a4f9329968d187b089794ec701b653a778f6bd3e671381a073f55059e5a03",
+    "radio_cnn.pt": "b214259e9e9c605de65ffd05294c6d09fc10be4ff7e02d8b74979f6a3de6acce",
+    "radio_ft_transformer.pt": "79f15643bc614c82b6813e51fa5c26da23112de8ee11676bc556d21fe2899b64",
+    "radio_gru.pt": "5c86a3d7890bacef1deb0500c2f93f093f715f764a4edff37a456ab1ac847fea",
+    "radio_lstm.pt": "939523ec1f0abb179c6a5fa8a175500ded8625fdf41801b16d415bbf34f63fe2",
+    "radio_mlp.pt": "d41cf519d77a7d996b6871c506d96238fba1c902363c90c4866ff848ab5b2312",
+    "radio_resmlp.pt": "bc5e3a5d0cd81050fd6f48818f407bd5192409e6b5e81aad7f923ea5be22916f"
+  }
+}

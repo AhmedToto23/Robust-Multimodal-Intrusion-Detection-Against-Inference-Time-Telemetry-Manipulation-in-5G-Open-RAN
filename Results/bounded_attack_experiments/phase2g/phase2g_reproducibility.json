@@ -1,0 +1,58 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "phase": "Phase 2G final static audit",
+  "scope": "static checks and safe unit tests only; no test partition, inference, checkpoint load, attack execution, retraining, grid run, commit, or push",
+  "git": {
+    "head": "a972bc3f4cf7d2fcaf4524bf6c0c102874d81ca3",
+    "commit_or_push_performed": false,
+    "working_tree": "untracked project result directories; no staged or committed Phase 2G changes"
+  },
+  "environment_command": {
+    "workdir": "Results/bounded_attack_experiments",
+    "command": "python -c \"import importlib.metadata as m, platform, sys; print('python='+platform.python_version()); [print(p+'='+m.version(p)) for p in ['numpy','pandas','torch','scikit-learn','scipy']]\"",
+    "exit_code": 0,
+    "log": "Results/bounded_attack_experiments/phase2g/phase2g_environment.log",
+    "sha256": "ef6d82cafe60187f3b29b09d33f1b2db4e68ae0397738c6ee385bbffe2fb30ccc",
+    "versions": {
+      "python": "3.14.7",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "torch": "2.15.0+cpu",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "static_compile_check": {
+    "workdir": "Results/bounded_attack_experiments",
+    "command": "python -m compileall -q .",
+    "exit_code": 0,
+    "log": "Results/bounded_attack_experiments/phase2g/phase2g_compileall.log",
+    "sha256": "47d3011157e9173e60ae3cc91c1970a46f4585a4480587d27424ebb91c0ebacb"
+  },
+  "safe_unit_tests": {
+    "workdir": "Results/bounded_attack_experiments/tests",
+    "command": "python -m unittest -v test_attack_rng test_feature_constraints test_phase2b_config test_evaluator_interface test_perturbations test_output_pipeline.PilotOutputPipelineTests.test_initialize_creates_only_declared_outputs test_output_pipeline.PilotOutputPipelineTests.test_success_rows_provenance_and_resume_are_recorded test_output_pipeline.PilotOutputPipelineTests.test_failure_is_ledgered_and_not_treated_as_complete test_output_pipeline.PilotOutputPipelineTests.test_output_directory_cannot_escape_pilot_results",
+    "exit_code": 0,
+    "tests_run": 46,
+    "result": "OK",
+    "log": "Results/bounded_attack_experiments/phase2g/phase2g_static_tests.log",
+    "sha256": "c378d3b52d52b95dc1ad6d552a64c3e98d5a2318c696ec02462c7d87b0466cdf",
+    "excluded": [
+      "test_phase2d_remediation.py (loads validation production inputs)",
+      "test_production_data_validation.py (validates production datasets and includes attack execution)",
+      "test_phase2b_executors.py (executes attacks on synthetic inputs)",
+      "test_phase2b3_remediation.py (executes attacks and loads frozen preprocessing)",
+      "test_phase2f_evaluator_coverage.py (loads checkpoints/predictions)",
+      "test_output_pipeline.PilotOutputPipelineTests.test_c12_complete_stream_and_bound_provenance_round_trips_through_csv (generates an attack)",
+      "test_evaluation_harness.py tests that call generate_attack"
+    ]
+  },
+  "historical_recovery": {
+    "artifact": "Results/bounded_attack_experiments/phase2g/historical_source_recovery.json",
+    "sha256": "4a658007149c4ca26d3093f30371b5afc3d0b12323062df76c44d70715919ef3",
+    "validation_safe_copy": "Results/bounded_attack_experiments/phase2g/historical_archive/test_phase2d_remediation_phase2f_validation_safe.py",
+    "validation_safe_copy_sha256": "4bcc0884bfaf6ecff2cdaeae95db9ac00ebc5e204f95f2af71e96977e271b3c5"
+  },
+  "log_encoding_note": "Raw logs were captured with PowerShell Tee-Object and converted to UTF-8 text; hashes above are for the converted UTF-8 logs.",
+  "claim_limit": "Static checks and safe unit tests do not prove runtime inference correctness, test-partition readiness, attack efficacy, or full-grid feasibility."
+}

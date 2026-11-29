@@ -1,0 +1,143 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "phase2d_snapshot_status": "VERIFIED WITH LIMITATIONS",
+  "clean_equivalence": {
+    "status": "VERIFIED WITH LIMITATIONS",
+    "pass": true,
+    "partition": "validation",
+    "saved_validation_reference_predictions_available": false,
+    "reference_source": "in-session dl_comparison_models.predict_proba on validation raw rows",
+    "reference_prediction_api": "dl_comparison_models.predict_proba",
+    "evaluator_prediction_api": "dl_comparison_models.predict_logits + sigmoid",
+    "threshold": 0.5,
+    "sample_count": 635,
+    "max_absolute_probability_difference": 2.220446049250313e-16,
+    "exact_probability_agreement": false,
+    "exact_class_agreement": 1.0,
+    "threshold_decision_agreement": 1.0,
+    "checks": {
+      "sample_ids_match": true,
+      "row_index_match": true,
+      "probability_shape_match": true,
+      "max_probability_difference_le_1e_6": true,
+      "exact_class_agreement": true,
+      "threshold_decision_agreement": true,
+      "checkpoint_descriptor_validated": true
+    },
+    "limitation": "No saved validation reference prediction file exists; the reference was generated in-session from the existing production API."
+  },
+  "attack_smoke_executed": true,
+  "attack_smoke_status": "VERIFIED WITH LIMITATIONS",
+  "attack_input_projection": "network-only projection of the validation partition supplied by ProductionAttackInputBuilder; no radio block transformed or evaluated",
+  "paired_sample_order_match": true,
+  "validation_status": {
+    "ok": true,
+    "raw": {
+      "checks": {
+        "blocks_preserved": true,
+        "shapes_preserved": true,
+        "feature_order_preserved": true,
+        "sample_ids_preserved": true,
+        "feature_space_declared": true,
+        "attack_domain_is_raw": true,
+        "no_infinite_values": true,
+        "no_unpermitted_missing_values": true,
+        "integer_semantics": true,
+        "untouched_cells_preserved": true,
+        "pusch_saturation_not_introduced": true,
+        "network_relationships": true,
+        "radio_stat_ordering": true,
+        "network_raw_roundtrip": true,
+        "ok": true
+      },
+      "roundtrips": {
+        "network": {
+          "block": "network",
+          "input_space": "raw",
+          "max_roundtrip_error": 8.684216481924523e-05,
+          "max_absolute_roundtrip_error": 0.17452172376215458,
+          "roundtrip_ok": true,
+          "roundtrip_tolerance": 0.001,
+          "preprocessing_source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json",
+          "preprocessing_transform": "standardisation (ddof=0) after imputation, fitted on training rows only",
+          "imputer": "median, fitted on training rows only",
+          "n_train_rows": 2702
+        }
+      },
+      "ok": true
+    },
+    "model": {
+      "checks": {
+        "blocks_preserved": true,
+        "shapes_preserved": true,
+        "dtype_is_checkpoint_float32": true,
+        "finite_standardized_values": true,
+        "network_model_roundtrip": true,
+        "ok": true
+      },
+      "roundtrips": {
+        "network": {
+          "block": "network",
+          "input_space": "model",
+          "max_roundtrip_error": 0.0,
+          "max_absolute_roundtrip_error": 0.0,
+          "roundtrip_ok": true,
+          "roundtrip_tolerance": 0.001,
+          "preprocessing_source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json",
+          "preprocessing_transform": "standardisation (ddof=0) after imputation, fitted on training rows only",
+          "imputer": "median, fitted on training rows only",
+          "n_train_rows": 2702
+        }
+      },
+      "ok": true
+    }
+  },
+  "metrics": {
+    "partition": "validation",
+    "threshold": 0.5,
+    "clean": {
+      "macro_f1": 0.9883699633699634,
+      "attack_recall": 0.9868995633187773,
+      "benign_fpr": 0.0,
+      "confusion_matrix": {
+        "tn": 177,
+        "fp": 0,
+        "fn": 6,
+        "tp": 452
+      }
+    },
+    "attacked": {
+      "macro_f1": 0.9883699633699634,
+      "attack_recall": 0.9868995633187773,
+      "benign_fpr": 0.0,
+      "confusion_matrix": {
+        "tn": 177,
+        "fp": 0,
+        "fn": 6,
+        "tp": 452
+      }
+    },
+    "difference_attacked_minus_clean": {
+      "macro_f1": 0.0,
+      "attack_recall": 0.0,
+      "benign_fpr": 0.0
+    },
+    "paired_sample_order_match": true,
+    "attack_tuning_performed": false
+  },
+  "case": {
+    "architecture": "mlp",
+    "modality": "network",
+    "model_seed": 101,
+    "condition": "network:network",
+    "config_id": "C01",
+    "severity_id": "s10",
+    "realization_id": "r01",
+    "master_seed": 20260,
+    "execution_id": "C01__network_network__s10__r01__mlp__network__101",
+    "evaluation_id": "C01__network_network__s10__r01__mlp__network__101",
+    "target_block": "network",
+    "test_only_master_seed": false
+  },
+  "go_recommendation": "NO-GO until review; stop condition requires review before test partition or full grid"
+}

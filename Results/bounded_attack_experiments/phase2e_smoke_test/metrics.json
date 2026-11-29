@@ -1,0 +1,33 @@
+{
+  "partition": "validation",
+  "threshold": 0.5,
+  "clean": {
+    "macro_f1": 0.9883699633699634,
+    "attack_recall": 0.9868995633187773,
+    "benign_fpr": 0.0,
+    "confusion_matrix": {
+      "tn": 177,
+      "fp": 0,
+      "fn": 6,
+      "tp": 452
+    }
+  },
+  "attacked": {
+    "macro_f1": 0.9883699633699634,
+    "attack_recall": 0.9868995633187773,
+    "benign_fpr": 0.0,
+    "confusion_matrix": {
+      "tn": 177,
+      "fp": 0,
+      "fn": 6,
+      "tp": 452
+    }
+  },
+  "difference_attacked_minus_clean": {
+    "macro_f1": 0.0,
+    "attack_recall": 0.0,
+    "benign_fpr": 0.0
+  },
+  "paired_sample_order_match": true,
+  "attack_tuning_performed": false
+}

@@ -1,0 +1,167 @@
+{
+  "raw_validation_status": {
+    "checks": {
+      "blocks_preserved": true,
+      "shapes_preserved": true,
+      "feature_order_preserved": true,
+      "sample_ids_preserved": true,
+      "feature_space_declared": true,
+      "attack_domain_is_raw": true,
+      "no_infinite_values": true,
+      "no_unpermitted_missing_values": true,
+      "integer_semantics": true,
+      "untouched_cells_preserved": true,
+      "pusch_saturation_not_introduced": true,
+      "network_relationships": true,
+      "radio_stat_ordering": true,
+      "network_raw_roundtrip": true,
+      "ok": true
+    },
+    "roundtrips": {
+      "network": {
+        "block": "network",
+        "input_space": "raw",
+        "max_roundtrip_error": 8.684216481924523e-05,
+        "max_absolute_roundtrip_error": 0.17452172376215458,
+        "roundtrip_ok": true,
+        "roundtrip_tolerance": 0.001,
+        "preprocessing_source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json",
+        "preprocessing_transform": "standardisation (ddof=0) after imputation, fitted on training rows only",
+        "imputer": "median, fitted on training rows only",
+        "n_train_rows": 2702
+      }
+    },
+    "ok": true
+  },
+  "model_validation_status": {
+    "checks": {
+      "blocks_preserved": true,
+      "shapes_preserved": true,
+      "dtype_is_checkpoint_float32": true,
+      "finite_standardized_values": true,
+      "network_model_roundtrip": true,
+      "ok": true
+    },
+    "roundtrips": {
+      "network": {
+        "block": "network",
+        "input_space": "model",
+        "max_roundtrip_error": 0.0,
+        "max_absolute_roundtrip_error": 0.0,
+        "roundtrip_ok": true,
+        "roundtrip_tolerance": 0.001,
+        "preprocessing_source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json",
+        "preprocessing_transform": "standardisation (ddof=0) after imputation, fitted on training rows only",
+        "imputer": "median, fitted on training rows only",
+        "n_train_rows": 2702
+      }
+    },
+    "ok": true
+  },
+  "validation_status": {
+    "ok": true,
+    "raw": {
+      "checks": {
+        "blocks_preserved": true,
+        "shapes_preserved": true,
+        "feature_order_preserved": true,
+        "sample_ids_preserved": true,
+        "feature_space_declared": true,
+        "attack_domain_is_raw": true,
+        "no_infinite_values": true,
+        "no_unpermitted_missing_values": true,
+        "integer_semantics": true,
+        "untouched_cells_preserved": true,
+        "pusch_saturation_not_introduced": true,
+        "network_relationships": true,
+        "radio_stat_ordering": true,
+        "network_raw_roundtrip": true,
+        "ok": true
+      },
+      "roundtrips": {
+        "network": {
+          "block": "network",
+          "input_space": "raw",
+          "max_roundtrip_error": 8.684216481924523e-05,
+          "max_absolute_roundtrip_error": 0.17452172376215458,
+          "roundtrip_ok": true,
+          "roundtrip_tolerance": 0.001,
+          "preprocessing_source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json",
+          "preprocessing_transform": "standardisation (ddof=0) after imputation, fitted on training rows only",
+          "imputer": "median, fitted on training rows only",
+          "n_train_rows": 2702
+        }
+      },
+      "ok": true
+    },
+    "model": {
+      "checks": {
+        "blocks_preserved": true,
+        "shapes_preserved": true,
+        "dtype_is_checkpoint_float32": true,
+        "finite_standardized_values": true,
+        "network_model_roundtrip": true,
+        "ok": true
+      },
+      "roundtrips": {
+        "network": {
+          "block": "network",
+          "input_space": "model",
+          "max_roundtrip_error": 0.0,
+          "max_absolute_roundtrip_error": 0.0,
+          "roundtrip_ok": true,
+          "roundtrip_tolerance": 0.001,
+          "preprocessing_source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json",
+          "preprocessing_transform": "standardisation (ddof=0) after imputation, fitted on training rows only",
+          "imputer": "median, fitted on training rows only",
+          "n_train_rows": 2702
+        }
+      },
+      "ok": true
+    }
+  },
+  "radio_deduplication": null,
+  "integer_reconstruction": {
+    "source": "caller_supplied_exact_raw_values",
+    "raw_values_source": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Multimodal Datasets\\multimodal_dataset_v2.csv",
+    "integer_semantic_features": [
+      "pkts",
+      "bytes",
+      "n_src",
+      "n_dst",
+      "n_sport",
+      "n_dport"
+    ],
+    "inverse_rounding_safe_features": [
+      "pkts",
+      "min_len",
+      "max_len",
+      "n_src",
+      "n_dst",
+      "n_sport",
+      "n_dport"
+    ],
+    "inverse_rounding_unsafe_features": [
+      "bytes",
+      "mean_len",
+      "std_len",
+      "burst_cv",
+      "tcp_frac",
+      "udp_frac",
+      "icmp_frac",
+      "other_frac",
+      "syn_frac",
+      "synack_frac",
+      "rst_frac",
+      "fin_frac",
+      "ackonly_frac",
+      "top_src_share",
+      "top_dst_share",
+      "top_dport_share"
+    ],
+    "inverse_rounding_applied": false,
+    "status": "VERIFIED",
+    "rationale": "Exact raw feature values were supplied by the production adapter; no inverse rounding was performed."
+  },
+  "multimodal_alignment": null
+}

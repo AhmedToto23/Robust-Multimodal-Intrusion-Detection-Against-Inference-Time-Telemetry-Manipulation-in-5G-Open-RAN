@@ -1,0 +1,88 @@
+snapshot_status=VERIFIED WITH LIMITATIONS
+manifest_rows=22
+hash_mismatches=0
+test_log_hash_match=True
+coverage_gaps=16
+discrepancy=Phase 2D manifest coverage gaps: ['Results/bounded_attack_experiments/DESIGN_SPECIFICATION.md', 'Results/bounded_attack_experiments/attack_rng.py', 'Results/bounded_attack_experiments/evaluation_harness.py', 'Results/bounded_attack_experiments/feature_constraints.json', 'Results/bounded_attack_experiments/preprocessing.py', 'Results/bounded_attack_experiments/production_data_validation.py', 'Results/bounded_attack_experiments/tests/test_attack_rng.py', 'Results/bounded_attack_experiments/tests/test_evaluation_harness.py', 'Results/bounded_attack_experiments/tests/test_evaluator_interface.py', 'Results/bounded_attack_experiments/tests/test_feature_constraints.py', 'Results/bounded_attack_experiments/tests/test_output_pipeline.py', 'Results/bounded_attack_experiments/tests/test_perturbations.py', 'Results/bounded_attack_experiments/tests/test_phase2b3_remediation.py', 'Results/bounded_attack_experiments/tests/test_phase2b_config.py', 'Results/bounded_attack_experiments/tests/test_phase2b_executors.py', 'Results/bounded_attack_experiments/tests/test_production_data_validation.py']
+phase2e_start
+phase2d_snapshot_status=VERIFIED WITH LIMITATIONS
+Traceback (most recent call last):
+  File "D:\ds project\Robust-Multimodal-Intrusion-Detection-Git\Results\bounded_attack_experiments\phase2e_smoke_test\run_phase2e_smoke_test.py", line 392, in <module>
+    main()
+    ~~~~^^
+  File "D:\ds project\Robust-Multimodal-Intrusion-Detection-Git\Results\bounded_attack_experiments\phase2e_smoke_test\run_phase2e_smoke_test.py", line 88, in main
+    case = EvaluationCase(
+           ^^^^^^^^^^^^^^
+NameError: name 'EvaluationCase' is not defined. Did you mean: 'EvaluationHarness'?
+EXIT_CODE=1 
+=== RETRY_AFTER_IMPORT_FIX ===  
+snapshot_status=VERIFIED WITH LIMITATIONS
+manifest_rows=22
+hash_mismatches=0
+test_log_hash_match=True
+coverage_gaps=16
+discrepancy=Phase 2D manifest coverage gaps: ['Results/bounded_attack_experiments/DESIGN_SPECIFICATION.md', 'Results/bounded_attack_experiments/attack_rng.py', 'Results/bounded_attack_experiments/evaluation_harness.py', 'Results/bounded_attack_experiments/feature_constraints.json', 'Results/bounded_attack_experiments/preprocessing.py', 'Results/bounded_attack_experiments/production_data_validation.py', 'Results/bounded_attack_experiments/tests/test_attack_rng.py', 'Results/bounded_attack_experiments/tests/test_evaluation_harness.py', 'Results/bounded_attack_experiments/tests/test_evaluator_interface.py', 'Results/bounded_attack_experiments/tests/test_feature_constraints.py', 'Results/bounded_attack_experiments/tests/test_output_pipeline.py', 'Results/bounded_attack_experiments/tests/test_perturbations.py', 'Results/bounded_attack_experiments/tests/test_phase2b3_remediation.py', 'Results/bounded_attack_experiments/tests/test_phase2b_config.py', 'Results/bounded_attack_experiments/tests/test_phase2b_executors.py', 'Results/bounded_attack_experiments/tests/test_production_data_validation.py']
+phase2e_start
+phase2d_snapshot_status=VERIFIED WITH LIMITATIONS
+case=C01__network_network__s10__r01__mlp__network__101
+wrote=smoke_test_selection.json
+wrote=environment.json
+validation_rows=635
+clean_ids_match=True
+clean_row_index_match=True
+clean_probability_shape=(635, 2)
+wrote=clean_prediction_equivalence.json
+wrote=sample_order_validation.json
+wrote=evaluator_descriptor.json
+wrote=dataset_hashes.json
+clean_equivalence=passed
+Traceback (most recent call last):
+  File "D:\ds project\Robust-Multimodal-Intrusion-Detection-Git\Results\bounded_attack_experiments\phase2e_smoke_test\run_phase2e_smoke_test.py", line 382, in <module>
+    main()
+    ~~~~^^
+  File "D:\ds project\Robust-Multimodal-Intrusion-Detection-Git\Results\bounded_attack_experiments\phase2e_smoke_test\run_phase2e_smoke_test.py", line 297, in main
+    attack_result = harness.generate_attack(case, clean_input)
+  File "D:\ds project\Robust-Multimodal-Intrusion-Detection-Git\Results\bounded_attack_experiments\evaluation_harness.py", line 396, in generate_attack
+    return execute_attack(
+        config_id=case.config_id,
+    ...<7 lines>...
+        evaluation_metadata=case.as_dict(),
+    )
+  File "D:\ds project\Robust-Multimodal-Intrusion-Detection-Git\Results\bounded_attack_experiments\attack_executors.py", line 170, in execute_attack
+    raise ValueError(f"raw attack output validation failed for {config_id}: {validation}")
+ValueError: raw attack output validation failed for C01: {'checks': {'blocks_preserved': True, 'shapes_preserved': True, 'feature_order_preserved': True, 'sample_ids_preserved': True, 'feature_space_declared': True, 'attack_domain_is_raw': True, 'no_infinite_values': True, 'no_unpermitted_missing_values': True, 'integer_semantics': True, 'untouched_cells_preserved': True, 'pusch_saturation_not_introduced': True, 'network_relationships': True, 'radio_stat_ordering': False, 'network_raw_roundtrip': True, 'radio_raw_roundtrip': True, 'ok': False}, 'roundtrips': {'network': {'block': 'network', 'input_space': 'raw', 'max_roundtrip_error': 8.684216481924523e-05, 'max_absolute_roundtrip_error': 0.17452172376215458, 'roundtrip_ok': True, 'roundtrip_tolerance': 0.001, 'preprocessing_source': 'D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json', 'preprocessing_transform': 'standardisation (ddof=0) after imputation, fitted on training rows only', 'imputer': 'median, fitted on training rows only', 'n_train_rows': 2702}, 'radio': {'block': 'radio', 'input_space': 'raw', 'max_roundtrip_error': 2.8664809903489186e-07, 'max_absolute_roundtrip_error': 6.576672006985973e-07, 'roundtrip_ok': True, 'roundtrip_tolerance': 0.001, 'preprocessing_source': 'D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json', 'preprocessing_transform': 'standardisation (ddof=0) after imputation, fitted on training rows only', 'imputer': 'median, fitted on training rows only', 'n_train_rows': 2702}}, 'ok': False}
+EXIT_CODE=1 
+=== RETRY_NETWORK_ONLY_PROJECTION ===  
+snapshot_status=VERIFIED WITH LIMITATIONS
+manifest_rows=22
+hash_mismatches=0
+test_log_hash_match=True
+coverage_gaps=16
+discrepancy=Phase 2D manifest coverage gaps: ['Results/bounded_attack_experiments/DESIGN_SPECIFICATION.md', 'Results/bounded_attack_experiments/attack_rng.py', 'Results/bounded_attack_experiments/evaluation_harness.py', 'Results/bounded_attack_experiments/feature_constraints.json', 'Results/bounded_attack_experiments/preprocessing.py', 'Results/bounded_attack_experiments/production_data_validation.py', 'Results/bounded_attack_experiments/tests/test_attack_rng.py', 'Results/bounded_attack_experiments/tests/test_evaluation_harness.py', 'Results/bounded_attack_experiments/tests/test_evaluator_interface.py', 'Results/bounded_attack_experiments/tests/test_feature_constraints.py', 'Results/bounded_attack_experiments/tests/test_output_pipeline.py', 'Results/bounded_attack_experiments/tests/test_perturbations.py', 'Results/bounded_attack_experiments/tests/test_phase2b3_remediation.py', 'Results/bounded_attack_experiments/tests/test_phase2b_config.py', 'Results/bounded_attack_experiments/tests/test_phase2b_executors.py', 'Results/bounded_attack_experiments/tests/test_production_data_validation.py']
+phase2e_start
+phase2d_snapshot_status=VERIFIED WITH LIMITATIONS
+case=C01__network_network__s10__r01__mlp__network__101
+wrote=smoke_test_selection.json
+wrote=environment.json
+validation_rows=635
+clean_ids_match=True
+clean_row_index_match=True
+clean_probability_shape=(635, 2)
+wrote=clean_prediction_equivalence.json
+wrote=sample_order_validation.json
+wrote=evaluator_descriptor.json
+wrote=dataset_hashes.json
+clean_equivalence=passed
+wrote=metrics.json
+wrote=attack_provenance.json
+wrote=attack_validation.json
+wrote=phase2e_summary.json
+attack_smoke_status=VERIFIED WITH LIMITATIONS
+macro_f1_clean=0.9883699633699634
+macro_f1_attacked=0.9883699633699634
+attack_recall_clean=0.9868995633187773
+attack_recall_attacked=0.9868995633187773
+benign_fpr_clean=0.0
+benign_fpr_attacked=0.0
+phase2e_complete
+EXIT_CODE=0  
