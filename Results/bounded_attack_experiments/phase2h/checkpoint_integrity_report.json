@@ -1,0 +1,253 @@
+{
+  "expected_manifest": "phase2f\\checkpoint_hashes.json",
+  "expected_manifest_sha256": "ecf8ff1c354c439f694d305be6e42786aafd5b6ed84d6a80db6e90e8d289b995",
+  "file_hash_validation": {
+    "checkpoint_loading_performed": false,
+    "duplicate_inventory_names": [],
+    "expected_file_count": 18,
+    "files": [
+      {
+        "actual_sha256": "08fe2223c9349951f1b0292aeae9dea102c6ff05986affff189747299dcbd3f5",
+        "architecture": "cnn",
+        "expected_sha256": "08fe2223c9349951f1b0292aeae9dea102c6ff05986affff189747299dcbd3f5",
+        "modality": "multimodal",
+        "name": "multimodal_cnn.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\multimodal_cnn.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "efef5872bc6983c592276707793caaf320037e0d6f449c3319ea5cf15cc6b8db",
+        "architecture": "ft_transformer",
+        "expected_sha256": "efef5872bc6983c592276707793caaf320037e0d6f449c3319ea5cf15cc6b8db",
+        "modality": "multimodal",
+        "name": "multimodal_ft_transformer.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\multimodal_ft_transformer.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "9205e8ec814011413892029b8aa5cc4ad1ae90b1ba62abbd7a0c13da7db52102",
+        "architecture": "gru",
+        "expected_sha256": "9205e8ec814011413892029b8aa5cc4ad1ae90b1ba62abbd7a0c13da7db52102",
+        "modality": "multimodal",
+        "name": "multimodal_gru.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\multimodal_gru.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "fec838480e2a0821236b288a7115ad1a856fa306193ac4b1a741911d0beea45a",
+        "architecture": "lstm",
+        "expected_sha256": "fec838480e2a0821236b288a7115ad1a856fa306193ac4b1a741911d0beea45a",
+        "modality": "multimodal",
+        "name": "multimodal_lstm.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\multimodal_lstm.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "d5065c34f975c64e132831af8480b2735bfa68e45982c91dd27d3150c35a9585",
+        "architecture": "mlp",
+        "expected_sha256": "d5065c34f975c64e132831af8480b2735bfa68e45982c91dd27d3150c35a9585",
+        "modality": "multimodal",
+        "name": "multimodal_mlp.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\multimodal_mlp.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "373e52b99180f40b2a550565af72bbca9767243aabad16bccb97f7fc81616be4",
+        "architecture": "resmlp",
+        "expected_sha256": "373e52b99180f40b2a550565af72bbca9767243aabad16bccb97f7fc81616be4",
+        "modality": "multimodal",
+        "name": "multimodal_resmlp.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\multimodal_resmlp.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "12a5c9254d071e947ae6bc25b3ab208fd457c62a39151ad282626b117c7c9c77",
+        "architecture": "cnn",
+        "expected_sha256": "12a5c9254d071e947ae6bc25b3ab208fd457c62a39151ad282626b117c7c9c77",
+        "modality": "network",
+        "name": "network_cnn.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_cnn.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "ec9af3c64f9a252e87778892414b2269cf4225528d3e7d9dc50b4822d84bc4ce",
+        "architecture": "ft_transformer",
+        "expected_sha256": "ec9af3c64f9a252e87778892414b2269cf4225528d3e7d9dc50b4822d84bc4ce",
+        "modality": "network",
+        "name": "network_ft_transformer.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_ft_transformer.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "94af81894f55337b6a5e2c6e020ec8157710943501e9f20e84c6541f4c627580",
+        "architecture": "gru",
+        "expected_sha256": "94af81894f55337b6a5e2c6e020ec8157710943501e9f20e84c6541f4c627580",
+        "modality": "network",
+        "name": "network_gru.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_gru.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "db29245790ad058bb3c9c0206576f0f6e22bf4d452210f1e3d7ade3ecb902c2d",
+        "architecture": "lstm",
+        "expected_sha256": "db29245790ad058bb3c9c0206576f0f6e22bf4d452210f1e3d7ade3ecb902c2d",
+        "modality": "network",
+        "name": "network_lstm.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_lstm.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "cc736ce0eecb4375ef2b1ac8c129a48d42d12fd6b7c95227150766fc3590af8a",
+        "architecture": "mlp",
+        "expected_sha256": "cc736ce0eecb4375ef2b1ac8c129a48d42d12fd6b7c95227150766fc3590af8a",
+        "modality": "network",
+        "name": "network_mlp.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_mlp.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "104a4f9329968d187b089794ec701b653a778f6bd3e671381a073f55059e5a03",
+        "architecture": "resmlp",
+        "expected_sha256": "104a4f9329968d187b089794ec701b653a778f6bd3e671381a073f55059e5a03",
+        "modality": "network",
+        "name": "network_resmlp.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\network_resmlp.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "b214259e9e9c605de65ffd05294c6d09fc10be4ff7e02d8b74979f6a3de6acce",
+        "architecture": "cnn",
+        "expected_sha256": "b214259e9e9c605de65ffd05294c6d09fc10be4ff7e02d8b74979f6a3de6acce",
+        "modality": "radio",
+        "name": "radio_cnn.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\radio_cnn.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "79f15643bc614c82b6813e51fa5c26da23112de8ee11676bc556d21fe2899b64",
+        "architecture": "ft_transformer",
+        "expected_sha256": "79f15643bc614c82b6813e51fa5c26da23112de8ee11676bc556d21fe2899b64",
+        "modality": "radio",
+        "name": "radio_ft_transformer.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\radio_ft_transformer.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "5c86a3d7890bacef1deb0500c2f93f093f715f764a4edff37a456ab1ac847fea",
+        "architecture": "gru",
+        "expected_sha256": "5c86a3d7890bacef1deb0500c2f93f093f715f764a4edff37a456ab1ac847fea",
+        "modality": "radio",
+        "name": "radio_gru.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\radio_gru.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "939523ec1f0abb179c6a5fa8a175500ded8625fdf41801b16d415bbf34f63fe2",
+        "architecture": "lstm",
+        "expected_sha256": "939523ec1f0abb179c6a5fa8a175500ded8625fdf41801b16d415bbf34f63fe2",
+        "modality": "radio",
+        "name": "radio_lstm.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\radio_lstm.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "d41cf519d77a7d996b6871c506d96238fba1c902363c90c4866ff848ab5b2312",
+        "architecture": "mlp",
+        "expected_sha256": "d41cf519d77a7d996b6871c506d96238fba1c902363c90c4866ff848ab5b2312",
+        "modality": "radio",
+        "name": "radio_mlp.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\radio_mlp.pt",
+        "status": "VERIFIED"
+      },
+      {
+        "actual_sha256": "bc5e3a5d0cd81050fd6f48818f407bd5192409e6b5e81aad7f923ea5be22916f",
+        "architecture": "resmlp",
+        "expected_sha256": "bc5e3a5d0cd81050fd6f48818f407bd5192409e6b5e81aad7f923ea5be22916f",
+        "modality": "radio",
+        "name": "radio_resmlp.pt",
+        "path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\radio_resmlp.pt",
+        "status": "VERIFIED"
+      }
+    ],
+    "hash_mismatches": [],
+    "hash_status": "VERIFIED",
+    "inference_performed": false,
+    "invalid_expected_hashes": [],
+    "inventory_status": "VERIFIED",
+    "missing_from_inventory": [],
+    "observed_descriptor_count": 18,
+    "static_status": "STATICALLY_VERIFIED",
+    "status": "VERIFIED",
+    "tensor_loading_performed": false,
+    "unexpected_in_inventory": []
+  },
+  "note": "No checkpoint tensors were loaded and no inference was performed.",
+  "scope": "metadata_only_checkpoint_inventory_and_file_hashes",
+  "static_inspection": {
+    "checks": {
+      "architectures_match_frozen_harness": true,
+      "checkpoint_count": true,
+      "checkpoint_dir_exists": true,
+      "checkpoint_names_exact": true,
+      "config_exists": true,
+      "feature_counts_positive": true,
+      "feature_order_modalities": true,
+      "model_source_exists": true,
+      "multimodal_feature_order_is_concatenation": true,
+      "preprocessing_exists": true,
+      "seeds_match_frozen_harness": true,
+      "source_marker_0": true,
+      "source_marker_1": true,
+      "source_marker_2": true,
+      "source_marker_3": true,
+      "threshold_is_finite": true
+    },
+    "errors": [],
+    "metadata": {
+      "architectures": [
+        "mlp",
+        "cnn",
+        "lstm",
+        "gru",
+        "resmlp",
+        "ft_transformer"
+      ],
+      "checkpoint_count": 18,
+      "checkpoint_dir": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison",
+      "checkpoint_loading_performed": false,
+      "combined_model_run_count": 90,
+      "config_path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\configuration_used.json",
+      "feature_counts": {
+        "multimodal": 61,
+        "network": 29,
+        "radio": 32
+      },
+      "inference_performed": false,
+      "modalities": [
+        "network",
+        "radio",
+        "multimodal"
+      ],
+      "model_source_path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\dl_comparison_models.py",
+      "preprocessing_path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\deep_learning_comparison\\feature_names_and_preprocessing.json",
+      "runs_per_checkpoint": 5,
+      "seed_storage": "static source inspection: checkpoints expose ckpt['runs'][seed] and ckpt['primary_seed']",
+      "seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "sha256": {
+        "configuration": "9dfe78c62f05616d80d46d9facbf0da799dc8e0d2e3610ad47ded801cd135b43",
+        "model_source": "14d7ce53a0c1d7933cde93a0346a05e9ac43a8de10fbdecf83f40905a96d6597",
+        "preprocessing": "7b3ab96baa52d252b0fa518d90dcf5ef731f4b7648f1ee04cc8e2df39e3944c8"
+      },
+      "threshold": 0.5,
+      "validation_level": "static artifact and source inspection only; checkpoint tensors were not loaded"
+    },
+    "status": "STATICALLY_VERIFIED"
+  },
+  "status": "VERIFIED"
+}

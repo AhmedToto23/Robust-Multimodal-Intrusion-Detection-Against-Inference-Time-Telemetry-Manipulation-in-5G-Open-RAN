@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "decision": {
+    "canonical_execution_count": 10950,
+    "frozen_cartesian_expectation": 32850,
+    "difference": 21900,
+    "classification": "invalid_cartesian_combinations",
+    "multiple_evaluation_records": false,
+    "runner_basis": "10,950 condition-consistent valid cases from EvaluationHarness.expand_cases()",
+    "frozen_registry_action": "preserved unchanged; no forced agreement"
+  },
+  "origins": {
+    "valid_10950": {
+      "definition": "For each AttackConfig, sum over frozen model_conditions: architectures(6) * model_seeds(5) * severity_ids * realizations(5).",
+      "source": "phase2b_config.py:426-437 calculate_valid_evaluation_count; evaluation_harness.py EvaluationHarness.validate_case uses condition_modality to derive modality.",
+      "evidence": "tests/test_phase2b_config.py asserts valid == 10950 and frozen == 3 * valid; tests/test_evaluation_harness.py asserts expand_cases length equals valid_count."
+    },
+    "frozen_32850": {
+      "definition": "For each AttackConfig, sum over frozen model_conditions: architectures(6) * modalities(3) * model_seeds(5) * severity_ids * realizations(5).",
+      "source": "phase2b_config.py:440-457 calculate_frozen_evaluation_count; DESIGN_SPECIFICATION.md:25-31 states 90 saved model runs * n_conditions * n_severities * R and total 32,850.",
+      "evidence": "EXPECTED_EVALUATIONS sums to 32,850 and is parsed as frozen expected values at phase2b_config.py:508-510."
+    },
+    "why_three_times": "Each condition already names model_modality:target_block, but the frozen Cartesian formula also crosses every condition with all three model modalities. Only one of the three modalities is semantically valid per condition; the other two are invalid combinations."
+  },
+  "per_configuration": [
+    {"config_id":"C01","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["network:network","multimodal:network"]},
+    {"config_id":"C02","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["radio:radio","multimodal:radio"]},
+    {"config_id":"C03","conditions":2,"severities":4,"valid_cases":1200,"frozen_expected":3600,"invalid_cartesian":2400,"conditions_list":["network:network","multimodal:network"]},
+    {"config_id":"C04","conditions":2,"severities":4,"valid_cases":1200,"frozen_expected":3600,"invalid_cartesian":2400,"conditions_list":["radio:radio","multimodal:radio"]},
+    {"config_id":"C05","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["network:network","multimodal:network"]},
+    {"config_id":"C06","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["network:network","multimodal:network"]},
+    {"config_id":"C07","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["radio:radio","multimodal:radio"]},
+    {"config_id":"C08","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["radio:radio","multimodal:radio"]},
+    {"config_id":"C09","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["network:network","multimodal:network"]},
+    {"config_id":"C10","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["radio:radio","multimodal:radio"]},
+    {"config_id":"C11","conditions":2,"severities":3,"valid_cases":900,"frozen_expected":2700,"invalid_cartesian":1800,"conditions_list":["network:network","multimodal:network"]},
+    {"config_id":"C12","conditions":1,"severities":3,"valid_cases":450,"frozen_expected":1350,"invalid_cartesian":900,"conditions_list":["multimodal:both"]}
+  ],
+  "verification_command": "python -c \"import sys; sys.path.insert(0,'.'); from phase2b_config import load_registry, load_configs, calculate_valid_evaluation_count, calculate_frozen_evaluation_count; cs=load_configs(); print('valid',calculate_valid_evaluation_count(cs)); print('frozen',calculate_frozen_evaluation_count(cs)); print('expected_sum',sum(c.expected_evaluations for c in cs)); [print(c.config_id, len(c.model_conditions), len(c.severity_ids), c.expected_evaluations, '|', ','.join(c.model_conditions)) for c in cs]\"",
+  "verification_output": {
+    "valid": 10950,
+    "frozen": 32850,
+    "expected_sum": 32850
+  },
+  "design_inconsistency": {
+    "present": true,
+    "scope": "count expression and documentation only",
+    "detail": "DESIGN_SPECIFICATION.md counts 90 saved model runs, which already include modality, then multiplies by conditions that also specify modality. PHASE2B_REMEDIATION_REPORT.md explicitly records both counts and the 21,900 invalid Cartesian combinations.",
+    "frozen_semantics_changed": false
+  },
+  "limitation": "The frozen registry still records 32,850 as expected evaluations. Any final report must state both counts and explain the invalid Cartesian origin; do not silently replace registry values."
+}

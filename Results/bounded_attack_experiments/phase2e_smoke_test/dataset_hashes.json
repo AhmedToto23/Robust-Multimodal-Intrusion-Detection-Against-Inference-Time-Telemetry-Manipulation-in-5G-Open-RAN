@@ -1,0 +1,29 @@
+{
+  "partition": "validation",
+  "builder_provenance": {
+    "partition": "validation",
+    "partition_lock": "LOCKED",
+    "split_unlock_attempted": false,
+    "master_seed": 20260,
+    "source_paths": {
+      "split_manifest": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Results\\split_manifest.csv",
+      "multimodal": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Multimodal Datasets\\multimodal_dataset_v2.csv",
+      "radio_records": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Radio Dataset\\radio_clean.csv"
+    },
+    "sha256": {
+      "split_manifest": "e9090530e0ee8b753402d58d9829e662edafed307535d03f2deed7be25454c9e",
+      "multimodal": "47b867bcec55615442d37d7d00d1f71d8f51e65949d54b76ecfbaacceb8dd7f5",
+      "radio_records": "14b277ce8225c5098c442c7435987de5a6b48ba4b2472772bfd78fe28684a78b"
+    },
+    "read_only": true
+  },
+  "raw_dataset_path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Multimodal Datasets\\multimodal_dataset_v2.csv",
+  "raw_dataset_sha256": "47b867bcec55615442d37d7d00d1f71d8f51e65949d54b76ecfbaacceb8dd7f5",
+  "split_manifest_sha256": "e9090530e0ee8b753402d58d9829e662edafed307535d03f2deed7be25454c9e",
+  "radio_records_sha256": "14b277ce8225c5098c442c7435987de5a6b48ba4b2472772bfd78fe28684a78b",
+  "static_artifact_sha256": {
+    "configuration": "9dfe78c62f05616d80d46d9facbf0da799dc8e0d2e3610ad47ded801cd135b43",
+    "preprocessing": "7b3ab96baa52d252b0fa518d90dcf5ef731f4b7648f1ee04cc8e2df39e3944c8",
+    "model_source": "14d7ce53a0c1d7933cde93a0346a05e9ac43a8de10fbdecf83f40905a96d6597"
+  }
+}

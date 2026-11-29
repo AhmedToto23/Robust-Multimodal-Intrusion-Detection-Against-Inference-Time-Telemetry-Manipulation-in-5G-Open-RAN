@@ -1,0 +1,106 @@
+﻿python : test_design_version_is_part_of_domain (test_attack_rng.AttackRngTests.test_design_version_is_part_of_domain) 
+... ok
+At line:1 char:133
++ ... tests.log"; python -m unittest -v test_attack_rng test_feature_constr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_design_ver..._domain) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_every_domain_component_changes_the_seed 
+(test_attack_rng.AttackRngTests.test_every_domain_component_changes_the_seed) ... ok
+test_metadata_contains_all_components_and_exclusions 
+(test_attack_rng.AttackRngTests.test_metadata_contains_all_components_and_exclusions) ... ok
+test_model_seed_and_architecture_are_rejected 
+(test_attack_rng.AttackRngTests.test_model_seed_and_architecture_are_rejected) ... ok
+test_namespace_validation_allows_only_declared_streams 
+(test_attack_rng.AttackRngTests.test_namespace_validation_allows_only_declared_streams) ... ok
+test_same_spec_produces_same_seed_and_draws 
+(test_attack_rng.AttackRngTests.test_same_spec_produces_same_seed_and_draws) ... ok
+test_seed_is_within_uint32_range (test_attack_rng.AttackRngTests.test_seed_is_within_uint32_range) ... ok
+test_stable_seed_normalizes_none_and_booleans 
+(test_attack_rng.AttackRngTests.test_stable_seed_normalizes_none_and_booleans) ... ok
+test_design_specification_freezes_twelve_configs_and_expected_evaluations (test_feature_constraints.FeatureConstraintTe
+sts.test_design_specification_freezes_twelve_configs_and_expected_evaluations) ... ok
+test_every_feature_has_required_registry_fields 
+(test_feature_constraints.FeatureConstraintTests.test_every_feature_has_required_registry_fields) ... ok
+test_hard_and_flag_limitations_are_recorded 
+(test_feature_constraints.FeatureConstraintTests.test_hard_and_flag_limitations_are_recorded) ... ok
+test_pusch_saturation_is_excluded_from_every_statistic 
+(test_feature_constraints.FeatureConstraintTests.test_pusch_saturation_is_excluded_from_every_statistic) ... ok
+test_schema_and_feature_counts (test_feature_constraints.FeatureConstraintTests.test_schema_and_feature_counts) ... ok
+test_training_ranges_are_ordered_and_finite 
+(test_feature_constraints.FeatureConstraintTests.test_training_ranges_are_ordered_and_finite) ... ok
+test_c12_serializes_exact_network_and_radio_features 
+(test_phase2b_config.Phase2BConfigurationTests.test_c12_serializes_exact_network_and_radio_features) ... ok
+test_evaluation_counts_are_calculated_from_condition_semantics 
+(test_phase2b_config.Phase2BConfigurationTests.test_evaluation_counts_are_calculated_from_condition_semantics) ... ok
+test_every_configuration_matches_frozen_grid 
+(test_phase2b_config.Phase2BConfigurationTests.test_every_configuration_matches_frozen_grid) ... ok
+test_exactly_twelve_unique_configurations_are_loaded 
+(test_phase2b_config.Phase2BConfigurationTests.test_exactly_twelve_unique_configurations_are_loaded) ... ok
+test_harness_dimensions_are_frozen (test_phase2b_config.Phase2BConfigurationTests.test_harness_dimensions_are_frozen) 
+... ok
+test_registry_supports_every_configured_feature 
+(test_phase2b_config.Phase2BConfigurationTests.test_registry_supports_every_configured_feature) ... ok
+test_serialized_config_must_match_frozen_registry 
+(test_phase2b_config.Phase2BConfigurationTests.test_serialized_config_must_match_frozen_registry) ... ok
+test_serialized_config_rejects_duplicate_features 
+(test_phase2b_config.Phase2BConfigurationTests.test_serialized_config_rejects_duplicate_features) ... ok
+test_serialized_config_rejects_duplicate_severities_and_conditions 
+(test_phase2b_config.Phase2BConfigurationTests.test_serialized_config_rejects_duplicate_severities_and_conditions) ... 
+ok
+test_serialized_config_rejects_incorrect_modality_and_target_block 
+(test_phase2b_config.Phase2BConfigurationTests.test_serialized_config_rejects_incorrect_modality_and_target_block) ... 
+ok
+test_serialized_config_rejects_invalid_c12_feature_groups 
+(test_phase2b_config.Phase2BConfigurationTests.test_serialized_config_rejects_invalid_c12_feature_groups) ... ok
+test_serialized_config_rejects_unsupported_features 
+(test_phase2b_config.Phase2BConfigurationTests.test_serialized_config_rejects_unsupported_features) ... ok
+test_serialized_configuration_rejects_mismatched_feature_groups 
+(test_phase2b_config.Phase2BConfigurationTests.test_serialized_configuration_rejects_mismatched_feature_groups) ... ok
+test_unsupported_features_are_rejected 
+(test_phase2b_config.Phase2BConfigurationTests.test_unsupported_features_are_rejected) ... ok
+test_checkpoint_inventory_is_statically_verified_without_loading_tensors (test_evaluator_interface.EvaluatorInterfaceTe
+sts.test_checkpoint_inventory_is_statically_verified_without_loading_tensors) ... ok
+test_static_evaluator_resolves_case_to_expected_checkpoint_and_blocks_inference (test_evaluator_interface.EvaluatorInte
+rfaceTests.test_static_evaluator_resolves_case_to_expected_checkpoint_and_blocks_inference) ... ok
+test_stub_evaluator_is_deterministic_and_sensitive_to_case_identity 
+(test_evaluator_interface.EvaluatorInterfaceTests.test_stub_evaluator_is_deterministic_and_sensitive_to_case_identity) 
+... ok
+test_bounded_additive_respects_bounds_and_preserves_unselected_values 
+(test_perturbations.PerturbationTests.test_bounded_additive_respects_bounds_and_preserves_unselected_values) ... ok
+test_bounded_missingness_sets_nan_and_records_samples 
+(test_perturbations.PerturbationTests.test_bounded_missingness_sets_nan_and_records_samples) ... ok
+test_bounded_multiplicative_preserves_integer_dtype_and_bounds 
+(test_perturbations.PerturbationTests.test_bounded_multiplicative_preserves_integer_dtype_and_bounds) ... ok
+test_fraction_clip_projection_clips_and_preserves_nan_when_requested 
+(test_perturbations.PerturbationTests.test_fraction_clip_projection_clips_and_preserves_nan_when_requested) ... ok
+test_integer_preserving_perturbation_rounds_delta 
+(test_perturbations.PerturbationTests.test_integer_preserving_perturbation_rounds_delta) ... ok
+test_invalid_bounds_and_missing_columns_are_detected 
+(test_perturbations.PerturbationTests.test_invalid_bounds_and_missing_columns_are_detected) ... ok
+test_min_mean_max_ordering_check_detects_violation 
+(test_perturbations.PerturbationTests.test_min_mean_max_ordering_check_detects_violation) ... ok
+test_protocol_share_normalization_sums_to_one 
+(test_perturbations.PerturbationTests.test_protocol_share_normalization_sums_to_one) ... ok
+test_radio_statistics_from_records_excludes_saturation_and_recomputes 
+(test_perturbations.PerturbationTests.test_radio_statistics_from_records_excludes_saturation_and_recomputes) ... ok
+test_tcp_flag_consistency_check_accepts_and_rejects 
+(test_perturbations.PerturbationTests.test_tcp_flag_consistency_check_accepts_and_rejects) ... ok
+test_validate_feature_order_rejects_mismatch 
+(test_perturbations.PerturbationTests.test_validate_feature_order_rejects_mismatch) ... ok
+test_initialize_creates_only_declared_outputs 
+(test_output_pipeline.PilotOutputPipelineTests.test_initialize_creates_only_declared_outputs) ... ok
+test_success_rows_provenance_and_resume_are_recorded 
+(test_output_pipeline.PilotOutputPipelineTests.test_success_rows_provenance_and_resume_are_recorded) ... ok
+test_failure_is_ledgered_and_not_treated_as_complete 
+(test_output_pipeline.PilotOutputPipelineTests.test_failure_is_ledgered_and_not_treated_as_complete) ... ok
+test_output_directory_cannot_escape_pilot_results 
+(test_output_pipeline.PilotOutputPipelineTests.test_output_directory_cannot_escape_pilot_results) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.148s
+
+OK
+EXIT_CODE=0
+

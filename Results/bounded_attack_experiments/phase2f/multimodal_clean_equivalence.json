@@ -1,0 +1,80 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "pass": true,
+  "partition": "validation",
+  "case": {
+    "architecture": "mlp",
+    "modality": "multimodal",
+    "model_seed": 101,
+    "condition": "multimodal:both",
+    "config_id": "C12",
+    "severity_id": "s05",
+    "realization_id": "r01",
+    "master_seed": 20260,
+    "execution_id": "C12__multimodal_both__s05__r01__mlp__multimodal__101",
+    "evaluation_id": "C12__multimodal_both__s05__r01__mlp__multimodal__101",
+    "target_block": "both",
+    "test_only_master_seed": false
+  },
+  "clean_only": true,
+  "attack_executed": false,
+  "saved_validation_reference_predictions_available": false,
+  "reference_source": "in-session dl_comparison_models.predict_proba on validation raw rows",
+  "reference_prediction_api": "dl_comparison_models.predict_proba",
+  "evaluator_prediction_api": "dl_comparison_models.predict_logits + sigmoid",
+  "threshold": 0.5,
+  "sample_count": 635,
+  "max_absolute_probability_difference": 4.336808689942018e-19,
+  "threshold_decision_agreement": 1.0,
+  "checks": {
+    "checkpoint_descriptor_valid": true,
+    "network_sample_ids_match": true,
+    "radio_sample_ids_match": true,
+    "row_index_match": true,
+    "paired_sample_ids_match": true,
+    "input_dtype_float32": true,
+    "output_shape_two_columns": true,
+    "reference_shape_match": true,
+    "finite_probabilities": true,
+    "probabilities_in_unit_interval": true,
+    "probability_order_class_0_class_1_attack": true,
+    "max_probability_difference_le_1e_6": true,
+    "threshold_decision_agreement": true,
+    "network_then_radio_feature_order": true
+  },
+  "limitation": "Reference probabilities were generated in-session from the existing production API; no saved validation prediction file exists.",
+  "last_prediction_record": {
+    "case": {
+      "architecture": "mlp",
+      "modality": "multimodal",
+      "model_seed": 101,
+      "condition": "multimodal:both",
+      "config_id": "C12",
+      "severity_id": "s05",
+      "realization_id": "r01",
+      "master_seed": 20260,
+      "execution_id": "C12__multimodal_both__s05__r01__mlp__multimodal__101",
+      "evaluation_id": "C12__multimodal_both__s05__r01__mlp__multimodal__101",
+      "target_block": "both",
+      "test_only_master_seed": false
+    },
+    "checkpoint_path": "D:\\ds project\\Robust-Multimodal-Intrusion-Detection-Git\\Models\\deep_learning\\comparison\\multimodal_mlp.pt",
+    "checkpoint_sha256": "d5065c34f975c64e132831af8480b2735bfa68e45982c91dd27d3150c35a9585",
+    "prediction_api": "dl_comparison_models.predict_logits + sigmoid",
+    "input_representation": "standardized_model_space_float32",
+    "probability_order": [
+      "class_0",
+      "class_1_attack"
+    ],
+    "threshold": 0.5,
+    "positive_class": 1,
+    "input_shape": [
+      635,
+      61
+    ],
+    "output_shape": [
+      635,
+      2
+    ]
+  }
+}

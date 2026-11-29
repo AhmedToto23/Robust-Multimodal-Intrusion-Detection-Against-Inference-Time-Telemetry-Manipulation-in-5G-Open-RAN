@@ -1,0 +1,15 @@
+{
+  "partition": "validation",
+  "config_id": "C01",
+  "severity_id": "s10",
+  "realization_id": "r01",
+  "architecture": "mlp",
+  "modality": "network",
+  "model_seed": 101,
+  "condition": "network:network",
+  "master_seed": 20260,
+  "execution_id": "C01__network_network__s10__r01__mlp__network__101",
+  "full_grid_executed": false,
+  "attack_tuning_performed": false,
+  "test_partition_used": false
+}

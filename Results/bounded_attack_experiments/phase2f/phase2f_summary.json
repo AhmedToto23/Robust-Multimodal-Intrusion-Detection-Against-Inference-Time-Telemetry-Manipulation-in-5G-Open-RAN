@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "partition": "validation",
+  "network_projection_status": "VERIFIED WITH LIMITATIONS",
+  "perturbation_fraction_status": "VERIFIED",
+  "radio_clean_status": "VERIFIED WITH LIMITATIONS",
+  "multimodal_clean_status": "VERIFIED WITH LIMITATIONS",
+  "c12_alignment_status": "VERIFIED WITH LIMITATIONS",
+  "attacks_executed_in_phase2f": 0,
+  "test_partition_used": false,
+  "full_grid_executed": false,
+  "go_recommendation": "NO-GO until independent review; network smoke success does not prove Radio or multimodal evaluator correctness"
+}

@@ -1,0 +1,63 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "partition": "validation",
+  "git": {
+    "commit": "a972bc3f4cf7d2fcaf4524bf6c0c102874d81ca3",
+    "working_tree_status": [
+      "?? 06_inference_time_telemetry_attacks.ipynb",
+      "?? 06_inference_time_telemetry_attacks_final.ipynb",
+      "?? 06_inference_time_telemetry_attacks_reviewed.ipynb",
+      "?? Results/attack_audit/",
+      "?? Results/bounded_attack_experiments/",
+      "?? Results/inference_time_attacks/"
+    ]
+  },
+  "environment": {
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Python314\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+    "package_versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "torch": "2.15.0+cpu",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "commands": [
+    "cmd /c 'echo === PHASE2F_START === > phase2f_execution.log && python -u run_phase2f_clean_integration.py >> phase2f_execution.log 2>&1 && echo EXIT_CODE=0 >> phase2f_execution.log || echo EXIT_CODE=1 >> phase2f_execution.log'",
+    "cmd /c 'echo === RETRY_PROJECTION_AUDIT === >> phase2f_execution.log && python -u run_phase2f_clean_integration.py >> phase2f_execution.log 2>&1 && echo EXIT_CODE=0 >> phase2f_execution.log || echo EXIT_CODE=1 >> phase2f_execution.log'",
+    "python -m compileall -q Results/bounded_attack_experiments/network_projection.py Results/bounded_attack_experiments/phase2e_smoke_test/run_phase2e_smoke_test.py",
+    "python -m compileall -q Results/bounded_attack_experiments/network_projection.py Results/bounded_attack_experiments/phase2f/run_phase2f_clean_integration.py Results/bounded_attack_experiments/tests/test_phase2f_evaluator_coverage.py Results/bounded_attack_experiments/tests/test_phase2d_remediation.py",
+    "cmd /c 'python -m unittest discover -s tests -v > phase2f\\phase2f_tests.log 2>&1 && echo EXIT_CODE=0 >> phase2f\\phase2f_tests.log || echo EXIT_CODE=1 >> phase2f\\phase2f_tests.log'",
+    "python -u build_phase2f_manifest.py"
+  ],
+  "manifest": {
+    "path": "Results/bounded_attack_experiments/phase2f/phase2f_source_manifest.csv",
+    "sha256": "8eb4da6708adc56a7a1dde8ca6cf992056d2c8b942fdc2cf879159f50bba6cc6",
+    "rows": 80
+  },
+  "raw_test_log": {
+    "path": "Results/bounded_attack_experiments/phase2f/phase2f_tests.log",
+    "sha256": "a8b1e93d21b119cd801d81327a7dc2a2d5f9857de962bd1bfc35353420b946ef"
+  },
+  "execution_log": {
+    "path": "Results/bounded_attack_experiments/phase2f/phase2f_execution.log",
+    "sha256": "de94190de5ef1a2d0f556a140e1244beb0c1cf4b8419cd2e1bb65c897d611e41"
+  },
+  "phase2f_summary": {
+    "status": "VERIFIED WITH LIMITATIONS",
+    "partition": "validation",
+    "network_projection_status": "VERIFIED WITH LIMITATIONS",
+    "perturbation_fraction_status": "VERIFIED",
+    "radio_clean_status": "VERIFIED WITH LIMITATIONS",
+    "multimodal_clean_status": "VERIFIED WITH LIMITATIONS",
+    "c12_alignment_status": "VERIFIED WITH LIMITATIONS",
+    "attacks_executed_in_phase2f": 0,
+    "test_partition_used": false,
+    "full_grid_executed": false,
+    "go_recommendation": "NO-GO until independent review; network smoke success does not prove Radio or multimodal evaluator correctness"
+  },
+  "historical_manifests_rewritten": false
+}

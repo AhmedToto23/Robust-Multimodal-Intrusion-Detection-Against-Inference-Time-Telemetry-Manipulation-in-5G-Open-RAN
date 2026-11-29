@@ -1,0 +1,84 @@
+{
+  "authorization_gate": "required",
+  "canonical_execution_count": 10950,
+  "case_count": 2,
+  "case_key_count": 4,
+  "cases": [
+    {
+      "architecture": "mlp",
+      "case_key": "SYNTHETIC__C01__network_network__s10__r01__mlp__network__101__attacked",
+      "condition": "network:network",
+      "config_id": "C01",
+      "evaluation_id": "SYNTHETIC__C01__network_network__s10__r01__mlp__network__101",
+      "modality": "network",
+      "model_seed": 101,
+      "phase": "attacked",
+      "realization_id": "r01",
+      "severity_id": "s10",
+      "synthetic": true
+    },
+    {
+      "architecture": "mlp",
+      "case_key": "SYNTHETIC__C01__network_network__s10__r01__mlp__network__101__clean",
+      "condition": "network:network",
+      "config_id": "C01",
+      "evaluation_id": "SYNTHETIC__C01__network_network__s10__r01__mlp__network__101",
+      "modality": "network",
+      "model_seed": 101,
+      "phase": "clean",
+      "realization_id": "r01",
+      "severity_id": "s10",
+      "synthetic": true
+    },
+    {
+      "architecture": "mlp",
+      "case_key": "SYNTHETIC__C12__multimodal_both__s10__r01__mlp__multimodal__101__attacked",
+      "condition": "multimodal:both",
+      "config_id": "C12",
+      "evaluation_id": "SYNTHETIC__C12__multimodal_both__s10__r01__mlp__multimodal__101",
+      "modality": "multimodal",
+      "model_seed": 101,
+      "phase": "attacked",
+      "realization_id": "r01",
+      "severity_id": "s10",
+      "synthetic": true
+    },
+    {
+      "architecture": "mlp",
+      "case_key": "SYNTHETIC__C12__multimodal_both__s10__r01__mlp__multimodal__101__clean",
+      "condition": "multimodal:both",
+      "config_id": "C12",
+      "evaluation_id": "SYNTHETIC__C12__multimodal_both__s10__r01__mlp__multimodal__101",
+      "modality": "multimodal",
+      "model_seed": 101,
+      "phase": "clean",
+      "realization_id": "r01",
+      "severity_id": "s10",
+      "synthetic": true
+    }
+  ],
+  "execution_phases": [
+    "clean",
+    "attacked"
+  ],
+  "frozen_cartesian_count": 32850,
+  "note": "No project data, checkpoints, predictions, attacks, or inference were used.",
+  "partition": null,
+  "stages": [
+    "verify_authorization_gate",
+    "verify_frozen_design_hashes",
+    "expand_valid_cases",
+    "build_clean_and_attacked_manifest",
+    "build_explicit_partition_inputs",
+    "compute_clean_predictions",
+    "generate_attacked_inputs",
+    "compute_attacked_predictions",
+    "validate_pairing_and_labels",
+    "aggregate_metrics",
+    "write_predictions_with_hashes",
+    "write_provenance",
+    "reconcile_ledgers_and_resume"
+  ],
+  "status": "DRY_STRUCTURAL_ONLY",
+  "synthetic": true
+}

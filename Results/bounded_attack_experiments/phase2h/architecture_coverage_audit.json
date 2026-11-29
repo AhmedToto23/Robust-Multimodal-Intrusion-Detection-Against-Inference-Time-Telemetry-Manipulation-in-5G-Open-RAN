@@ -1,0 +1,141 @@
+{
+  "status": "VERIFIED WITH LIMITATIONS",
+  "experimental_coverage_status": "UNVERIFIED",
+  "scope": "static architecture and seed coverage audit; no checkpoint tensor load, inference, attack execution, or test-partition access",
+  "required_architectures": [
+    "mlp",
+    "cnn",
+    "lstm",
+    "gru"
+  ],
+  "additional_architectures_present": [
+    "resmlp",
+    "ft_transformer"
+  ],
+  "model_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "modalities": [
+    "network",
+    "radio",
+    "multimodal"
+  ],
+  "static_inventory": {
+    "status": "VERIFIED",
+    "checkpoint_files": 18,
+    "seeded_runs": 90,
+    "file_hash_validation": "VERIFIED",
+    "evidence": "phase2h/checkpoint_integrity_report.json"
+  },
+  "code_path_support": {
+    "status": "VERIFIED BY STATIC INSPECTION",
+    "sources": [
+      "real_checkpoint_evaluator.py",
+      "evaluator_interface.py",
+      "evaluation_harness.py",
+      "Models/deep_learning/comparison/dl_comparison_models.py"
+    ],
+    "fallback_to_other_checkpoint_seed_or_architecture": false
+  },
+  "runtime_evidence": {
+    "phase2e": {
+      "scope": "validation-only attacked smoke case",
+      "architecture": "mlp",
+      "model_seed": 101,
+      "modality": "network",
+      "status": "VERIFIED WITH LIMITATIONS"
+    },
+    "phase2f": {
+      "scope": "validation-only clean evaluator equivalence",
+      "architecture": "mlp",
+      "model_seed": 101,
+      "modalities": [
+        "network",
+        "radio",
+        "multimodal"
+      ],
+      "status": "VERIFIED WITH LIMITATIONS"
+    },
+    "missing": [
+      "bounded-attack evaluator evidence for cnn",
+      "bounded-attack evaluator evidence for lstm",
+      "bounded-attack evaluator evidence for gru",
+      "bounded-attack evaluator evidence for model seeds 202, 303, 404, 505",
+      "bounded-attack evaluator evidence for attacked radio cases",
+      "bounded-attack evaluator evidence for attacked multimodal cases"
+    ]
+  },
+  "architecture_matrix": [
+    {
+      "architecture": "mlp",
+      "static_code_path": true,
+      "checkpoint_inventory_and_hash": true,
+      "runtime_clean_phase2f": true,
+      "runtime_attacked_network_phase2e": true,
+      "runtime_attacked_radio": false,
+      "runtime_attacked_multimodal": false,
+      "other_model_seeds_verified": false
+    },
+    {
+      "architecture": "cnn",
+      "static_code_path": true,
+      "checkpoint_inventory_and_hash": true,
+      "runtime_clean_phase2f": false,
+      "runtime_attacked_network_phase2e": false,
+      "runtime_attacked_radio": false,
+      "runtime_attacked_multimodal": false,
+      "other_model_seeds_verified": false
+    },
+    {
+      "architecture": "lstm",
+      "static_code_path": true,
+      "checkpoint_inventory_and_hash": true,
+      "runtime_clean_phase2f": false,
+      "runtime_attacked_network_phase2e": false,
+      "runtime_attacked_radio": false,
+      "runtime_attacked_multimodal": false,
+      "other_model_seeds_verified": false
+    },
+    {
+      "architecture": "gru",
+      "static_code_path": true,
+      "checkpoint_inventory_and_hash": true,
+      "runtime_clean_phase2f": false,
+      "runtime_attacked_network_phase2e": false,
+      "runtime_attacked_radio": false,
+      "runtime_attacked_multimodal": false,
+      "other_model_seeds_verified": false
+    },
+    {
+      "architecture": "resmlp",
+      "static_code_path": true,
+      "checkpoint_inventory_and_hash": true,
+      "runtime_clean_phase2f": false,
+      "runtime_attacked_network_phase2e": false,
+      "runtime_attacked_radio": false,
+      "runtime_attacked_multimodal": false,
+      "other_model_seeds_verified": false
+    },
+    {
+      "architecture": "ft_transformer",
+      "static_code_path": true,
+      "checkpoint_inventory_and_hash": true,
+      "runtime_clean_phase2f": false,
+      "runtime_attacked_network_phase2e": false,
+      "runtime_attacked_radio": false,
+      "runtime_attacked_multimodal": false,
+      "other_model_seeds_verified": false
+    }
+  ],
+  "remaining_evaluator_limitations": [
+    "Evaluator records threshold but does not apply it; runners must apply the frozen threshold rule explicitly.",
+    "positive_class == 1 is not explicitly validated by the evaluator.",
+    "model_config, preprocessing statistics, primary_seed, class weight, split hashes, and library versions remain largely trusted.",
+    "Run/state-dict failures are not wrapped by the evaluator."
+  ],
+  "conclusion": "Static architecture, seed, modality, inventory, and file-hash coverage is complete for the frozen checkpoint grid. Experimental runtime coverage remains limited to mlp/seed 101 validation-only evidence, so full-grid readiness remains UNVERIFIED."
+}

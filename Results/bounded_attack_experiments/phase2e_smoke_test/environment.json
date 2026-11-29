@@ -1,0 +1,13 @@
+{
+  "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable": "C:\\Python314\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "torch": "2.15.0+cpu",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

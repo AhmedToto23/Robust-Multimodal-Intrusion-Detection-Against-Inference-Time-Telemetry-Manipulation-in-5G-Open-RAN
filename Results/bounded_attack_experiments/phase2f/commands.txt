@@ -1,0 +1,6 @@
+cmd /c 'echo === PHASE2F_START === > phase2f_execution.log && python -u run_phase2f_clean_integration.py >> phase2f_execution.log 2>&1 && echo EXIT_CODE=0 >> phase2f_execution.log || echo EXIT_CODE=1 >> phase2f_execution.log'
+cmd /c 'echo === RETRY_PROJECTION_AUDIT === >> phase2f_execution.log && python -u run_phase2f_clean_integration.py >> phase2f_execution.log 2>&1 && echo EXIT_CODE=0 >> phase2f_execution.log || echo EXIT_CODE=1 >> phase2f_execution.log'
+python -m compileall -q Results/bounded_attack_experiments/network_projection.py Results/bounded_attack_experiments/phase2e_smoke_test/run_phase2e_smoke_test.py
+python -m compileall -q Results/bounded_attack_experiments/network_projection.py Results/bounded_attack_experiments/phase2f/run_phase2f_clean_integration.py Results/bounded_attack_experiments/tests/test_phase2f_evaluator_coverage.py Results/bounded_attack_experiments/tests/test_phase2d_remediation.py
+cmd /c 'python -m unittest discover -s tests -v > phase2f\phase2f_tests.log 2>&1 && echo EXIT_CODE=0 >> phase2f\phase2f_tests.log || echo EXIT_CODE=1 >> phase2f\phase2f_tests.log'
+python -u build_phase2f_manifest.py

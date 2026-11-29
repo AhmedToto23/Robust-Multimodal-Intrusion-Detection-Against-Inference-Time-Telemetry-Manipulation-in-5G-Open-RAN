@@ -1,0 +1,2250 @@
+{
+  "schema_version": "phase2a.feature_constraints.v1",
+  "design_version": "phase2a.v1",
+  "purpose": "Foundation registry for second-generation bounded inference-time attacks.",
+  "training_ranges_source": "feature_ranges_train_raw embedded in saved checkpoints; training rows only",
+  "explicit_exclusions": [
+    "Observed full-dataset min/max values are not used as training ranges.",
+    "Radio plausibility flags are not physical limits.",
+    "No physical units are inferred where documentation is absent."
+  ],
+  "pusch_saturation_code": 63.5,
+  "feature_count": {
+    "network": 29,
+    "radio": 32,
+    "total": 61
+  },
+  "features": [
+    {
+      "feature_name": "pkts",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "deduplicated packets in the 1 s window",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 3.0,
+        "p01": 9.0,
+        "p99": 34965.479999999945,
+        "max": 38836.0
+      },
+      "documented_hard_constraints": [
+        "pkts > 0",
+        "no NaN, inf, or negative values"
+      ],
+      "algebraic_relationships": [
+        "all packet-count-derived features depend on pkts; single-feature changes may be inconsistent"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "bytes",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "sum of frame.len over the 1 s window",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 360.0,
+        "p01": 1368.0,
+        "p99": 43966171.319999896,
+        "max": 58095736.0
+      },
+      "documented_hard_constraints": [
+        "no NaN, inf, or negative values"
+      ],
+      "algebraic_relationships": [
+        "derived from packet lengths; not recomputable without packet-level rows"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "empirical_training_only",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "mean_len",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "bytes / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 65.97632590315142,
+        "p01": 66.0,
+        "p99": 2057.9867995917657,
+        "max": 3021.0204402515724
+      },
+      "documented_hard_constraints": [
+        "min_len <= mean_len <= max_len"
+      ],
+      "algebraic_relationships": [
+        "bytes / pkts; not recomputable without packet-level rows"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "empirical_training_only",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "std_len",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "packet-length standard deviation with variance clipped at zero",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1899.8727434949624,
+        "max": 3564.071850113543
+      },
+      "documented_hard_constraints": [
+        "no NaN, inf, or negative values"
+      ],
+      "algebraic_relationships": [
+        "variance clipped at zero; not recomputable without packet-level rows"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "empirical_training_only",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "min_len",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "minimum frame.len over the four 0.25 s sub-bins",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 44.0,
+        "p01": 44.0,
+        "p99": 1068.0,
+        "max": 1068.0
+      },
+      "documented_hard_constraints": [
+        "min_len <= mean_len <= max_len"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "empirical_training_only",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "max_len",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "maximum frame.len over the four 0.25 s sub-bins",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 88.0,
+        "p01": 88.0,
+        "p99": 15996.0,
+        "max": 17444.0
+      },
+      "documented_hard_constraints": [
+        "min_len <= mean_len <= max_len"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "empirical_training_only",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "burst_cv",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "coefficient of variation of the four 0.25 s packet counts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.002536009293287353,
+        "p99": 1.7320508076286063,
+        "max": 1.7320508077141792
+      },
+      "documented_hard_constraints": [
+        "no NaN, inf, or negative values"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "empirical_training_only",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "tcp_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "innermost TCP packet count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1"
+      ],
+      "algebraic_relationships": [
+        "protocol shares form a packet-count partition with udp_frac, icmp_frac, other_frac"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "udp_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "innermost UDP packet count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1"
+      ],
+      "algebraic_relationships": [
+        "protocol shares form a packet-count partition with tcp_frac, icmp_frac, other_frac"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "icmp_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "innermost ICMP packet count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1"
+      ],
+      "algebraic_relationships": [
+        "protocol shares form a packet-count partition with tcp_frac, udp_frac, other_frac"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "other_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "clip(1 - tcp_frac - udp_frac - icmp_frac, 0)",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 4.553486494113243e-17,
+        "max": 5.551115123125783e-17
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1"
+      ],
+      "algebraic_relationships": [
+        "other_frac = clip(1 - tcp_frac - udp_frac - icmp_frac, 0)"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only.",
+        "Training scale is near zero; z-space manipulation is numerically fragile."
+      ]
+    },
+    {
+      "feature_name": "gtp_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "packets with gtp in frame.protocols / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.02287494092173086,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "syn_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "TCP flags == 0x02 count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1",
+        "value <= tcp_frac"
+      ],
+      "algebraic_relationships": [
+        "tcp flag fraction <= tcp_frac"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "synack_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "TCP flags == 0x12 count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.0,
+        "max": 0.1904761904761904
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1",
+        "value <= tcp_frac"
+      ],
+      "algebraic_relationships": [
+        "tcp flag fraction <= tcp_frac"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "rst_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "TCP flags with bit 0x04 count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.5,
+        "max": 0.5605700712589073
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1",
+        "value <= tcp_frac"
+      ],
+      "algebraic_relationships": [
+        "tcp flag fraction <= tcp_frac"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "fin_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "TCP flags with bit 0x01 count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.0,
+        "max": 0.1643835616438356
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1",
+        "value <= tcp_frac"
+      ],
+      "algebraic_relationships": [
+        "tcp flag fraction <= tcp_frac"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "ackonly_frac",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "TCP flags == 0x10 count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [
+        "0 <= value <= 1",
+        "value <= tcp_frac"
+      ],
+      "algebraic_relationships": [
+        "tcp flag fraction <= tcp_frac"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "documented_hard_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "tcp_payload_mean",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "sum(tcp.len) / TCP packet count, else 0",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1973.821651747701,
+        "max": 2929.1203953279423
+      },
+      "documented_hard_constraints": [
+        "no NaN, inf, or negative values"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "empirical_training_only",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "udp_len_mean",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "sum(udp.length) / UDP packet count, else 0",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1456.7649113628058,
+        "max": 1463.7328244274809
+      },
+      "documented_hard_constraints": [
+        "no NaN, inf, or negative values"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "empirical_training_only",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "n_src",
+      "modality": "network",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "distinct hashed ip.src values",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 1.0,
+        "p01": 1.0,
+        "p99": 5.0,
+        "max": 5.0
+      },
+      "documented_hard_constraints": [
+        "nonnegative"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_count_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "n_dst",
+      "modality": "network",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "distinct hashed ip.dst values",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 1.0,
+        "p01": 1.0,
+        "p99": 5.0,
+        "max": 5.0
+      },
+      "documented_hard_constraints": [
+        "nonnegative"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_count_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "n_sport",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "distinct TCP/UDP source ports",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 1.0,
+        "p01": 1.0,
+        "p99": 13414.749999999995,
+        "max": 14601.0
+      },
+      "documented_hard_constraints": [
+        "nonnegative"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_count_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "n_dport",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "distinct TCP/UDP destination ports",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 1.0,
+        "p01": 1.0,
+        "p99": 65.0,
+        "max": 1002.0
+      },
+      "documented_hard_constraints": [
+        "nonnegative"
+      ],
+      "algebraic_relationships": [],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_count_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "ent_src",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "Shannon entropy of per-source packet counts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 2.1544349402601157,
+        "max": 2.2516291673878226
+      },
+      "documented_hard_constraints": [],
+      "algebraic_relationships": [
+        "nonnegative entropy derived from packet counts; not recomputable without packet-level rows"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_algebraic_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "ent_dst",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "Shannon entropy of per-destination packet counts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 2.1820058147602133,
+        "max": 2.235926350629033
+      },
+      "documented_hard_constraints": [],
+      "algebraic_relationships": [
+        "nonnegative entropy derived from packet counts; not recomputable without packet-level rows"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_algebraic_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "ent_dport",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "Shannon entropy of per-destination-port packet counts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 4.0,
+        "max": 9.936478890328448
+      },
+      "documented_hard_constraints": [],
+      "algebraic_relationships": [
+        "nonnegative entropy derived from packet counts; not recomputable without packet-level rows"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_algebraic_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "top_src_share",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "largest per-source packet count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.25,
+        "p01": 0.2525255102040816,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [],
+      "algebraic_relationships": [
+        "value is a largest-count share implied by derivation; no separate hard check documented"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_algebraic_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "top_dst_share",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "largest per-destination packet count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.2857142857142857,
+        "p01": 0.2857142857142857,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [],
+      "algebraic_relationships": [
+        "value is a largest-count share implied by derivation; no separate hard check documented"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_algebraic_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "top_dport_share",
+      "modality": "network",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "largest per-destination-port packet count / pkts",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0037842951750236,
+        "p01": 0.4321256038647342,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "documented_hard_constraints": [],
+      "algebraic_relationships": [
+        "value is a largest-count share implied by derivation; no separate hard check documented"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": false,
+      "evidence_source": [
+        "Network Dataset/network_data_report.md:42",
+        "Network Dataset/01b - Network cleaning.ipynb cells 6-12",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/network_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "derived_algebraic_plus_empirical",
+      "known_limitations": [
+        "Packet-level source CSVs are absent from the repository.",
+        "Consistent recomputation of derived network features from modified packets is unsupported.",
+        "Single-feature perturbations are bounded stress tests only."
+      ]
+    },
+    {
+      "feature_name": "rsrq_mean",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "mean over valid report-level rsrq",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": -14.75,
+        "p01": -12.75,
+        "p99": -10.5,
+        "max": -10.5
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source rsrq <= 0",
+        "documented plausibility bounds apply to source rsrq, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source rsrq stored dtype: float64"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "rsrq_std",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "std over valid report-level rsrq",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 1.9974999999999454,
+        "max": 3.75
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source rsrq <= 0"
+      ],
+      "algebraic_relationships": [
+        "source rsrq stored dtype: float64",
+        "rsrq_std is a window statistic recomputable from report-level rsrq rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "rsrq_min",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "min over valid report-level rsrq",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": -18.5,
+        "p01": -14.5,
+        "p99": -10.5,
+        "max": -10.5
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source rsrq <= 0",
+        "documented plausibility bounds apply to source rsrq, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source rsrq stored dtype: float64",
+        "rsrq_min is a window statistic recomputable from report-level rsrq rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "rsrq_max",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "max over valid report-level rsrq",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": -12.0,
+        "p01": -11.0,
+        "p99": -10.5,
+        "max": -10.5
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source rsrq <= 0",
+        "documented plausibility bounds apply to source rsrq, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source rsrq stored dtype: float64",
+        "rsrq_max is a window statistic recomputable from report-level rsrq rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "dlMcs_mean",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "mean over valid report-level dlMcs",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 3.0,
+        "p01": 8.0,
+        "p99": 27.0,
+        "max": 27.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source dlMcs <= 28",
+        "documented plausibility bounds apply to source dlMcs, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source dlMcs stored dtype: int64"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "dlMcs_std",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "std over valid report-level dlMcs",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 12.283683848458852,
+        "max": 12.727922061357855
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source dlMcs <= 28"
+      ],
+      "algebraic_relationships": [
+        "source dlMcs stored dtype: int64",
+        "dlMcs_std is a window statistic recomputable from report-level dlMcs rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "dlMcs_min",
+      "modality": "radio",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "min over valid report-level dlMcs",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 27.0,
+        "max": 27.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source dlMcs <= 28",
+        "documented plausibility bounds apply to source dlMcs, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source dlMcs stored dtype: int64",
+        "dlMcs_min is a window statistic recomputable from report-level dlMcs rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "dlMcs_max",
+      "modality": "radio",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "max over valid report-level dlMcs",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 3.0,
+        "p01": 9.0,
+        "p99": 27.0,
+        "max": 27.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source dlMcs <= 28",
+        "documented plausibility bounds apply to source dlMcs, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source dlMcs stored dtype: int64",
+        "dlMcs_max is a window statistic recomputable from report-level dlMcs rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "ulMcs_mean",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "mean over valid report-level ulMcs",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 3.0,
+        "p99": 17.0,
+        "max": 19.5
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source ulMcs <= 28",
+        "documented plausibility bounds apply to source ulMcs, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source ulMcs stored dtype: int64"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "ulMcs_std",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "std over valid report-level ulMcs",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 8.5,
+        "max": 11.575836902790224
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source ulMcs <= 28"
+      ],
+      "algebraic_relationships": [
+        "source ulMcs stored dtype: int64",
+        "ulMcs_std is a window statistic recomputable from report-level ulMcs rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "ulMcs_min",
+      "modality": "radio",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "min over valid report-level ulMcs",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 16.0,
+        "max": 18.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source ulMcs <= 28",
+        "documented plausibility bounds apply to source ulMcs, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source ulMcs stored dtype: int64",
+        "ulMcs_min is a window statistic recomputable from report-level ulMcs rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "ulMcs_max",
+      "modality": "radio",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "max over valid report-level ulMcs",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 4.0,
+        "p99": 27.0,
+        "max": 27.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source ulMcs <= 28",
+        "documented plausibility bounds apply to source ulMcs, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source ulMcs stored dtype: int64",
+        "ulMcs_max is a window statistic recomputable from report-level ulMcs rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "dlBler_mean",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "mean over valid report-level dlBler",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.20386311999999973,
+        "max": 0.4428855
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source dlBler <= 1",
+        "documented plausibility bounds apply to source dlBler, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source dlBler stored dtype: float64"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "dlBler_std",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "std over valid report-level dlBler",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.09526440999999997,
+        "max": 0.4428674999999999
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source dlBler <= 1"
+      ],
+      "algebraic_relationships": [
+        "source dlBler stored dtype: float64",
+        "dlBler_std is a window statistic recomputable from report-level dlBler rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "dlBler_min",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "min over valid report-level dlBler",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.1999091499999995,
+        "max": 0.341906
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source dlBler <= 1",
+        "documented plausibility bounds apply to source dlBler, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source dlBler stored dtype: float64",
+        "dlBler_min is a window statistic recomputable from report-level dlBler rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "dlBler_max",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "max over valid report-level dlBler",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.22771746999999998,
+        "max": 0.885753
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source dlBler <= 1",
+        "documented plausibility bounds apply to source dlBler, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source dlBler stored dtype: float64",
+        "dlBler_max is a window statistic recomputable from report-level dlBler rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "ulBler_mean",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "mean over valid report-level ulBler",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 1e-05,
+        "p01": 0.01231657,
+        "p99": 0.3361276199999973,
+        "max": 0.892861
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source ulBler <= 1",
+        "documented plausibility bounds apply to source ulBler, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source ulBler stored dtype: float64"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "ulBler_std",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "std over valid report-level ulBler",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.16533976465030914,
+        "max": 0.405159
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source ulBler <= 1"
+      ],
+      "algebraic_relationships": [
+        "source ulBler stored dtype: float64",
+        "ulBler_std is a window statistic recomputable from report-level ulBler rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "ulBler_min",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "min over valid report-level ulBler",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 0.28763386999999974,
+        "max": 0.892861
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source ulBler <= 1",
+        "documented plausibility bounds apply to source ulBler, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source ulBler stored dtype: float64",
+        "ulBler_min is a window statistic recomputable from report-level ulBler rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "ulBler_max",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "max over valid report-level ulBler",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 1e-05,
+        "p01": 0.01780447,
+        "p99": 0.44376846999999653,
+        "max": 0.898361
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: 0 <= source ulBler <= 1",
+        "documented plausibility bounds apply to source ulBler, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source ulBler stored dtype: float64",
+        "ulBler_max is a window statistic recomputable from report-level ulBler rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "pcmax_mean",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "mean over valid report-level pcmax",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 12.0,
+        "p01": 16.0,
+        "p99": 24.5,
+        "max": 25.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source pcmax <= 33",
+        "documented plausibility bounds apply to source pcmax, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source pcmax stored dtype: int64"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "pcmax_std",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "std over valid report-level pcmax",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 11.556623882239812,
+        "max": 12.5
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source pcmax <= 33"
+      ],
+      "algebraic_relationships": [
+        "source pcmax stored dtype: int64",
+        "pcmax_std is a window statistic recomputable from report-level pcmax rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "pcmax_min",
+      "modality": "radio",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "min over valid report-level pcmax",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 24.0,
+        "max": 25.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source pcmax <= 33",
+        "documented plausibility bounds apply to source pcmax, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source pcmax stored dtype: int64",
+        "pcmax_min is a window statistic recomputable from report-level pcmax rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "pcmax_max",
+      "modality": "radio",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "max over valid report-level pcmax",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 23.0,
+        "p01": 23.0,
+        "p99": 25.0,
+        "max": 25.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source pcmax <= 33",
+        "documented plausibility bounds apply to source pcmax, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source pcmax stored dtype: int64",
+        "pcmax_max is a window statistic recomputable from report-level pcmax rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "pucchSnr_mean",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "mean over valid report-level pucchSnr",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 3.0,
+        "p01": 11.010000000000002,
+        "p99": 25.0,
+        "max": 31.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source pucchSnr <= 60",
+        "documented plausibility bounds apply to source pucchSnr, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source pucchSnr stored dtype: int64"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "pucchSnr_std",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "std over valid report-level pucchSnr",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 9.93310961716756,
+        "max": 14.5
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source pucchSnr <= 60"
+      ],
+      "algebraic_relationships": [
+        "source pucchSnr stored dtype: int64",
+        "pucchSnr_std is a window statistic recomputable from report-level pucchSnr rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "pucchSnr_min",
+      "modality": "radio",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "min over valid report-level pucchSnr",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 25.0,
+        "max": 31.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source pucchSnr <= 60",
+        "documented plausibility bounds apply to source pucchSnr, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source pucchSnr stored dtype: int64",
+        "pucchSnr_min is a window statistic recomputable from report-level pucchSnr rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "pucchSnr_max",
+      "modality": "radio",
+      "data_type": "int64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "max over valid report-level pucchSnr",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 3.0,
+        "p01": 15.0,
+        "p99": 27.0,
+        "max": 32.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source pucchSnr <= 60",
+        "documented plausibility bounds apply to source pucchSnr, not directly to the derived statistic as a physical limit"
+      ],
+      "algebraic_relationships": [
+        "source pucchSnr stored dtype: int64",
+        "pucchSnr_max is a window statistic recomputable from report-level pucchSnr rows when window mapping is available"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "puschSnr_mean",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "mean over valid report-level puschSnr",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 8.5,
+        "p01": 12.0,
+        "p99": 25.0,
+        "max": 33.5
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source puschSnr <= 60",
+        "documented plausibility bounds apply to source puschSnr, not directly to the derived statistic as a physical limit",
+        "puschSnr == 63.5 is a saturation code and is excluded from every puschSnr_* statistic"
+      ],
+      "algebraic_relationships": [
+        "source puschSnr stored dtype: float64",
+        "windows with no valid non-saturated puschSnr report keep NaN"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Never introduce 63.5 as an ordinary measurement.",
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "puschSnr_std",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "std over valid report-level puschSnr",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 8.860022573334675,
+        "max": 23.13366954606784
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source puschSnr <= 60",
+        "puschSnr == 63.5 is a saturation code and is excluded from every puschSnr_* statistic"
+      ],
+      "algebraic_relationships": [
+        "source puschSnr stored dtype: float64",
+        "puschSnr_std is a window statistic recomputable from report-level puschSnr rows when window mapping is available",
+        "windows with no valid non-saturated puschSnr report keep NaN"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Never introduce 63.5 as an ordinary measurement.",
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "puschSnr_min",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "min over valid report-level puschSnr",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 0.0,
+        "p01": 0.0,
+        "p99": 22.5,
+        "max": 33.5
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source puschSnr <= 60",
+        "documented plausibility bounds apply to source puschSnr, not directly to the derived statistic as a physical limit",
+        "puschSnr == 63.5 is a saturation code and is excluded from every puschSnr_* statistic"
+      ],
+      "algebraic_relationships": [
+        "source puschSnr stored dtype: float64",
+        "puschSnr_min is a window statistic recomputable from report-level puschSnr rows when window mapping is available",
+        "windows with no valid non-saturated puschSnr report keep NaN"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Never introduce 63.5 as an ordinary measurement.",
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    },
+    {
+      "feature_name": "puschSnr_max",
+      "modality": "radio",
+      "data_type": "float64",
+      "raw_or_derived": "derived",
+      "source_kpi_or_derivation": "max over valid report-level puschSnr",
+      "preprocessing_method": "median, fitted on training rows only; standardisation (ddof=0) after imputation, fitted on training rows only",
+      "training_empirical": {
+        "unit": "raw feature units, training rows only",
+        "min": 8.5,
+        "p01": 12.0,
+        "p99": 31.0,
+        "max": 56.0
+      },
+      "documented_hard_constraints": [
+        "flag-only plausibility check: -30 <= source puschSnr <= 60",
+        "documented plausibility bounds apply to source puschSnr, not directly to the derived statistic as a physical limit",
+        "puschSnr == 63.5 is a saturation code and is excluded from every puschSnr_* statistic"
+      ],
+      "algebraic_relationships": [
+        "source puschSnr stored dtype: float64",
+        "puschSnr_max is a window statistic recomputable from report-level puschSnr rows when window mapping is available",
+        "windows with no valid non-saturated puschSnr report keep NaN"
+      ],
+      "inverse_standardization_available": true,
+      "raw_domain_perturbation_supported": true,
+      "consistent_recomputation_supported": true,
+      "evidence_source": [
+        "Radio Dataset/radio_preprocessing_v2.py:78-99",
+        "Radio Dataset/radio_quality_report_v2.md:280-285",
+        "Radio Dataset/radio_feature_columns_v2.json:390-425",
+        "Results/deep_learning_comparison/feature_names_and_preprocessing.json",
+        "Models/deep_learning/comparison/radio_mlp.pt:feature_ranges_train_raw"
+      ],
+      "constraint_confidence": "flag_only_plus_empirical",
+      "known_limitations": [
+        "Never introduce 63.5 as an ordinary measurement.",
+        "Radio plausibility ranges are verification flags only and are not physical limits.",
+        "Consistent recomputation requires report-level radio_clean.csv rows and window mapping."
+      ]
+    }
+  ]
+}

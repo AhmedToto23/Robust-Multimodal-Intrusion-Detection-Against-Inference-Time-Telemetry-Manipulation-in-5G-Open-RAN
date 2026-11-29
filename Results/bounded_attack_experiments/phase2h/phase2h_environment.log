@@ -1,0 +1,8 @@
+phase=phase2h
+python_version=3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+python_executable=C:\Python314\python.exe
+platform=Windows-11-10.0.26200-SP0
+cwd=D:\ds project\Robust-Multimodal-Intrusion-Detection-Git\Results\bounded_attack_experiments
+sha256 DESIGN_SPECIFICATION.md=56c6eeab9b6dc360ea71fe5d7337ff56c69e5b0f41339e93a24de83bbd4be7bc
+sha256 feature_constraints.json=45964cd8f7de3c407cf390528fc12a9a4ba5243e25f027e856d59e7c18781a25
+sha256 phase2f/checkpoint_hashes.json=ecf8ff1c354c439f694d305be6e42786aafd5b6ed84d6a80db6e90e8d289b995

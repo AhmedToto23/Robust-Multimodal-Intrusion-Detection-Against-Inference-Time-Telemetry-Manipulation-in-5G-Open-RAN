@@ -1,0 +1,6 @@
+{
+  "partition": "validation",
+  "raw_dataset_sha256": "47b867bcec55615442d37d7d00d1f71d8f51e65949d54b76ecfbaacceb8dd7f5",
+  "split_manifest_sha256": "e9090530e0ee8b753402d58d9829e662edafed307535d03f2deed7be25454c9e",
+  "radio_records_sha256": "14b277ce8225c5098c442c7435987de5a6b48ba4b2472772bfd78fe28684a78b"
+}
