@@ -1,0 +1,5 @@
+baseline,feature,detail,n,accuracy,macro_f1,attack_f1,benign_f1,attack_recall,attack_precision,fpr,roc_auc,pr_auc,tn,fp,fn,tp
+majority class,-,predict 1,802,0.7144638403990025,0.4167272727272727,0.8334545454545454,0.0,1.0,0.7144638403990025,1.0,0.5,0.7144638403990025,0,229,0,573
+best single feature (network),tcp_payload_mean,train AUC 0.9955 (rule x <= 0),802,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,229,0,0,573
+best single feature (radio),rsrq_min,train AUC 0.9613 (rule x >= -11),802,0.9538653366583542,0.9404187991799905,0.9687235841081995,0.9121140142517815,1.0,0.9393442622950819,0.1615720524017467,0.9192139737991266,0.9393442622950819,192,37,0,573
+best single feature (multimodal),tcp_payload_mean,train AUC 0.9955 (rule x <= 0),802,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,229,0,0,573

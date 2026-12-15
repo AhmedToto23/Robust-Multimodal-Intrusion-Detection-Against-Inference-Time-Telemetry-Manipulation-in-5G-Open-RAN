@@ -1,0 +1,2 @@
+task,accuracy,balanced_accuracy,macro_f1,majority_baseline_accuracy
+predict capture date from features (scenario-grouped CV),0.9929934766851897,0.985692925599894,0.9865910201919224,0.3476685189659338
