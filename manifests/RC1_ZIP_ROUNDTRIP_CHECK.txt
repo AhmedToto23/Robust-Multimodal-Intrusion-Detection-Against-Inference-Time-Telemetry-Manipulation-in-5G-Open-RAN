@@ -1,0 +1,6 @@
+ZIP ROUND-TRIP CHECK (separate from, and in addition to, release_candidate/RELEASE_TEST_RESULTS.txt; kept outside the ZIP)
+zip: mamba_research_release_candidate.zip  sha256 a0e800624bc17fde64c4ed3d4120f4fcf4d9bdadc50f07f9f8c6a6a3ea6d31be  (123 entries = 121 project files + SHA256SUMS.txt + RELEASE_TEST_RESULTS.txt)
+extracted to /tmp/rt; `sha256sum -c SHA256SUMS.txt` -> all 122 hashes verify
+run A: cd /tmp/rt && MAMBA_REPO_ROOT=<frozen repo> /home/claude/venv_mamba/bin/python -W error -m unittest discover -s mamba_research/tests -t .   -> Ran 95 tests ... OK
+run B: cd /tmp/rt && env -u MAMBA_REPO_ROOT python3 -W error -m unittest discover -s mamba_research/tests -t .   (system Python, NO torch, NO frozen repo) -> Ran 95 tests ... OK (skipped=38)
+after both runs (pycache removed): all 122 hashes still verify -> tests did not modify the extracted project.

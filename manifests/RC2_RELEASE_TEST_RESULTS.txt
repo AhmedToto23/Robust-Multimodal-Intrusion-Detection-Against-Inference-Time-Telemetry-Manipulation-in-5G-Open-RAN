@@ -1,0 +1,350 @@
+RELEASE-CANDIDATE 2 TEST RESULTS (executed against release_candidate_2/mamba_research, 937 files, includes Experiment 8 results)
+Generated: 2026-12-24 20:28 UTC | venv python 3.12.3, torch 2.15.0 | all runs with `python -W error` | counts parsed from the verbose logs and asserted equal to unittest's totals
+
+SUMMARY
+mode  ran  passed  failed  skipped  description
+1     100  100     0       0        venv + frozen repo (FULL)
+2     100  88      0       12       venv, MAMBA_REPO_ROOT unset
+3     100  67      0       33       system python3, no torch, repo available
+
+Commands (from release_candidate_2/): mode1 MAMBA_REPO_ROOT=<frozen repo> venv/bin/python -W error -m unittest discover -s mamba_research/tests -t . -v | mode2 same with env -u MAMBA_REPO_ROOT | mode3 python3 -W error -m unittest ... (system python, no torch)
+Skips are by design: mode 2 = 12 tests needing the frozen repository; mode 3 = 33 tests needing torch; mode 1 skips none. Tree integrity: 937/937 hashes identical before and after the test runs.
+New since RC1: tests/test_experiment_8_pipeline.py (5 tests); approval-file test now allows exactly the Experiment 8 approval and forbids final_test.approved.
+
+FULL VERBOSE LOGS
+
+----- mode 1 -----
+test_cv_cell_data_flow_with_spy_fit (mamba_research.tests.test_cv_leakage.CVLeakage.test_cv_cell_data_flow_with_spy_fit)
+Runs the real run_cv_cell path; fit() is a spy. Verifies exactly what training / early stopping / evaluation receive. ... ok
+test_final_refit_blocked_without_approval (mamba_research.tests.test_cv_leakage.CVLeakage.test_final_refit_blocked_without_approval) ... ok
+test_frozen_test_rows_are_never_used_or_transformed_in_cv (mamba_research.tests.test_cv_leakage.CVLeakage.test_frozen_test_rows_are_never_used_or_transformed_in_cv) ... ok
+test_preprocessing_ignores_heldout_and_test_rows (mamba_research.tests.test_cv_leakage.CVLeakage.test_preprocessing_ignores_heldout_and_test_rows) ... ok
+test_primary_lengths_have_both_classes_in_every_role (mamba_research.tests.test_cv_leakage.CVLeakage.test_primary_lengths_have_both_classes_in_every_role) ... ok
+test_roles_share_no_scenario_and_no_window_for_every_L (mamba_research.tests.test_cv_leakage.CVLeakage.test_roles_share_no_scenario_and_no_window_for_every_L) ... ok
+test_threshold_is_fixed_and_not_a_parameter (mamba_research.tests.test_cv_leakage.CVLeakage.test_threshold_is_fixed_and_not_a_parameter) ... ok
+test_derive_fixed_epochs_dev_only (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_derive_fixed_epochs_dev_only) ... ok
+test_early_stopping_uses_only_supplied_validation_data_and_restores_best (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_early_stopping_uses_only_supplied_validation_data_and_restores_best) ... ok
+test_fixed_epoch_fit_never_reads_validation (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_fixed_epoch_fit_never_reads_validation) ... ok
+test_seeded_build_is_a_function_of_the_seed_only (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_seeded_build_is_a_function_of_the_seed_only) ... ok
+test_audit_yields_reproduce (mamba_research.tests.test_data_pipeline.RealData.test_audit_yields_reproduce) ... ok
+test_feature_counts_and_no_forbidden (mamba_research.tests.test_data_pipeline.RealData.test_feature_counts_and_no_forbidden) ... ok
+test_folds (mamba_research.tests.test_data_pipeline.RealData.test_folds) ... ok
+test_split_counts (mamba_research.tests.test_data_pipeline.RealData.test_split_counts) ... ok
+test_known_counts_and_tolerant_mode (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_known_counts_and_tolerant_mode) ... ok
+test_preprocessor_train_only (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_preprocessor_train_only) ... ok
+test_row_mask_prevents_spanning_removed_rows (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_row_mask_prevents_spanning_removed_rows) ... ok
+test_strict_no_gap_no_boundary_crossing (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_strict_no_gap_no_boundary_crossing) ... ok
+test_target_is_last_label_and_causal (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_target_is_last_label_and_causal) ... ok
+test_validator_catches_violations (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_validator_catches_violations) ... ok
+test_clear_winner_is_selected_and_csv_and_report_are_written (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_clear_winner_is_selected_and_csv_and_report_are_written) ... ok
+test_executor_refuses_without_approval (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_executor_refuses_without_approval) ... ok
+test_null_keeps_baseline (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_null_keeps_baseline) ... ok
+test_plan_is_exactly_the_preregistered_design (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_plan_is_exactly_the_preregistered_design) ... ok
+test_pooled_rows_average_architectures (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_pooled_rows_average_architectures) ... ok
+test_every_module_imports_and_only_torch_modules_fail_without_torch (mamba_research.tests.test_imports.Imports.test_every_module_imports_and_only_torch_modules_fail_without_torch) ... ok
+test_causality (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_causality) ... ok
+test_deterministic (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_deterministic) ... ok
+test_encoder_sequence_causal_and_stream_equivalence (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_encoder_sequence_causal_and_stream_equivalence) ... ok
+test_scan_matches_numpy_references (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_scan_matches_numpy_references) ... ok
+test_shape_finite (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_shape_finite) ... ok
+test_step_equals_forward (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_step_equals_forward) ... ok
+test_adaptive_gate (mamba_research.tests.test_mamba_and_models.ModelTests.test_adaptive_gate) ... ok
+test_all_models_shape_and_finite (mamba_research.tests.test_mamba_and_models.ModelTests.test_all_models_shape_and_finite) ... ok
+test_dual_stream_untouched_stream_independence (mamba_research.tests.test_mamba_and_models.ModelTests.test_dual_stream_untouched_stream_independence) ... ok
+test_future_inputs_cannot_affect_earlier_hidden_states (mamba_research.tests.test_mamba_and_models.ModelTests.test_future_inputs_cannot_affect_earlier_hidden_states)
+For every sequence model: perturbing inputs at steps >= k leaves hidden states at steps < k bit-for-bit / numerically unchanged. ... ok
+test_gradients_flow (mamba_research.tests.test_mamba_and_models.ModelTests.test_gradients_flow) ... ok
+test_param_counts_match_analytic (mamba_research.tests.test_mamba_and_models.ModelTests.test_param_counts_match_analytic) ... ok
+test_prediction_depends_only_on_the_window_it_is_issued_at (mamba_research.tests.test_mamba_and_models.ModelTests.test_prediction_depends_only_on_the_window_it_is_issued_at)
+Final-step logits are unchanged by changes to steps AFTER the final step (there are none) and, for the current-window MLP, by all history. ... ok
+test_training_is_reproducible (mamba_research.tests.test_mamba_and_models.ModelTests.test_training_is_reproducible) ... ok
+test_unimodal_inputs (mamba_research.tests.test_mamba_and_models.ModelTests.test_unimodal_inputs) ... ok
+test_analytic_formulas_equal_real_parameter_counts_everywhere (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_analytic_formulas_equal_real_parameter_counts_everywhere) ... ok
+test_built_models_use_matched_widths_and_run (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_built_models_use_matched_widths_and_run) ... ok
+test_mamba_and_dual_stream_untouched (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_mamba_and_dual_stream_untouched) ... ok
+test_choice_is_closest_on_grid_deterministic_and_target_only (mamba_research.tests.test_param_matching.MatchingRules.test_choice_is_closest_on_grid_deterministic_and_target_only) ... ok
+test_every_matched_model_within_tolerance_for_every_input_and_length (mamba_research.tests.test_param_matching.MatchingRules.test_every_matched_model_within_tolerance_for_every_input_and_length) ... ok
+test_mamba_family_counts_unchanged_from_pilot (mamba_research.tests.test_param_matching.MatchingRules.test_mamba_family_counts_unchanged_from_pilot) ... ok
+test_registry_and_config_consistency (mamba_research.tests.test_param_matching.MatchingRules.test_registry_and_config_consistency) ... ok
+test_apply_hp_identical_across_architectures_and_non_mutating (mamba_research.tests.test_regularization_protocol.HpOverrides.test_apply_hp_identical_across_architectures_and_non_mutating) ... ok
+test_grid_budget_and_dev_only (mamba_research.tests.test_regularization_protocol.HpOverrides.test_grid_budget_and_dev_only) ... ok
+test_study_folds_are_valid_and_cover_both_classes_at_L10 (mamba_research.tests.test_regularization_protocol.HpOverrides.test_study_folds_are_valid_and_cover_both_classes_at_L10) ... ok
+test_false_selection_rate_under_the_null_is_low (mamba_research.tests.test_regularization_protocol.Selection.test_false_selection_rate_under_the_null_is_low) ... ok
+test_is_deterministic (mamba_research.tests.test_regularization_protocol.Selection.test_is_deterministic) ... ok
+test_keeps_baseline_when_nothing_clearly_better (mamba_research.tests.test_regularization_protocol.Selection.test_keeps_baseline_when_nothing_clearly_better) ... ok
+test_selects_clear_winner_and_lowest_error_among_qualifying (mamba_research.tests.test_regularization_protocol.Selection.test_selects_clear_winner_and_lowest_error_among_qualifying) ... ok
+test_early_stopping_config_is_exactly_the_shared_policy (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_early_stopping_config_is_exactly_the_shared_policy) ... ok
+test_matching_within_tolerance_for_all_inputs_and_all_lengths_including_exploratory (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_matching_within_tolerance_for_all_inputs_and_all_lengths_including_exploratory) ... ok
+test_only_the_experiment_8_approval_may_exist (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_only_the_experiment_8_approval_may_exist)
+Release candidate: no approvals. After the project owner approved Experiment 8, exactly that one file is allowed; nothing else, never final_test. ... ok
+test_param_matching_config_agrees_with_module (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_param_matching_config_agrees_with_module) ... ok
+test_cell_and_pass_counts_explicit (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_cell_and_pass_counts_explicit) ... ok
+test_csv_is_exactly_the_registry_generated_table (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_csv_is_exactly_the_registry_generated_table) ... ok
+test_dual_stream_excluded_from_unimodal_groups_only_because_they_need_both_streams (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_dual_stream_excluded_from_unimodal_groups_only_because_they_need_both_streams) ... ok
+test_exactly_one_active_csv_and_v1_is_quarantined (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_exactly_one_active_csv_and_v1_is_quarantined) ... ok
+test_expected_runs_is_models_times_seeds_per_row (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_expected_runs_is_models_times_seeds_per_row) ... ok
+test_model_counts_per_group (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_model_counts_per_group) ... ok
+test_files_the_reports_rely_on (mamba_research.tests.test_release_consistency.ReferencedFilesExist.test_files_the_reports_rely_on) ... ok
+test_requirements_pins_agree_with_lock (mamba_research.tests.test_release_consistency.ReferencedFilesExist.test_requirements_pins_agree_with_lock) ... ok
+test_param_report_target_and_tolerance (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_param_report_target_and_tolerance) ... ok
+test_prereg_report_numbers (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_prereg_report_numbers) ... ok
+test_regularisation_protocol_matches_experiment_8 (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_regularisation_protocol_matches_experiment_8) ... ok
+test_stale_pre_registration_counts_only_appear_in_historical_context (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_stale_pre_registration_counts_only_appear_in_historical_context) ... ok
+test_stopping_policy_in_analysis_and_reports (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_stopping_policy_in_analysis_and_reports) ... ok
+test_deterministic_and_effect_confined (mamba_research.tests.test_robustness_stats.Attacks.test_deterministic_and_effect_confined) ... ok
+test_different_windows_get_different_draws (mamba_research.tests.test_robustness_stats.Attacks.test_different_windows_get_different_draws) ... ok
+test_dropout_equals_median (mamba_research.tests.test_robustness_stats.Attacks.test_dropout_equals_median) ... ok
+test_grid_has_22_frozen_ids (mamba_research.tests.test_robustness_stats.Attacks.test_grid_has_22_frozen_ids) ... ok
+test_independent_of_global_rng_and_changes_with_attack_seed_or_salt (mamba_research.tests.test_robustness_stats.Attacks.test_independent_of_global_rng_and_changes_with_attack_seed_or_salt) ... ok
+test_masks (mamba_research.tests.test_robustness_stats.Attacks.test_masks) ... ok
+test_missing_block_rejected (mamba_research.tests.test_robustness_stats.Attacks.test_missing_block_rejected) ... ok
+test_missing_identifiers_rejected (mamba_research.tests.test_robustness_stats.Attacks.test_missing_identifiers_rejected) ... ok
+test_same_window_same_realization_across_overlapping_sequences_subsets_order_and_L (mamba_research.tests.test_robustness_stats.Attacks.test_same_window_same_realization_across_overlapping_sequences_subsets_order_and_L) ... ok
+test_severity_and_pattern_are_nested_same_eps (mamba_research.tests.test_robustness_stats.Attacks.test_severity_and_pattern_are_nested_same_eps) ... ok
+test_untouched_modality_and_clean_steps_bit_identical (mamba_research.tests.test_robustness_stats.Attacks.test_untouched_modality_and_clean_steps_bit_identical) ... ok
+test_metrics_match_sklearn (mamba_research.tests.test_robustness_stats.MetricsStats.test_metrics_match_sklearn) ... ok
+test_paired_and_bootstrap (mamba_research.tests.test_robustness_stats.MetricsStats.test_paired_and_bootstrap) ... ok
+test_single_class_scenarios_have_no_macro_f1 (mamba_research.tests.test_robustness_stats.MetricsStats.test_single_class_scenarios_have_no_macro_f1) ... ok
+test_loop_equals_closed_form (mamba_research.tests.test_robustness_stats.S6Reference.test_loop_equals_closed_form) ... ok
+test_prereg_counts_independent_arithmetic_and_registry (mamba_research.tests.test_robustness_stats.S6Reference.test_prereg_counts_independent_arithmetic_and_registry) ... ok
+test_pilot_policy_replay_reproduces_every_recorded_fit (mamba_research.tests.test_stopping.ReplayReproducesPilot.test_pilot_policy_replay_reproduces_every_recorded_fit) ... ok
+test_gain_is_measured_against_best_so_far_so_slow_drift_is_eventually_counted (mamba_research.tests.test_stopping.StopperSemantics.test_gain_is_measured_against_best_so_far_so_slow_drift_is_eventually_counted) ... ok
+test_min_delta_abs_ignores_tiny_gains (mamba_research.tests.test_stopping.StopperSemantics.test_min_delta_abs_ignores_tiny_gains) ... ok
+test_one_policy_in_config_and_no_per_model_override (mamba_research.tests.test_stopping.StopperSemantics.test_one_policy_in_config_and_no_per_model_override) ... ok
+test_patience_and_min_epochs (mamba_research.tests.test_stopping.StopperSemantics.test_patience_and_min_epochs) ... ok
+test_relative_delta_scales_with_best (mamba_research.tests.test_stopping.StopperSemantics.test_relative_delta_scales_with_best) ... ok
+test_replay_equals_streaming (mamba_research.tests.test_stopping.StopperSemantics.test_replay_equals_streaming) ... ok
+test_smoothing_is_trailing_and_causal (mamba_research.tests.test_stopping.StopperSemantics.test_smoothing_is_trailing_and_causal) ... ok
+test_all_24_recorded_pilot_traces_under_recommended_and_pilot_policy (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_all_24_recorded_pilot_traces_under_recommended_and_pilot_policy) ... ok
+test_synthetic_edge_cases (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_synthetic_edge_cases) ... ok
+test_trainconfig_defaults_and_loader_use_the_configured_policy (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_trainconfig_defaults_and_loader_use_the_configured_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 100 tests in 24.207s
+
+OK
+exit=0
+
+----- mode 2 -----
+test_cv_cell_data_flow_with_spy_fit (mamba_research.tests.test_cv_leakage.CVLeakage.test_cv_cell_data_flow_with_spy_fit)
+Runs the real run_cv_cell path; fit() is a spy. Verifies exactly what training / early stopping / evaluation receive. ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_final_refit_blocked_without_approval (mamba_research.tests.test_cv_leakage.CVLeakage.test_final_refit_blocked_without_approval) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_frozen_test_rows_are_never_used_or_transformed_in_cv (mamba_research.tests.test_cv_leakage.CVLeakage.test_frozen_test_rows_are_never_used_or_transformed_in_cv) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_preprocessing_ignores_heldout_and_test_rows (mamba_research.tests.test_cv_leakage.CVLeakage.test_preprocessing_ignores_heldout_and_test_rows) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_primary_lengths_have_both_classes_in_every_role (mamba_research.tests.test_cv_leakage.CVLeakage.test_primary_lengths_have_both_classes_in_every_role) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_roles_share_no_scenario_and_no_window_for_every_L (mamba_research.tests.test_cv_leakage.CVLeakage.test_roles_share_no_scenario_and_no_window_for_every_L) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_threshold_is_fixed_and_not_a_parameter (mamba_research.tests.test_cv_leakage.CVLeakage.test_threshold_is_fixed_and_not_a_parameter) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_derive_fixed_epochs_dev_only (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_derive_fixed_epochs_dev_only) ... ok
+test_early_stopping_uses_only_supplied_validation_data_and_restores_best (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_early_stopping_uses_only_supplied_validation_data_and_restores_best) ... ok
+test_fixed_epoch_fit_never_reads_validation (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_fixed_epoch_fit_never_reads_validation) ... ok
+test_seeded_build_is_a_function_of_the_seed_only (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_seeded_build_is_a_function_of_the_seed_only) ... ok
+test_audit_yields_reproduce (mamba_research.tests.test_data_pipeline.RealData.test_audit_yields_reproduce) ... skipped 'set MAMBA_REPO_ROOT to run real-data tests'
+test_feature_counts_and_no_forbidden (mamba_research.tests.test_data_pipeline.RealData.test_feature_counts_and_no_forbidden) ... skipped 'set MAMBA_REPO_ROOT to run real-data tests'
+test_folds (mamba_research.tests.test_data_pipeline.RealData.test_folds) ... skipped 'set MAMBA_REPO_ROOT to run real-data tests'
+test_split_counts (mamba_research.tests.test_data_pipeline.RealData.test_split_counts) ... skipped 'set MAMBA_REPO_ROOT to run real-data tests'
+test_known_counts_and_tolerant_mode (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_known_counts_and_tolerant_mode) ... ok
+test_preprocessor_train_only (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_preprocessor_train_only) ... ok
+test_row_mask_prevents_spanning_removed_rows (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_row_mask_prevents_spanning_removed_rows) ... ok
+test_strict_no_gap_no_boundary_crossing (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_strict_no_gap_no_boundary_crossing) ... ok
+test_target_is_last_label_and_causal (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_target_is_last_label_and_causal) ... ok
+test_validator_catches_violations (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_validator_catches_violations) ... ok
+test_clear_winner_is_selected_and_csv_and_report_are_written (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_clear_winner_is_selected_and_csv_and_report_are_written) ... ok
+test_executor_refuses_without_approval (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_executor_refuses_without_approval) ... ok
+test_null_keeps_baseline (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_null_keeps_baseline) ... ok
+test_plan_is_exactly_the_preregistered_design (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_plan_is_exactly_the_preregistered_design) ... ok
+test_pooled_rows_average_architectures (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_pooled_rows_average_architectures) ... ok
+test_every_module_imports_and_only_torch_modules_fail_without_torch (mamba_research.tests.test_imports.Imports.test_every_module_imports_and_only_torch_modules_fail_without_torch) ... ok
+test_causality (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_causality) ... ok
+test_deterministic (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_deterministic) ... ok
+test_encoder_sequence_causal_and_stream_equivalence (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_encoder_sequence_causal_and_stream_equivalence) ... ok
+test_scan_matches_numpy_references (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_scan_matches_numpy_references) ... ok
+test_shape_finite (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_shape_finite) ... ok
+test_step_equals_forward (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_step_equals_forward) ... ok
+test_adaptive_gate (mamba_research.tests.test_mamba_and_models.ModelTests.test_adaptive_gate) ... ok
+test_all_models_shape_and_finite (mamba_research.tests.test_mamba_and_models.ModelTests.test_all_models_shape_and_finite) ... ok
+test_dual_stream_untouched_stream_independence (mamba_research.tests.test_mamba_and_models.ModelTests.test_dual_stream_untouched_stream_independence) ... ok
+test_future_inputs_cannot_affect_earlier_hidden_states (mamba_research.tests.test_mamba_and_models.ModelTests.test_future_inputs_cannot_affect_earlier_hidden_states)
+For every sequence model: perturbing inputs at steps >= k leaves hidden states at steps < k bit-for-bit / numerically unchanged. ... ok
+test_gradients_flow (mamba_research.tests.test_mamba_and_models.ModelTests.test_gradients_flow) ... ok
+test_param_counts_match_analytic (mamba_research.tests.test_mamba_and_models.ModelTests.test_param_counts_match_analytic) ... ok
+test_prediction_depends_only_on_the_window_it_is_issued_at (mamba_research.tests.test_mamba_and_models.ModelTests.test_prediction_depends_only_on_the_window_it_is_issued_at)
+Final-step logits are unchanged by changes to steps AFTER the final step (there are none) and, for the current-window MLP, by all history. ... ok
+test_training_is_reproducible (mamba_research.tests.test_mamba_and_models.ModelTests.test_training_is_reproducible) ... ok
+test_unimodal_inputs (mamba_research.tests.test_mamba_and_models.ModelTests.test_unimodal_inputs) ... ok
+test_analytic_formulas_equal_real_parameter_counts_everywhere (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_analytic_formulas_equal_real_parameter_counts_everywhere) ... ok
+test_built_models_use_matched_widths_and_run (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_built_models_use_matched_widths_and_run) ... ok
+test_mamba_and_dual_stream_untouched (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_mamba_and_dual_stream_untouched) ... ok
+test_choice_is_closest_on_grid_deterministic_and_target_only (mamba_research.tests.test_param_matching.MatchingRules.test_choice_is_closest_on_grid_deterministic_and_target_only) ... ok
+test_every_matched_model_within_tolerance_for_every_input_and_length (mamba_research.tests.test_param_matching.MatchingRules.test_every_matched_model_within_tolerance_for_every_input_and_length) ... ok
+test_mamba_family_counts_unchanged_from_pilot (mamba_research.tests.test_param_matching.MatchingRules.test_mamba_family_counts_unchanged_from_pilot) ... ok
+test_registry_and_config_consistency (mamba_research.tests.test_param_matching.MatchingRules.test_registry_and_config_consistency) ... ok
+test_apply_hp_identical_across_architectures_and_non_mutating (mamba_research.tests.test_regularization_protocol.HpOverrides.test_apply_hp_identical_across_architectures_and_non_mutating) ... ok
+test_grid_budget_and_dev_only (mamba_research.tests.test_regularization_protocol.HpOverrides.test_grid_budget_and_dev_only) ... ok
+test_study_folds_are_valid_and_cover_both_classes_at_L10 (mamba_research.tests.test_regularization_protocol.HpOverrides.test_study_folds_are_valid_and_cover_both_classes_at_L10) ... skipped 'needs real data'
+test_false_selection_rate_under_the_null_is_low (mamba_research.tests.test_regularization_protocol.Selection.test_false_selection_rate_under_the_null_is_low) ... ok
+test_is_deterministic (mamba_research.tests.test_regularization_protocol.Selection.test_is_deterministic) ... ok
+test_keeps_baseline_when_nothing_clearly_better (mamba_research.tests.test_regularization_protocol.Selection.test_keeps_baseline_when_nothing_clearly_better) ... ok
+test_selects_clear_winner_and_lowest_error_among_qualifying (mamba_research.tests.test_regularization_protocol.Selection.test_selects_clear_winner_and_lowest_error_among_qualifying) ... ok
+test_early_stopping_config_is_exactly_the_shared_policy (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_early_stopping_config_is_exactly_the_shared_policy) ... ok
+test_matching_within_tolerance_for_all_inputs_and_all_lengths_including_exploratory (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_matching_within_tolerance_for_all_inputs_and_all_lengths_including_exploratory) ... ok
+test_only_the_experiment_8_approval_may_exist (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_only_the_experiment_8_approval_may_exist)
+Release candidate: no approvals. After the project owner approved Experiment 8, exactly that one file is allowed; nothing else, never final_test. ... ok
+test_param_matching_config_agrees_with_module (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_param_matching_config_agrees_with_module) ... ok
+test_cell_and_pass_counts_explicit (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_cell_and_pass_counts_explicit) ... ok
+test_csv_is_exactly_the_registry_generated_table (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_csv_is_exactly_the_registry_generated_table) ... ok
+test_dual_stream_excluded_from_unimodal_groups_only_because_they_need_both_streams (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_dual_stream_excluded_from_unimodal_groups_only_because_they_need_both_streams) ... ok
+test_exactly_one_active_csv_and_v1_is_quarantined (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_exactly_one_active_csv_and_v1_is_quarantined) ... ok
+test_expected_runs_is_models_times_seeds_per_row (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_expected_runs_is_models_times_seeds_per_row) ... ok
+test_model_counts_per_group (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_model_counts_per_group) ... ok
+test_files_the_reports_rely_on (mamba_research.tests.test_release_consistency.ReferencedFilesExist.test_files_the_reports_rely_on) ... ok
+test_requirements_pins_agree_with_lock (mamba_research.tests.test_release_consistency.ReferencedFilesExist.test_requirements_pins_agree_with_lock) ... ok
+test_param_report_target_and_tolerance (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_param_report_target_and_tolerance) ... ok
+test_prereg_report_numbers (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_prereg_report_numbers) ... ok
+test_regularisation_protocol_matches_experiment_8 (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_regularisation_protocol_matches_experiment_8) ... ok
+test_stale_pre_registration_counts_only_appear_in_historical_context (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_stale_pre_registration_counts_only_appear_in_historical_context) ... ok
+test_stopping_policy_in_analysis_and_reports (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_stopping_policy_in_analysis_and_reports) ... ok
+test_deterministic_and_effect_confined (mamba_research.tests.test_robustness_stats.Attacks.test_deterministic_and_effect_confined) ... ok
+test_different_windows_get_different_draws (mamba_research.tests.test_robustness_stats.Attacks.test_different_windows_get_different_draws) ... ok
+test_dropout_equals_median (mamba_research.tests.test_robustness_stats.Attacks.test_dropout_equals_median) ... ok
+test_grid_has_22_frozen_ids (mamba_research.tests.test_robustness_stats.Attacks.test_grid_has_22_frozen_ids) ... ok
+test_independent_of_global_rng_and_changes_with_attack_seed_or_salt (mamba_research.tests.test_robustness_stats.Attacks.test_independent_of_global_rng_and_changes_with_attack_seed_or_salt) ... ok
+test_masks (mamba_research.tests.test_robustness_stats.Attacks.test_masks) ... ok
+test_missing_block_rejected (mamba_research.tests.test_robustness_stats.Attacks.test_missing_block_rejected) ... ok
+test_missing_identifiers_rejected (mamba_research.tests.test_robustness_stats.Attacks.test_missing_identifiers_rejected) ... ok
+test_same_window_same_realization_across_overlapping_sequences_subsets_order_and_L (mamba_research.tests.test_robustness_stats.Attacks.test_same_window_same_realization_across_overlapping_sequences_subsets_order_and_L) ... ok
+test_severity_and_pattern_are_nested_same_eps (mamba_research.tests.test_robustness_stats.Attacks.test_severity_and_pattern_are_nested_same_eps) ... ok
+test_untouched_modality_and_clean_steps_bit_identical (mamba_research.tests.test_robustness_stats.Attacks.test_untouched_modality_and_clean_steps_bit_identical) ... ok
+test_metrics_match_sklearn (mamba_research.tests.test_robustness_stats.MetricsStats.test_metrics_match_sklearn) ... ok
+test_paired_and_bootstrap (mamba_research.tests.test_robustness_stats.MetricsStats.test_paired_and_bootstrap) ... ok
+test_single_class_scenarios_have_no_macro_f1 (mamba_research.tests.test_robustness_stats.MetricsStats.test_single_class_scenarios_have_no_macro_f1) ... ok
+test_loop_equals_closed_form (mamba_research.tests.test_robustness_stats.S6Reference.test_loop_equals_closed_form) ... ok
+test_prereg_counts_independent_arithmetic_and_registry (mamba_research.tests.test_robustness_stats.S6Reference.test_prereg_counts_independent_arithmetic_and_registry) ... ok
+test_pilot_policy_replay_reproduces_every_recorded_fit (mamba_research.tests.test_stopping.ReplayReproducesPilot.test_pilot_policy_replay_reproduces_every_recorded_fit) ... ok
+test_gain_is_measured_against_best_so_far_so_slow_drift_is_eventually_counted (mamba_research.tests.test_stopping.StopperSemantics.test_gain_is_measured_against_best_so_far_so_slow_drift_is_eventually_counted) ... ok
+test_min_delta_abs_ignores_tiny_gains (mamba_research.tests.test_stopping.StopperSemantics.test_min_delta_abs_ignores_tiny_gains) ... ok
+test_one_policy_in_config_and_no_per_model_override (mamba_research.tests.test_stopping.StopperSemantics.test_one_policy_in_config_and_no_per_model_override) ... ok
+test_patience_and_min_epochs (mamba_research.tests.test_stopping.StopperSemantics.test_patience_and_min_epochs) ... ok
+test_relative_delta_scales_with_best (mamba_research.tests.test_stopping.StopperSemantics.test_relative_delta_scales_with_best) ... ok
+test_replay_equals_streaming (mamba_research.tests.test_stopping.StopperSemantics.test_replay_equals_streaming) ... ok
+test_smoothing_is_trailing_and_causal (mamba_research.tests.test_stopping.StopperSemantics.test_smoothing_is_trailing_and_causal) ... ok
+test_all_24_recorded_pilot_traces_under_recommended_and_pilot_policy (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_all_24_recorded_pilot_traces_under_recommended_and_pilot_policy) ... ok
+test_synthetic_edge_cases (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_synthetic_edge_cases) ... ok
+test_trainconfig_defaults_and_loader_use_the_configured_policy (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_trainconfig_defaults_and_loader_use_the_configured_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 100 tests in 13.462s
+
+OK (skipped=12)
+exit=0
+
+----- mode 3 -----
+test_cv_cell_data_flow_with_spy_fit (mamba_research.tests.test_cv_leakage.CVLeakage.test_cv_cell_data_flow_with_spy_fit)
+Runs the real run_cv_cell path; fit() is a spy. Verifies exactly what training / early stopping / evaluation receive. ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_final_refit_blocked_without_approval (mamba_research.tests.test_cv_leakage.CVLeakage.test_final_refit_blocked_without_approval) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_frozen_test_rows_are_never_used_or_transformed_in_cv (mamba_research.tests.test_cv_leakage.CVLeakage.test_frozen_test_rows_are_never_used_or_transformed_in_cv) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_preprocessing_ignores_heldout_and_test_rows (mamba_research.tests.test_cv_leakage.CVLeakage.test_preprocessing_ignores_heldout_and_test_rows) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_primary_lengths_have_both_classes_in_every_role (mamba_research.tests.test_cv_leakage.CVLeakage.test_primary_lengths_have_both_classes_in_every_role) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_roles_share_no_scenario_and_no_window_for_every_L (mamba_research.tests.test_cv_leakage.CVLeakage.test_roles_share_no_scenario_and_no_window_for_every_L) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_threshold_is_fixed_and_not_a_parameter (mamba_research.tests.test_cv_leakage.CVLeakage.test_threshold_is_fixed_and_not_a_parameter) ... skipped 'needs MAMBA_REPO_ROOT and torch'
+test_derive_fixed_epochs_dev_only (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_derive_fixed_epochs_dev_only) ... skipped 'needs torch'
+test_early_stopping_uses_only_supplied_validation_data_and_restores_best (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_early_stopping_uses_only_supplied_validation_data_and_restores_best) ... skipped 'needs torch'
+test_fixed_epoch_fit_never_reads_validation (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_fixed_epoch_fit_never_reads_validation) ... skipped 'needs torch'
+test_seeded_build_is_a_function_of_the_seed_only (mamba_research.tests.test_cv_leakage.TrainingSemantics.test_seeded_build_is_a_function_of_the_seed_only) ... skipped 'needs torch'
+test_audit_yields_reproduce (mamba_research.tests.test_data_pipeline.RealData.test_audit_yields_reproduce) ... ok
+test_feature_counts_and_no_forbidden (mamba_research.tests.test_data_pipeline.RealData.test_feature_counts_and_no_forbidden) ... ok
+test_folds (mamba_research.tests.test_data_pipeline.RealData.test_folds) ... ok
+test_split_counts (mamba_research.tests.test_data_pipeline.RealData.test_split_counts) ... ok
+test_known_counts_and_tolerant_mode (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_known_counts_and_tolerant_mode) ... ok
+test_preprocessor_train_only (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_preprocessor_train_only) ... ok
+test_row_mask_prevents_spanning_removed_rows (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_row_mask_prevents_spanning_removed_rows) ... ok
+test_strict_no_gap_no_boundary_crossing (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_strict_no_gap_no_boundary_crossing) ... ok
+test_target_is_last_label_and_causal (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_target_is_last_label_and_causal) ... ok
+test_validator_catches_violations (mamba_research.tests.test_data_pipeline.SyntheticSequences.test_validator_catches_violations) ... ok
+test_clear_winner_is_selected_and_csv_and_report_are_written (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_clear_winner_is_selected_and_csv_and_report_are_written) ... ok
+test_executor_refuses_without_approval (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_executor_refuses_without_approval) ... ok
+test_null_keeps_baseline (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_null_keeps_baseline) ... ok
+test_plan_is_exactly_the_preregistered_design (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_plan_is_exactly_the_preregistered_design) ... ok
+test_pooled_rows_average_architectures (mamba_research.tests.test_experiment_8_pipeline.Pipeline.test_pooled_rows_average_architectures) ... ok
+test_every_module_imports_and_only_torch_modules_fail_without_torch (mamba_research.tests.test_imports.Imports.test_every_module_imports_and_only_torch_modules_fail_without_torch) ... ok
+test_causality (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_causality) ... skipped 'torch not installed'
+test_deterministic (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_deterministic) ... skipped 'torch not installed'
+test_encoder_sequence_causal_and_stream_equivalence (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_encoder_sequence_causal_and_stream_equivalence) ... skipped 'torch not installed'
+test_scan_matches_numpy_references (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_scan_matches_numpy_references) ... skipped 'torch not installed'
+test_shape_finite (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_shape_finite) ... skipped 'torch not installed'
+test_step_equals_forward (mamba_research.tests.test_mamba_and_models.MambaBlockTests.test_step_equals_forward) ... skipped 'torch not installed'
+test_adaptive_gate (mamba_research.tests.test_mamba_and_models.ModelTests.test_adaptive_gate) ... skipped 'torch not installed'
+test_all_models_shape_and_finite (mamba_research.tests.test_mamba_and_models.ModelTests.test_all_models_shape_and_finite) ... skipped 'torch not installed'
+test_dual_stream_untouched_stream_independence (mamba_research.tests.test_mamba_and_models.ModelTests.test_dual_stream_untouched_stream_independence) ... skipped 'torch not installed'
+test_future_inputs_cannot_affect_earlier_hidden_states (mamba_research.tests.test_mamba_and_models.ModelTests.test_future_inputs_cannot_affect_earlier_hidden_states)
+For every sequence model: perturbing inputs at steps >= k leaves hidden states at steps < k bit-for-bit / numerically unchanged. ... skipped 'torch not installed'
+test_gradients_flow (mamba_research.tests.test_mamba_and_models.ModelTests.test_gradients_flow) ... skipped 'torch not installed'
+test_param_counts_match_analytic (mamba_research.tests.test_mamba_and_models.ModelTests.test_param_counts_match_analytic) ... skipped 'torch not installed'
+test_prediction_depends_only_on_the_window_it_is_issued_at (mamba_research.tests.test_mamba_and_models.ModelTests.test_prediction_depends_only_on_the_window_it_is_issued_at)
+Final-step logits are unchanged by changes to steps AFTER the final step (there are none) and, for the current-window MLP, by all history. ... skipped 'torch not installed'
+test_training_is_reproducible (mamba_research.tests.test_mamba_and_models.ModelTests.test_training_is_reproducible) ... skipped 'torch not installed'
+test_unimodal_inputs (mamba_research.tests.test_mamba_and_models.ModelTests.test_unimodal_inputs) ... skipped 'torch not installed'
+test_analytic_formulas_equal_real_parameter_counts_everywhere (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_analytic_formulas_equal_real_parameter_counts_everywhere) ... skipped 'torch not installed'
+test_built_models_use_matched_widths_and_run (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_built_models_use_matched_widths_and_run) ... skipped 'torch not installed'
+test_mamba_and_dual_stream_untouched (mamba_research.tests.test_param_matching.MatchingAgainstTorch.test_mamba_and_dual_stream_untouched) ... skipped 'torch not installed'
+test_choice_is_closest_on_grid_deterministic_and_target_only (mamba_research.tests.test_param_matching.MatchingRules.test_choice_is_closest_on_grid_deterministic_and_target_only) ... ok
+test_every_matched_model_within_tolerance_for_every_input_and_length (mamba_research.tests.test_param_matching.MatchingRules.test_every_matched_model_within_tolerance_for_every_input_and_length) ... ok
+test_mamba_family_counts_unchanged_from_pilot (mamba_research.tests.test_param_matching.MatchingRules.test_mamba_family_counts_unchanged_from_pilot) ... ok
+test_registry_and_config_consistency (mamba_research.tests.test_param_matching.MatchingRules.test_registry_and_config_consistency) ... ok
+test_apply_hp_identical_across_architectures_and_non_mutating (mamba_research.tests.test_regularization_protocol.HpOverrides.test_apply_hp_identical_across_architectures_and_non_mutating) ... skipped 'needs torch (TrainConfig lives in training/train.py)'
+test_grid_budget_and_dev_only (mamba_research.tests.test_regularization_protocol.HpOverrides.test_grid_budget_and_dev_only) ... ok
+test_study_folds_are_valid_and_cover_both_classes_at_L10 (mamba_research.tests.test_regularization_protocol.HpOverrides.test_study_folds_are_valid_and_cover_both_classes_at_L10) ... ok
+test_false_selection_rate_under_the_null_is_low (mamba_research.tests.test_regularization_protocol.Selection.test_false_selection_rate_under_the_null_is_low) ... ok
+test_is_deterministic (mamba_research.tests.test_regularization_protocol.Selection.test_is_deterministic) ... ok
+test_keeps_baseline_when_nothing_clearly_better (mamba_research.tests.test_regularization_protocol.Selection.test_keeps_baseline_when_nothing_clearly_better) ... ok
+test_selects_clear_winner_and_lowest_error_among_qualifying (mamba_research.tests.test_regularization_protocol.Selection.test_selects_clear_winner_and_lowest_error_among_qualifying) ... ok
+test_early_stopping_config_is_exactly_the_shared_policy (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_early_stopping_config_is_exactly_the_shared_policy) ... ok
+test_matching_within_tolerance_for_all_inputs_and_all_lengths_including_exploratory (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_matching_within_tolerance_for_all_inputs_and_all_lengths_including_exploratory) ... ok
+test_only_the_experiment_8_approval_may_exist (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_only_the_experiment_8_approval_may_exist)
+Release candidate: no approvals. After the project owner approved Experiment 8, exactly that one file is allowed; nothing else, never final_test. ... ok
+test_param_matching_config_agrees_with_module (mamba_research.tests.test_release_consistency.ConfigAgreesWithCode.test_param_matching_config_agrees_with_module) ... ok
+test_cell_and_pass_counts_explicit (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_cell_and_pass_counts_explicit) ... ok
+test_csv_is_exactly_the_registry_generated_table (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_csv_is_exactly_the_registry_generated_table) ... ok
+test_dual_stream_excluded_from_unimodal_groups_only_because_they_need_both_streams (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_dual_stream_excluded_from_unimodal_groups_only_because_they_need_both_streams) ... ok
+test_exactly_one_active_csv_and_v1_is_quarantined (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_exactly_one_active_csv_and_v1_is_quarantined) ... ok
+test_expected_runs_is_models_times_seeds_per_row (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_expected_runs_is_models_times_seeds_per_row) ... ok
+test_model_counts_per_group (mamba_research.tests.test_release_consistency.PreregistrationCsvOnDisk.test_model_counts_per_group) ... ok
+test_files_the_reports_rely_on (mamba_research.tests.test_release_consistency.ReferencedFilesExist.test_files_the_reports_rely_on) ... ok
+test_requirements_pins_agree_with_lock (mamba_research.tests.test_release_consistency.ReferencedFilesExist.test_requirements_pins_agree_with_lock) ... ok
+test_param_report_target_and_tolerance (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_param_report_target_and_tolerance) ... ok
+test_prereg_report_numbers (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_prereg_report_numbers) ... ok
+test_regularisation_protocol_matches_experiment_8 (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_regularisation_protocol_matches_experiment_8) ... ok
+test_stale_pre_registration_counts_only_appear_in_historical_context (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_stale_pre_registration_counts_only_appear_in_historical_context) ... ok
+test_stopping_policy_in_analysis_and_reports (mamba_research.tests.test_release_consistency.ReportsAgreeWithCode.test_stopping_policy_in_analysis_and_reports) ... ok
+test_deterministic_and_effect_confined (mamba_research.tests.test_robustness_stats.Attacks.test_deterministic_and_effect_confined) ... ok
+test_different_windows_get_different_draws (mamba_research.tests.test_robustness_stats.Attacks.test_different_windows_get_different_draws) ... ok
+test_dropout_equals_median (mamba_research.tests.test_robustness_stats.Attacks.test_dropout_equals_median) ... ok
+test_grid_has_22_frozen_ids (mamba_research.tests.test_robustness_stats.Attacks.test_grid_has_22_frozen_ids) ... ok
+test_independent_of_global_rng_and_changes_with_attack_seed_or_salt (mamba_research.tests.test_robustness_stats.Attacks.test_independent_of_global_rng_and_changes_with_attack_seed_or_salt) ... ok
+test_masks (mamba_research.tests.test_robustness_stats.Attacks.test_masks) ... ok
+test_missing_block_rejected (mamba_research.tests.test_robustness_stats.Attacks.test_missing_block_rejected) ... ok
+test_missing_identifiers_rejected (mamba_research.tests.test_robustness_stats.Attacks.test_missing_identifiers_rejected) ... ok
+test_same_window_same_realization_across_overlapping_sequences_subsets_order_and_L (mamba_research.tests.test_robustness_stats.Attacks.test_same_window_same_realization_across_overlapping_sequences_subsets_order_and_L) ... ok
+test_severity_and_pattern_are_nested_same_eps (mamba_research.tests.test_robustness_stats.Attacks.test_severity_and_pattern_are_nested_same_eps) ... ok
+test_untouched_modality_and_clean_steps_bit_identical (mamba_research.tests.test_robustness_stats.Attacks.test_untouched_modality_and_clean_steps_bit_identical) ... ok
+test_metrics_match_sklearn (mamba_research.tests.test_robustness_stats.MetricsStats.test_metrics_match_sklearn) ... ok
+test_paired_and_bootstrap (mamba_research.tests.test_robustness_stats.MetricsStats.test_paired_and_bootstrap) ... ok
+test_single_class_scenarios_have_no_macro_f1 (mamba_research.tests.test_robustness_stats.MetricsStats.test_single_class_scenarios_have_no_macro_f1) ... ok
+test_loop_equals_closed_form (mamba_research.tests.test_robustness_stats.S6Reference.test_loop_equals_closed_form) ... ok
+test_prereg_counts_independent_arithmetic_and_registry (mamba_research.tests.test_robustness_stats.S6Reference.test_prereg_counts_independent_arithmetic_and_registry) ... ok
+test_pilot_policy_replay_reproduces_every_recorded_fit (mamba_research.tests.test_stopping.ReplayReproducesPilot.test_pilot_policy_replay_reproduces_every_recorded_fit) ... ok
+test_gain_is_measured_against_best_so_far_so_slow_drift_is_eventually_counted (mamba_research.tests.test_stopping.StopperSemantics.test_gain_is_measured_against_best_so_far_so_slow_drift_is_eventually_counted) ... ok
+test_min_delta_abs_ignores_tiny_gains (mamba_research.tests.test_stopping.StopperSemantics.test_min_delta_abs_ignores_tiny_gains) ... ok
+test_one_policy_in_config_and_no_per_model_override (mamba_research.tests.test_stopping.StopperSemantics.test_one_policy_in_config_and_no_per_model_override) ... ok
+test_patience_and_min_epochs (mamba_research.tests.test_stopping.StopperSemantics.test_patience_and_min_epochs) ... ok
+test_relative_delta_scales_with_best (mamba_research.tests.test_stopping.StopperSemantics.test_relative_delta_scales_with_best) ... ok
+test_replay_equals_streaming (mamba_research.tests.test_stopping.StopperSemantics.test_replay_equals_streaming) ... ok
+test_smoothing_is_trailing_and_causal (mamba_research.tests.test_stopping.StopperSemantics.test_smoothing_is_trailing_and_causal) ... ok
+test_all_24_recorded_pilot_traces_under_recommended_and_pilot_policy (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_all_24_recorded_pilot_traces_under_recommended_and_pilot_policy) ... skipped 'needs torch'
+test_synthetic_edge_cases (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_synthetic_edge_cases) ... skipped 'needs torch'
+test_trainconfig_defaults_and_loader_use_the_configured_policy (mamba_research.tests.test_stopping_integration.FitUsesSharedStopper.test_trainconfig_defaults_and_loader_use_the_configured_policy) ... skipped 'needs torch'
+
+----------------------------------------------------------------------
+Ran 100 tests in 12.148s
+
+OK (skipped=33)
+exit=0

@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "400 cell files, unique names": true,
+  "indices are exactly 0..399, each once": true,
+  "every cell equals the pre-registered plan entry (model, config, hp, seed, fold, L, input)": true,
+  "recorded lr / weight decay / dropout match the grid": true,
+  "each (architecture, config, seed, fold) occurs exactly once (8 x 5 x 2 x 5)": true,
+  "400 out-of-fold files, one per cell, lengths consistent with n_eval": true,
+  "evaluation scenarios are development scenarios inside the cell's own evaluation fold; no frozen-test scenario": true,
+  "no frozen-test scenario appears anywhere in the results": true,
+  "no failed cells": true,
+  "attempts.log: 400 STARTs, 400 ENDs, all ok, none duplicated or interrupted": true,
+  "plan fingerprint unchanged since --init": true,
+  "design files unchanged since --init (selection rule, grid, matching, stopping, training, cv runner, folds, config)": true,
+  "no unexpected files in the run directory": true
+ },
+ "problems": [],
+ "all_pass": true,
+ "n_dev_scenarios_evaluated": 26,
+ "n_test_scenarios_in_results": 0
+}

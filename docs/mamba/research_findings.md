@@ -1,0 +1,4 @@
+# Research findings
+
+**No scientific results about detection performance or robustness exist yet.** No experiment grid, final refit, test-scenario evaluation or robustness experiment has been run. The only fits so far are a 24-fit development-only pilot (timing, memory, convergence) and 2 development-only diagnostics of the stopping rule; they are engineering measurements, not findings, and nothing was selected from their metrics. This file will separate [E] existing frozen-project evidence, [N] new results, [H] hypotheses and [L] literature claims.
+Current [E] facts used for design are in `dataset_temporal_audit.md`. Current [H]: temporal context helps over the current-window baseline; Mamba state is vulnerable to persistent manipulated history; radio spread features may encode UE count; adaptive gates respond to manipulated modalities. None is supported or refuted yet.
