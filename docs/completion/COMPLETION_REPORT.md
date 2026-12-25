@@ -22,7 +22,7 @@
 | Recorded checksums; bounded-framework tests; requirements; title and README | FIXED AND VERIFIED |
 | Personal path in notebook 07 | FIXED at the branch tip; still in the public Git history |
 | Notebooks 08 to 10 | PARTIALLY VERIFIED: committed outputs read, not rerun |
-| Notebook 07 after pull request 7 | PARTIALLY VERIFIED: clean fusion scores reproduced, notebook not rerun |
+| Notebook 07 after pull request 7 | PARTIALLY VERIFIED: rerun in full on 2026-12-25; all confusion counts equal, some ranking scores differ by up to 0.0087 (`docs/evidence/R1_NOTEBOOK07_RERUN.md`) |
 | Radio XGBoost model file | PARTIALLY VERIFIED: its trees reproduce all stored predictions, but the file, saved on Linux, does not load directly on Windows (`docs/evidence/MODEL_REPRODUCTION.md`) |
 | Per-window manipulated predictions | UNRESOLVED: the 256 MB table is not in Git |
 | Physical realism of the manipulations | NOT APPLICABLE: not claimed |

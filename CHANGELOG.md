@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25: work package 3, approved reruns (local, awaiting review)
+
+Supervisor approval was reported by the implementation owner; the written approval has not yet been provided. The reruns used separate copies. No stored result, deep model or dataset was changed, and the paper was not changed.
+
+- **R1** (awaiting the supervisor): notebook 07 ran in full. All confusion counts are equal; some ranking scores differ by up to 0.0087, and the cause is not proved for every row. New tools: `compare_rerun.py`, `check_tied_scores.py`. See `docs/evidence/R1_NOTEBOOK07_RERUN.md`.
+- **D1** (awaiting an independent check): the rerun wrote the 18 documented file names.
+
 ## 2026-12-25: work package 2, environment (local, awaiting review)
 
 Approved by the implementation owner. No model was trained, notebook 07 was not run, and no stored result, model or dataset was changed.
