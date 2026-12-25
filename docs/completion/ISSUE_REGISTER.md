@@ -14,7 +14,7 @@ Collected from the reports in this repository and the readiness review of the pa
 | A2 | `paper/main.tex`, System Model and Limitations; `README.md`; `docs/DATA.md` | Alignment described as limited to one second, although the alignment report allows a clock difference of a few seconds | Medium | Disclosure | No |
 | A3 | `paper/main.tex`, Known Weaknesses | Possibly cut-off source files, concentrated duplicates and partial port-scan windows not mentioned | Medium | Disclosure | No |
 | A4 | `paper/main.tex`, Limitations | Planned manipulations that were not evaluated (drift, replay, only some windows) not mentioned | Medium | Disclosure | No |
-| A5 | `paper/main.tex`, Limitations | False-positive rate of up to 3.8% on held-out benign scenarios not mentioned | Medium | Disclosure | No |
+| A5 | `paper/main.tex`, Limitations | False-positive rate on held-out benign scenarios not mentioned: up to 3.8% for multimodal and 13.6% for radio-only models. The first correction (commit `e745f11`) gave only 3.8% | Medium | Disclosure | No |
 | A6 | `paper/main.tex`, Reproducibility | Larger probability differences in another environment not mentioned | Low | Disclosure | No |
 | A7 | `paper/main.tex`, Methodology, Conclusion, tables and references | Missing settings and formulas, missing caveats, missing spread, incomplete references | High for review, none for the numbers | Correction (commit `49db666`) | No |
 | A8 | `07_trust_aware_fusion.ipynb`, cells 0 and 17 | "18 saved checkpoints" and dropout indicator "essential" are misleading | Low | Clarified in `docs/methodology.md`; notebook kept as run | No |
