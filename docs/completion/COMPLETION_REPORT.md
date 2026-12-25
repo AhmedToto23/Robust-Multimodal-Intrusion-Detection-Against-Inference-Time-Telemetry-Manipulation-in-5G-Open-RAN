@@ -37,7 +37,7 @@
 
 **8. What are the limitations?** One testbed, one split, seven test scenarios, a payload shortcut, date confounding, synthetic non-adaptive manipulation, a possible clock difference between the two sources and no learned fusion baseline.
 
-**9. Is it reproducible?** The reported numbers, tables and figures can be recomputed from this repository. Full retraining was not attempted. Manipulated per-window predictions and the Mamba study cannot be reproduced from it.
+**9. Is it reproducible?** The main results and the paper's tables and figures can be recomputed from this repository. Full retraining was not attempted. Manipulated per-window predictions and the Mamba study cannot be reproduced from it.
 
 **10. Is the manuscript ready for submission?** Not yet. It needs a compiled PDF, the author list and venue, a confirmed statement on AI use, a check of the four questions against the project proposal, a read-through by the team, and preferably experiment P3, since the manipulation and fusion results still use models trained with the payload feature.
 

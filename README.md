@@ -48,7 +48,7 @@ Python 3.12 or newer.
 
 ```bash
 pip install -r requirements.txt
-python tools/verify_results.py          # recompute the published numbers from stored records
+python tools/verify_results.py          # recompute the main results from stored records
 python -m pytest tests                  # unit tests and clean checkpoint reproduction (about 20 s, CPU)
 python tools/make_paper_figures.py      # redraw the manuscript figures
 python tools/make_paper_tables.py       # rewrite the manuscript tables from records
