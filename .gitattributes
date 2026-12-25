@@ -1,0 +1,48 @@
+# Exact-byte checkout.
+# Recorded SHA-256 values (datasets, split manifest, reports, checkpoints) only verify if Git does not
+# convert line endings. Without this file, core.autocrlf=true (the Windows default) changes those bytes.
+* -text
+
+# These artifacts were hashed on Windows with CRLF endings; check them out that way on every platform.
+Models/deep_learning/comparison/dl_comparison_models.py text eol=crlf
+Results/bounded_attack_experiments/feature_constraints.json text eol=crlf
+Results/bounded_attack_experiments/logs/phase2d_tests.log text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/attack_provenance.json text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/clean_prediction_equivalence.json text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/environment.json text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/evaluator_descriptor.json text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/metrics.json text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/paired_predictions.csv text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/phase2d_snapshot_supplemental_manifest.csv text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/phase2e_execution.log text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/phase2e_summary.json text eol=crlf
+Results/bounded_attack_experiments/phase2e_smoke_test/phase2e_unit_tests.log text eol=crlf
+Results/bounded_attack_experiments/phase2f/c12_alignment_audit.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/checkpoint_hashes.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/dataset_hashes.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/environment.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/multimodal_clean_equivalence.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/multimodal_descriptor.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/multimodal_predictions.csv text eol=crlf
+Results/bounded_attack_experiments/phase2f/network_projection_audit.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/perturbation_fraction_explanation.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/phase2f_execution.log text eol=crlf
+Results/bounded_attack_experiments/phase2f/phase2f_source_manifest.csv text eol=crlf
+Results/bounded_attack_experiments/phase2f/phase2f_summary.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/phase2f_tests.log text eol=crlf
+Results/bounded_attack_experiments/phase2f/radio_clean_equivalence.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/radio_descriptor.json text eol=crlf
+Results/bounded_attack_experiments/phase2f/radio_predictions.csv text eol=crlf
+Results/bounded_attack_experiments/phase2f/validation_selection.json text eol=crlf
+Results/bounded_attack_experiments/phase2g/phase2g_compileall.log text eol=crlf
+Results/bounded_attack_experiments/phase2g/phase2g_static_tests.log text eol=crlf
+Results/bounded_attack_experiments/phase2h/checkpoint_integrity_report.json text eol=crlf
+Results/bounded_attack_experiments/phase2h/dry_structural_manifest.json text eol=crlf
+Results/bounded_attack_experiments/phase2h/phase2h_environment.log text eol=crlf
+Results/bounded_attack_experiments/phase2h/phase2h_tests.log text eol=crlf
+Results/deep_learning_comparison/configuration_used.json text eol=crlf
+Results/deep_learning_comparison/feature_names_and_preprocessing.json text eol=crlf
+Results/inference_time_attacks_release/attack_configuration.json text eol=crlf
+reports/experiment_8/config_summary.csv text eol=crlf
+reports/experiment_8/per_fit_results.csv text eol=crlf
+reports/experiment_8/scenario_errors.csv text eol=crlf
