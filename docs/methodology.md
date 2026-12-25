@@ -168,5 +168,5 @@ Mean macro-F1 over architectures, seeds and attacks:
 
 - The committed folder holds `defense_results.csv`, `ablation_results.csv` and `research_results.md`. Until 2026-12-25 notebook 07 saved the same tables as `trust_fusion_results_summary.csv`, `ablation_results_per_seed.csv` and `trust_fusion_report.md`; the files were probably renamed by hand, which the team should confirm. The notebook code now uses the committed names. Its saved outputs are from the earlier run and still show the old names.
 - `trust_config.yaml` was checked field by field against the values previously hard-coded in the notebook. The notebook was **not re-executed end to end** after the change.
-- A partial run in a different environment (PyTorch 2.5.1 CPU with MKL; the repository records 2.15.0+cpu) showed probability differences up to 3.115e-06, above the notebook's 1e-6 tolerance. At that tolerance 87 of 90 checkpoints pass.
+- A partial run in a different environment (PyTorch 2.5.1 CPU with MKL; the repository records 2.15.0+cpu) showed probability differences up to 3.115e-06, above the notebook's 1e-6 tolerance. At that tolerance 87 of 90 checkpoints pass. In the locked environment (`requirements-lock.txt`) all 90 pass with 1, 4 and 6 CPU threads; the largest difference is 2.2e-07 (`docs/evidence/MODEL_REPRODUCTION.md`).
 - `trust_config.yaml` adds a dependency on **PyYAML**.
