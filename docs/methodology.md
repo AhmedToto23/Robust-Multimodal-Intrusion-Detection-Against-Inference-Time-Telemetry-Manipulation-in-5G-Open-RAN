@@ -136,7 +136,7 @@ Mean macro-F1 over architectures, seeds and attacks:
 | Radio attacked | 0.9770 | 0.9735 | 0.9829 | 13.0% |
 | Both attacked | 0.8951 | 0.9084 | 0.9075 | 56.0% |
 
-- Trust-aware fusion helps clearly under network attacks and slightly under radio attacks.
+- Trust-aware fusion helps under network attacks (7 of 7 test scenarios). The small mean gain under radio attacks is not consistent: over early fusion it appears in 2 of 6 architectures. See `docs/evidence/VERIFICATION.md`.
 - It does not help the forced decision when both are attacked. It abstains on more than half of the windows there.
 - On clean data its false-positive rate is 1.09%, against 0.03% for uniform late fusion.
 

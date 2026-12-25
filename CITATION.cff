@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Robust Multimodal Intrusion Detection Against Inference-Time Telemetry Manipulation in 5G Open RAN"
+type: software
+authors:
+  - name: "Project team (author list and order to be confirmed)"
+repository-code: "https://github.com/AhmedToto23/Robust-Multimodal-Intrusion-Detection-Against-Inference-Time-Telemetry-Manipulation-in-5G-Open-RAN"
+references:
+  - type: data
+    title: "NetsLab-5GORAN-IDD"
+    doi: 10.34740/kaggle/ds/7416931
+    authors:
+      - name: "Network Softwarization and Security Labs (NetsLab), University College Dublin"

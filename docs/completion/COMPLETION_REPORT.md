@@ -1,0 +1,54 @@
+# Completion report (2026-12-25)
+
+**Overall status: PARTIALLY VERIFIED.** The code, records and documentation agree and the main numbers can be recomputed. The manuscript is a full draft but is not ready to submit; question 10 lists what is missing.
+
+## Answers
+
+**1. What was wrong initially?** See [INITIAL_ASSESSMENT.md](INITIAL_ASSESSMENT.md), section D.
+
+**2. What was corrected?** Pull request 7 was merged locally with its history. Checksums, tests, requirements, personal paths, README, overstated fusion wording and the missing manuscript were dealt with. No historical result was changed. See [CHANGELOG.md](../../CHANGELOG.md).
+
+**3. What was validated?**
+
+| Item | Status |
+|---|---|
+| Dataset counts, split integrity, payload shortcut, date confounding | VERIFIED |
+| Classical and deep results on intact data, from stored predictions | VERIFIED |
+| 90 deep checkpoints reproduce their clean predictions | VERIFIED |
+| Manipulation and fusion results, from stored per-seed counts | VERIFIED |
+| Mamba Experiment 8 run counts and selected configurations | VERIFIED |
+| Recorded checksums; bounded-framework tests; requirements; title and README | FIXED AND VERIFIED |
+| Personal path in notebook 07 | FIXED at the branch tip; still in the public Git history |
+| Notebooks 08 to 10 | PARTIALLY VERIFIED: committed outputs read, not rerun |
+| Notebook 07 after pull request 7 | PARTIALLY VERIFIED: clean fusion scores reproduced, notebook not rerun |
+| Radio XGBoost model file | PARTIALLY VERIFIED: metrics recomputed from predictions, model not loaded (xgboost not installed) |
+| Per-window manipulated predictions | UNRESOLVED: the 256 MB table is not in Git |
+| Physical realism of the manipulations | NOT APPLICABLE: not claimed |
+
+**4. Which experiments were already complete?** Classical baselines, deep comparison, manipulation study, fusion with ablations, diagnostics and Mamba Experiment 8. None had to be repeated.
+
+**5. Which additional experiments are necessary and approved?** None is approved and none was run. P1 (without the payload feature) is needed to support the clean-detection claims. P2 (benign data from another day) would strengthen the false-positive claims. See [PROPOSED_EXPERIMENTS.md](../PROPOSED_EXPERIMENTS.md).
+
+**6. What remains unresolved?** The effect of the payload shortcut on trained models; date confounding; one benign test scenario; missing files ([KNOWN_GAPS.md](../KNOWN_GAPS.md)); a licence for the team's code; author list and venue.
+
+**7. What can be claimed?** On this dataset, early fusion loses performance under synthetic manipulation. Trust-aware late fusion is better than early and uniform fusion under network manipulation in 7 of 7 test scenarios, mainly because it falls back to the intact radio model. It is not shown to help under radio manipulation or when both streams are manipulated. No scenario-level comparison is significant after Holm correction (smallest adjusted p = 0.094).
+
+**8. What are the limitations?** One testbed, one split, seven test scenarios, a payload shortcut, date confounding, synthetic non-adaptive manipulation and no learned fusion baseline.
+
+**9. Is it reproducible?** The reported numbers, tables and figures can be recomputed from this repository. Full retraining was not attempted. Manipulated per-window predictions and the Mamba study cannot be reproduced from it.
+
+**10. Is the manuscript ready for submission?** Not yet. It needs a compiled PDF, the author list and venue, a read-through by the team, and preferably experiment P1. Without P1 a reviewer can fairly say that the clean results rest on one artefact.
+
+## Treatment of each scientific issue
+
+| Issue | Affected claim | Can the records settle it? | Code fix | New experiment | Correction made |
+|---|---|---|---|---|---|
+| `tcp_payload_mean` shortcut | clean detection, network and multimodal | No; every such model used it | None; the feature is computed as designed | P1 | Disclosed in abstract, README and paper; claim withdrawn |
+| Date equals label | all detection claims | Partly (notebooks 08 and 09) | None | P2 | Disclosed; date-holdout recall reported |
+| Few benign scenarios | false-positive rate | Partly (benign holdouts) | None | P2 | FPR limited to this split |
+| Dependence between windows | significance | Yes | None | No | Scenario-level test in place of window-level claims |
+| Synthetic against physical manipulation | robustness | No | None | Outside the scope | Wording limited to feature space |
+| Matched comparisons | fusion against early fusion | Yes; inputs are identical | None | No | Paired table with runs, architectures and scenarios |
+| Trust-fusion effectiveness | defence claim | Yes | None | No | Claim limited to network manipulation; radio-only baseline shown |
+| Unseen attack groups | generalisation | Yes (notebooks 09 and 10) | None | No | Failure reported, with the range over three models |
+| Independent repetition | stability | Partly; seeds only | None | More data | Seeds described as training variation only |

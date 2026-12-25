@@ -1,0 +1,10 @@
+# Versions used for the verification run of 2026-12-25 (Python 3.14.7, Windows, CPU).
+# xgboost and PyYAML were not installed for that run; notebook 04 recorded xgboost 3.4.1.
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+torch==2.15.0+cpu
+matplotlib==3.11.2
+joblib==1.6.0
+pytest==9.2.0

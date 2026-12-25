@@ -10,7 +10,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper" / "figures"
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
-BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#8c8c8c"
+BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#8c8c8c"
 plt.rcParams.update({"font.size": 8, "axes.edgecolor": GRID, "axes.labelcolor": MUTED, "text.color": INK, "xtick.color": MUTED,
                      "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
                      "pdf.fonttype": 42, "savefig.bbox": "tight", "axes.titlesize": 8})
@@ -69,26 +69,8 @@ def scenario_differences():
     save(fig, "scenario_differences")
 
 
-def holdouts():
-    p = pd.read_csv(ROOT / "Results/diagnostics/protocol_summary.csv")
-    x = pd.read_csv(ROOT / "Results/temporal_diagnostics/cross_superfamily_results.csv")
-    p, x = p[p.model == "rf"], x[x.model == "rf"]
-    rows = [("Official split", p[p.protocol == "official_scenario_split"]), ("Unseen attack family", p[p.protocol == "leave_one_attack_family"]),
-            ("Unseen capture date", p[p.protocol == "leave_one_date_out"]), ("DoS group unseen", x[x.protocol == "no_DoS"]), ("DDoS group unseen", x[x.protocol == "no_DDoS"])]
-    fig, ax = plt.subplots(figsize=(3.5, 2.3))
-    for offset, feature_set, color in ((0.2, "network", BLUE), (0, "radio", ORANGE), (-0.2, "multimodal", AQUA)):
-        ax.plot([r.set_index("feature_set").attack_recall[feature_set] for _, r in rows], [4 - i + offset for i in range(5)], "o", ms=6, color=color,
-                mec="white", mew=0.8, label=feature_set.capitalize(), clip_on=False, zorder=3)
-    ax.set_yticks(range(5), [name for name, _ in reversed(rows)])
-    ax.set_xlim(0, 1)
-    ax.set_xlabel("Attack recall (random forest)")
-    style(ax)
-    ax.legend(loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.35, 1.18), handletextpad=0.1, columnspacing=1)
-    save(fig, "holdouts")
-
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     fusion_methods()
     scenario_differences()
-    holdouts()
