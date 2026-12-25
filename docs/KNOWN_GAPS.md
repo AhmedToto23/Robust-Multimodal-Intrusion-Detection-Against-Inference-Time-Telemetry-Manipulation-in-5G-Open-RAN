@@ -8,6 +8,7 @@ Files that documents or tests refer to but that were never committed. Nothing wa
 | `STAGE_C_CUSTODIAN_DEPLOYMENT_READINESS.md` | Stage D.1 protocol | Documentation only |
 | `attack_predictions.csv` (256 MB, SHA-256 `0d3d4494...dfcca`) | manipulation study | Per-window values cannot be rechecked here. Per-seed counts and scenario tables can. |
 | Mamba source code, RC1 and RC2 archives, per-fit cell files | `docs/mamba/`, `manifests/` | Experiment 8 cannot be rerun from this repository |
+| Project proposal and work specification | notebook 07, `docs/methodology.md` | The four research questions in the paper cannot be compared with the approved ones |
 | Original Experiment 8 erratum | `manifests/POST_RC2_ADDITIONS_4_SHA256SUMS.txt` | Only a transcription exists |
 | Earlier versions of notebook 06 | audit reports | Historical |
 

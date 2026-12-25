@@ -4,6 +4,8 @@ This document describes what is implemented in `trust_fusion.py` and `07_trust_a
 
 **Notebook name.** The work specification calls the defence notebook `06_trust_aware_fusion.ipynb`. In the repository it is `07_trust_aware_fusion.ipynb`, because `06` is the attack notebook. Some text inside notebook 07 still uses the old name.
 
+**Statements in notebook 07 that need care.** The notebook is kept as run. Its "18 saved checkpoints" are 18 files that hold 90 trained models. Its ablation heading calls the dropout indicator "essential"; the results show that removing it changes each mean by at most 0.0012 and matters mainly for complete dropout of the radio block (0.964 to 0.926).
+
 ## 1. Question
 
 Can trust-aware adaptive fusion reduce the effect of inference-time telemetry manipulation compared with standard multimodal fusion?
@@ -157,10 +159,10 @@ Mean macro-F1 over architectures, seeds and attacks:
 
 - **7 test scenarios, only 1 of them benign.** The false-positive rate rests on one benign scenario, and windows within a scenario are not independent.
 - **5 seeds.** Seeds vary model training, not the data.
-- **UTC-second alignment only.** No packet-to-UE correspondence.
+- **UTC-second alignment only.** The clocks may differ by a few seconds. No packet-to-UE correspondence.
 - **Synthetic attacks in standardised feature space.** They are not validated physical attacks. No claim of real-world 5G/O-RAN robustness is made.
 - **Session confounding.** All benign data comes from one capture date (`Results/diagnostics/summary.md`), and a single network feature separates the classes on the official test split.
-- **Unseen attack superfamilies.** Detection degrades sharply when DoS or DDoS is left out of training, with or without trust-aware fusion (`Results/trust_fusion_shift/summary.md`).
+- **Unseen attack superfamilies.** Detection degrades sharply when DoS or DDoS is left out of training, with or without trust-aware fusion. Uniform late fusion has the higher recall in both cases (`Results/trust_fusion_shift/summary.md`).
 
 ## 11. Reproducibility caveats
 

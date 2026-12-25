@@ -13,7 +13,7 @@ Some older reports use the working title *When One Sensor Lies*. They describe t
 | Trust-aware fusion, network manipulated | 0.994, against 0.942 for early and 0.966 for uniform late fusion; better in 7 of 7 test scenarios. The unmanipulated radio model alone scores 0.992. |
 | Trust-aware fusion, radio manipulated | 0.983, against 0.977 and 0.973; not consistent across architectures or scenarios. |
 | Trust-aware fusion, both manipulated | 0.907, against 0.895 and 0.908; no benefit over uniform late fusion. It abstains on 56% of windows. |
-| Unseen attack groups | Recall can collapse. With DDoS left out of training, multimodal classical models detect 20% to 76% of DDoS windows, depending on the model. |
+| Unseen attack groups | Recall can collapse. With DDoS left out of training, multimodal classical models detect 20% to 76% of DDoS windows, depending on the model. Trust-aware fusion does not fix this and is worse than uniform late fusion here (recall 0.252 against 0.379 without DDoS, 0.217 against 0.311 without DoS). |
 
 Read these numbers with the limitations below. They describe one dataset, one split and synthetic manipulations.
 
@@ -23,7 +23,7 @@ Read these numbers with the limitations below. They describe one dataset, one sp
 2. **Date and label are confounded.** All benign data come from one day (2025-04-14) on which no attack was recorded.
 3. **One benign test scenario.** The false-positive rate rests on Benign4 (229 windows).
 4. **Manipulations are synthetic.** They are label-independent changes in standardised feature space, not validated physical attacks, and they do not adapt to the defence.
-5. **Second-level alignment only.** No packet-to-UE correspondence is claimed.
+5. **Second-level alignment only.** The two clocks may differ by a few seconds, and no packet-to-UE correspondence is claimed.
 
 ## Pipeline
 
@@ -69,6 +69,7 @@ Rerunning notebooks 04 to 10 is not needed to check the results. Notebooks 06 an
 | [docs/EXPERIMENT_STATUS.md](docs/EXPERIMENT_STATUS.md) | What was run, what was only proposed |
 | [Results/payload_ablation_v1/README.md](Results/payload_ablation_v1/README.md) | Classical models with and without the payload feature |
 | [docs/PROPOSED_EXPERIMENTS.md](docs/PROPOSED_EXPERIMENTS.md) | Follow-up experiments and their status |
+| [docs/completion/ISSUE_REGISTER.md](docs/completion/ISSUE_REGISTER.md) | Open issues, their type and who decides |
 | [docs/KNOWN_GAPS.md](docs/KNOWN_GAPS.md) | Files that are cited but missing |
 | [docs/completion/COMPLETION_REPORT.md](docs/completion/COMPLETION_REPORT.md) | Audit outcome and open items |
 | [CHANGELOG.md](CHANGELOG.md) | Changes made during completion |

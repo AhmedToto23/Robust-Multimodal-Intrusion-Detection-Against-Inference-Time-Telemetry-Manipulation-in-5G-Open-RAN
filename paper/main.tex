@@ -53,7 +53,7 @@ We do not claim the first multimodal detector on this dataset, nor a new fusion 
 \section{System Model and O-RAN Context}
 We consider a monitoring function that receives two telemetry streams for the same period: packet records from the network side and per-device link reports from the radio side. A detector summarises each stream over one second and outputs the probability of an attack. Such a function could run near the RAN controllers. We evaluate it offline and make no claim about deployment, control-loop latency or integration with a specific controller.
 
-The streams are aligned by UTC second. This is alignment in time only: a radio record is not attributed to the packets of a particular device.
+The streams are aligned by UTC second. This is alignment in time only: a radio record is not attributed to the packets of a particular device, and reports of several devices are pooled in one window. The clocks of the two sources may differ by a few seconds. This cannot be resolved from the available files and was not corrected.
 
 \section{Threat Model}
 \textbf{Goal.} The adversary, or a fault with the same effect, makes the detector less reliable by altering telemetry after training and before inference.
@@ -79,6 +79,8 @@ Windows from one scenario are never divided. Training, validation and test sets 
 \textbf{Date confounding.} All benign data were captured on one day and all attacks on three other days. A model can predict the capture date from the features with a balanced accuracy of 0.986. Effects of class and of capture session cannot be separated.
 
 \textbf{Idle periods.} Benign captures contain 302 seconds without packets. These have no network window, so false positives are measured on active seconds only.
+
+\textbf{Capture quality.} Duplicate packets are concentrated in some captures, where they reach about 20\%, and several source files end at round row counts, which suggests that exports were cut off. We could not confirm this with the authors of the dataset. The three port scans give only eight windows, six of them covering part of a second.
 
 \section{Methodology}
 The study has four stages: (i) train and select models on intact data; (ii) apply the manipulations to the frozen test set; (iii) compare fusion rules on identical manipulated inputs; and (iv) test how the results depend on scenarios, dates and attack groups. All models are frozen before stage (ii). The decision threshold is 0.5 throughout.
@@ -160,7 +162,7 @@ Combined, high & bias $2$, corruption 50\%, $\sigma=0.5$ \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:settings} lists the 22 configurations of eight types. Corruption replaces values by standard normal draws, and dropout replaces them by the training median. The affected features are drawn once per type and block and are the same in every window. The combined type applies bias, corruption and noise in that order. Each configuration is applied to the network block, the radio block and both, with stored random seeds, and every model sees the same manipulated values.
+Table~\ref{tab:settings} lists the 22 configurations of eight types. Corruption replaces values by standard normal draws, and dropout replaces them by the training median. The affected features are drawn once per type and block and are the same in every window. The combined type applies bias, corruption and noise in that order. Each configuration is applied to the network block, the radio block and both, with stored random seeds, to every test window, and every model sees the same manipulated values.
 
 Two properties matter for interpretation. First, the values are not clipped to physical limits. Second, the dropout indicator of the defence looks for exactly the median values that the dropout manipulation inserts, so that case favours the defence.
 
@@ -301,18 +303,18 @@ An earlier seed-level analysis of manipulated against intact early-fusion result
 \section{Limitations}
 \begin{itemize}
 \item \textbf{One testbed and one split.} There are seven test scenarios, one of them with two windows. No external dataset was used.
-\item \textbf{One benign test scenario.} The FPR cannot be generalised. All benign data come from one day.
+\item \textbf{One benign test scenario.} The FPR cannot be generalised. When single benign scenarios were held out from the classical models, it reached 3.8\% in the worst case. All benign data come from one day.
 \item \textbf{Shortcut and confounding.} The payload feature was removed only for classical models on intact data. The deep models, and all results on manipulation and fusion, still use it.
-\item \textbf{Synthetic, non-adaptive manipulation.} Changes are made in feature space without physical limits. An attacker who knows the trust score could try to stay below its thresholds.
+\item \textbf{Synthetic, non-adaptive manipulation.} Changes are made in feature space without physical limits. An attacker who knows the trust score could try to stay below its thresholds. Gradual drift, replayed telemetry and manipulation of only some windows were not evaluated.
 \item \textbf{Baselines.} Learned uncertainty-aware fusion methods were not compared.
 \item \textbf{Test-set sensitivity plots.} Sweeps of $\beta$ and $\tau$ in the repository use test data. They are descriptive and were not used to choose settings.
-\item \textbf{Time.} All detectors treat windows as independent, and alignment is limited to one second.
+\item \textbf{Time.} All detectors treat windows as independent, and the two streams are aligned to one second at best, with a possible clock difference of a few seconds.
 \end{itemize}
 
 \section{Reproducibility and Data Availability}
 Code, processed tables, the split, 90 model checkpoints, predictions on intact data and per-seed results are in the project repository.\footnote{\url{https://github.com/AhmedToto23/Robust-Multimodal-Intrusion-Detection-Against-Inference-Time-Telemetry-Manipulation-in-5G-Open-RAN}} The source dataset is published under CC BY 4.0 \cite{netslab2025dataset}.
 
-A verification script recomputes the main results from stored predictions and confusion counts; all 30 checks pass. The checkpoints reproduce their stored probabilities on intact test data within $1.1\times10^{-7}$ with no changed decision. The per-window table of manipulated predictions (256~MB) is not in the repository, so results under manipulation can be recomputed from stored counts but not from individual predictions.
+A verification script recomputes the main results from stored predictions and confusion counts; all 30 checks pass. The checkpoints reproduce their stored probabilities on intact test data within $1.1\times10^{-7}$ with no changed decision in the environment used for verification. An earlier check with another PyTorch version found differences of up to $3.1\times10^{-6}$. The per-window table of manipulated predictions (256~MB) is not in the repository, so results under manipulation can be recomputed from stored counts but not from individual predictions.
 
 \section{Conclusion and Future Work}
 We measured how manipulated telemetry affects multimodal intrusion detection on 5G Open RAN testbed data. Early fusion degraded most when network features or both modalities were manipulated. Under network manipulation, trust-aware late fusion was more accurate than early and uniform fusion in all seven test scenarios, mainly by relying on the intact radio sensor. These differences were not significant after correction. It gave no consistent gain under radio manipulation and none over uniform fusion when both sensors were affected. Unseen attack groups remained a problem with and without it.

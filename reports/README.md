@@ -1,5 +1,7 @@
 # Reports index
 
+> **Note for this repository:** archives and folders under `mamba/` that are described below as present locally are on the original machine only. They are not in Git; see [known gaps](../docs/KNOWN_GAPS.md).
+
 Experiment records, decisions, and manuscript drafts. All copied/moved historical reports, closure records, proposals and review briefs here are byte-identical to their originals; the authoritative archives and historical manifests remain unchanged (see `../manifests/README.md`). The only non-historical addition in this directory is the recovered erratum transcription noted below.
 
 ## Experiment 8 — COMPLETED and CLOSED (development data only)

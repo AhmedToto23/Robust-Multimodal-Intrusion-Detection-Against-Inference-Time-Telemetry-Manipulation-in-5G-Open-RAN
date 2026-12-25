@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25: documentation errors from the issue register (local, for review)
+
+No experiment was run; no code, model or result file was changed.
+
+- `docs/completion/ISSUE_REGISTER.md`: all open issues with type, effect, required action and owner.
+- Paper: possible clock difference between the sources, capture quality, manipulations that were not evaluated, worst held-out false-positive rate, and reproduction differences in another environment.
+- README, methodology and completion report: unseen attacks, where uniform late fusion has the higher recall.
+- Methodology: two statements in notebook 07 clarified. Index pages for reports and manifests: which files are not in Git. Known gaps: the project proposal.
+
 ## 2026-12-25: manuscript corrections after a readiness review
 
 No experiment was run and no result file was changed.

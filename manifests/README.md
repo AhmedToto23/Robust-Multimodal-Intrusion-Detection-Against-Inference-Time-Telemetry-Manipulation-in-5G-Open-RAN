@@ -1,5 +1,7 @@
 # Integrity manifests and checksums
 
+> **Note for this repository:** archives and folders under `mamba/` that are described below as present locally are on the original machine only. They are not in Git; see [known gaps](../docs/KNOWN_GAPS.md).
+
 This directory collects the historical checksum and verification manifests in one browsable place. Every historical manifest file here is a **byte-identical copy** of a manifest stored in an original archive or under `mamba/files/`; the originals are preserved unchanged. This `README.md` is an index, not a historical manifest. Where two releases share a filename, the copies are disambiguated by `RC1_` / `RC2_` prefixes. No historical manifest has been overwritten or edited.
 
 | Copy in `manifests/` | Original location | Scope |
