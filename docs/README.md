@@ -1,5 +1,7 @@
 # Documentation index
 
+> Start with the [root README](../README.md), [methodology](methodology.md), [data](DATA.md) and [experiment status](EXPERIMENT_STATUS.md). The index below covers the separate Mamba study and historical audits; `mamba/` archives it mentions are not in Git ([known gaps](KNOWN_GAPS.md)).
+
 Architecture and research-methodology documentation. This directory provides browsable copies of the authoritative RC2 reports and separates them from historical/pre-RC1 snapshots. All copies are byte-identical to their sources; originals remain unchanged in `mamba/` and in the archives described in `../manifests/README.md`.
 
 **Path convention:** paths in this index are relative to the repository root unless prefixed with `./` or `../`; from this `docs/` directory, use `../mamba/...`, `../manifests/README.md`, etc. For the unavailable original erratum and the separate recovered transcription, see `../reports/README.md` and `../manifests/README.md`.

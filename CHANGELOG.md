@@ -1,0 +1,24 @@
+# Changelog
+
+## 2026-12-25: completion branch `research-completion`
+
+No manipulation was run and no historical result file was changed. The only new training is the approved experiment P1.
+
+### Merged
+- Pull request 7: `trust_config.yaml`, architecture diagram and methodology. The documents moved from `documentation/` to `docs/` and the diagram script to `tools/`.
+
+### Fixed
+- `.gitattributes`: files are checked out byte for byte, so recorded checksums match on Windows.
+- Bounded-attack framework: the validator now accepts the eight documented missing PUSCH SNR cells; one outdated assertion and one missing temporary folder were corrected; two test files that need uncommitted modules are skipped with a message.
+- `requirements.txt` lists what the code imports; `requirements-lock.txt` records the tested versions.
+- Notebook 07: heading number corrected from 06 to 07; a personal Windows path was removed from stored output.
+- `Results/attack_audit/ATTACK_IMPLEMENTATION_AUDIT.md`: a local path was replaced by a relative one.
+- `docs/methodology.md`: the summary of results under radio manipulation now matches the evidence.
+- README rewritten under the original title. The previous text is in `docs/history/README_before_completion.md`.
+
+### Added
+- `Results/payload_ablation_v1/` and `tools/run_payload_ablation.py`: experiment P1, 252 classical fits with and without `tcp_payload_mean`.
+- `tools/verify_results.py` with its report in `docs/evidence/`.
+- `tests/`: verifier, trust estimator, checkpoint reproduction and manuscript checks.
+- `paper/`: manuscript, bibliography, generated tables and figures.
+- Data, experiment status, known gaps, proposed experiments, assessment and completion documents; `CITATION.cff`.

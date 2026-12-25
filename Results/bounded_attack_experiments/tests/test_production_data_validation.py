@@ -39,7 +39,8 @@ class ProductionDataValidationTests(unittest.TestCase):
         records.loc[records["radio_window_id"] == first_id, "scenario"] = "MISMATCH"
         result = validate_radio_mapping(records, attack_input.sample_ids["radio"])
         self.assertFalse(result.ok)
-        self.assertIn("radio records disagree with scenario@timestamp encoded in radio_window_id", result.errors)
+        expected = "radio records disagree with scenario@timestamp encoded in radio_window_id"
+        self.assertTrue(any(error.startswith(expected) for error in result.errors), result.errors)
         with self.assertRaises(ProductionDataValidationError):
             result.require_verified()
 

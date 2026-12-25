@@ -1,4 +1,5 @@
 import sys
+import importlib.util
 import unittest
 from pathlib import Path
 
@@ -8,6 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from evaluation_harness import EvaluationHarness, HarnessConfig
+if importlib.util.find_spec("evaluator_interface") is None:
+    raise unittest.SkipTest("evaluator_interface.py was never committed to this repository (see docs/KNOWN_GAPS.md)")
+
 from evaluator_interface import (
     EXPECTED_CHECKPOINT_COUNT,
     EXPECTED_MODEL_RUN_COUNT,

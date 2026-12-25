@@ -1,0 +1,7 @@
+target,baseline,mean_diff_macro_f1,runs_better,runs,architectures_better,mean_diff_macro_f1_without_cnn,mean_diff_scenario_accuracy,scenarios_better,scenarios,p_sign_flip,p_holm
+network,early_fusion,0.052276,30,30,6,0.046863,0.031509,7,7,0.015625,0.093750
+network,uniform_late_fusion,0.027749,19,30,4,0.022766,0.029045,7,7,0.015625,0.093750
+radio,early_fusion,0.005813,10,30,2,0.000440,-0.002380,5,7,0.984375,1.000000
+radio,uniform_late_fusion,0.009355,21,30,5,0.014044,0.003443,5,7,0.703125,1.000000
+both,early_fusion,0.012349,13,30,3,0.001971,-0.007768,3,7,0.531250,1.000000
+both,uniform_late_fusion,-0.000912,11,30,2,0.000343,0.002756,5,7,0.546875,1.000000

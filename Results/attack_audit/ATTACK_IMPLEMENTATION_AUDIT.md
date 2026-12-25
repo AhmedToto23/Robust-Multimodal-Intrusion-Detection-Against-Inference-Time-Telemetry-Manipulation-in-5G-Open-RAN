@@ -4,7 +4,7 @@
 
 - Release notebook: `06_inference_time_telemetry_attacks_release.ipynb`; audit is static-only and did not execute notebook cells.
 - Results directory: `Results/inference_time_attacks_release/`.
-- Reconstructed from `D:\ds project\Robust-Multimodal-Intrusion-Detection-Git\Results\inference_time_attacks_release\attack_predictions.csv` (2,646,600 rows) and compared against the published per-seed and clean-baseline CSVs.
+- Reconstructed from `Results/inference_time_attacks_release/attack_predictions.csv` (local file, not in Git) (2,646,600 rows) and compared against the published per-seed and clean-baseline CSVs.
 - Threshold: `0.5`. Master attack seed: `20260`. Standardized space: `standardised features z=(x-mean)/scale using the saved training statistics`.
 - Published metadata claims `3,300` attack evaluations across `6` architectures, `3` model modalities, `5` seeds, `22` attacks and 5 target conditions.
 
