@@ -32,7 +32,7 @@ def test_labels_environments_and_files():
     for name in re.findall(r"\\input\{([^}]*)\}", SOURCE):
         assert (PAPER / f"{name}.tex").is_file()
     for name in re.findall(r"\\includegraphics\[[^]]*\]\{([^}]*)\}", SOURCE):
-        assert (PAPER / name).is_file() or (PAPER / "figures" / f"{name}.pdf").is_file()
+        assert any((PAPER / "figures" / f"{name}{suffix}").is_file() for suffix in ("", ".pdf"))
 
 
 def test_tables_match_records(tmp_path):

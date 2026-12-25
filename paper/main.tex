@@ -206,7 +206,7 @@ Table~\ref{tab:types} separates the manipulation types. Complete dropout of the 
 
 Table~\ref{tab:holdouts} reports classical models retrained under stricter protocols. Leaving out one attack family while keeping related ones has a modest effect. Leaving out a capture date reduces multimodal recall to between 0.692 and 0.756. If all DDoS attacks are left out, recall depends strongly on model and modality: radio models detect between 1\% and 52\% of windows, multimodal models between 20\% and 76\%, and network models at least 93\%. If all DoS attacks are left out, the network models are the weak ones. Because attack groups were captured on different days, group and date effects cannot be separated.
 
-Trust-aware fusion does not solve this problem. With random-forest detectors on \emph{intact} data, its recall is 0.252 without DDoS and 0.217 without DoS in training. The better single sensor reaches 0.927 and 0.272. Trust measures deviation from training data, and a new attack also deviates.
+Trust-aware fusion does not solve this problem. With random-forest detectors on \emph{intact} data, its recall is 0.252 without DDoS and 0.217 without DoS in training. The better single sensor reaches 0.927 and 0.272, and early fusion 0.165 and 0.615. These detectors were trained on fewer windows than those in Table~\ref{tab:holdouts}, because validation windows were set aside for calibration, so the values differ. Trust measures deviation from training data, and a new attack also deviates.
 
 \section{Ablations}
 We removed parts of the trust score while keeping $\beta$ and $\tau$. Under network, radio and joint manipulation the full method scores 0.994, 0.983 and 0.907.
