@@ -190,6 +190,24 @@ def check_fusion(c: Checks):
     return mean, cm, paired
 
 
+def compare_single_sensor() -> pd.DataFrame:
+    """Trust-aware fusion against the model of the sensor that is not manipulated (descriptive, no test)."""
+    base = RESULTS / "trust_aware_fusion"
+    runs = pd.read_csv(base / "trust_fusion_results_per_seed.csv").groupby(["attack_target", "method", "architecture", "seed"]).macro_f1.mean()
+    s = pd.read_csv(base / "trust_fusion_scenario_results.csv")
+    trust = s[s.method == "trust_aware_fusion"].groupby(["attack_target", "scenario_id"]).attacked_accuracy.mean()
+    p = pd.read_csv(RESULTS / "deep_learning_comparison" / "test_predictions.csv")
+    intact = (p.y_true == p.y_pred).groupby([p.modality, p.scenario_id]).mean()
+    records = []
+    for target, sensor in (("network", "radio"), ("radio", "network")):
+        dr = runs[target, "trust_aware_fusion"] - runs[target, f"{sensor}_only"]
+        arch, ds = dr.groupby("architecture").mean(), trust[target] - intact[sensor]
+        records.append({"target": target, "baseline": f"{sensor}_only", "mean_diff_macro_f1": dr.mean(), "runs_better": int((dr > 0).sum()), "runs": len(dr),
+                        "architectures_better": int((arch > 0).sum()), "mean_diff_macro_f1_without_cnn": arch.drop("cnn").mean(),
+                        "scenarios_better": int((ds > 1e-12).sum()), "scenarios": len(ds)})
+    return pd.DataFrame(records)
+
+
 def check_fusion_v2(c: Checks) -> pd.DataFrame:
     """Per-modality calibration variant (version 2) against version 1; returns the paired comparison."""
     data = {v: (pd.read_csv(RESULTS / folder / "trust_fusion_results_per_seed.csv"), pd.read_csv(RESULTS / folder / "trust_fusion_scenario_results.csv"))
@@ -270,6 +288,12 @@ def write(checks, facts, paired, v2) -> None:
               "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     lines += [f"| {r.target} | {r.baseline} | {r.mean_diff_macro_f1:+.4f} | {r.runs_better}/{r.runs} | {r.architectures_better}/6 | "
               f"{r.mean_diff_macro_f1_without_cnn:+.4f} | {r.scenarios_better}/{r.scenarios} | {r.p_sign_flip:.4f} | {r.p_holm:.4f} |" for r in paired.itertuples()]
+    single = compare_single_sensor()
+    single.to_csv(OUT / "fusion_single_sensor_comparison.csv", index=False, float_format="%.6f", lineterminator="\n")
+    lines += ["", "Against the single sensor that is not manipulated (descriptive, not tested):", "",
+              "| Manipulated | Intact sensor | Macro-F1 diff. | Runs better | Archs better | Diff. without CNN | Scenarios better |", "|---|---|---:|---:|---:|---:|---:|"]
+    lines += [f"| {r.target} | {r.baseline} | {r.mean_diff_macro_f1:+.4f} | {r.runs_better}/{r.runs} | {r.architectures_better}/6 | "
+              f"{r.mean_diff_macro_f1_without_cnn:+.4f} | {r.scenarios_better}/{r.scenarios} |" for r in single.itertuples()]
     v2.to_csv(OUT / "fusion_v2_comparison.csv", index=False, float_format="%.6f", lineterminator="\n")
     lines += ["", "## Version 2 of trust-aware fusion against version 1 (post-hoc)", "",
               "Version 1 is the main method. Same test as above; Holm adjustment covers these three comparisons.", "",

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-25: manuscript corrections after a readiness review
+
+No experiment was run and no result file was changed.
+
+- Results that were missing are now reported: uniform late fusion beats trust-aware fusion when DDoS or DoS attacks are unseen, and the dropout indicator matters for complete radio dropout.
+- Methods: manipulation settings, indicator and calibration formulas, classical search grid and fixed settings.
+- Tables: spread over 30 runs, and a comparison with the sensor that is not manipulated (`docs/evidence/fusion_single_sensor_comparison.csv`).
+- Wording narrowed in the abstract, results, discussion and conclusion. Stored latency figures added.
+- Related work: three papers added; reference details completed. New compact Fig. 1.
+- Draft statement on AI use, to be confirmed by the team.
+
 ## 2026-12-25: version 2 of trust-aware fusion added as an ablation
 
 - `Results/trust_aware_fusion_v2/`: records and code of version 2, copied unchanged from commit `95629fd` (branch `hopes-and-prayers`, by Hesham Kamh). Version 1 stays the main method and its files are untouched.

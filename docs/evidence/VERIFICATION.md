@@ -48,6 +48,13 @@ Positive = trust-aware fusion is better. Macro-F1 is averaged over 22 manipulati
 | both | early_fusion | +0.0123 | 13/30 | 3/6 | +0.0020 | 3/7 | 0.5312 | 1.0000 |
 | both | uniform_late_fusion | -0.0009 | 11/30 | 2/6 | +0.0003 | 5/7 | 0.5469 | 1.0000 |
 
+Against the single sensor that is not manipulated (descriptive, not tested):
+
+| Manipulated | Intact sensor | Macro-F1 diff. | Runs better | Archs better | Diff. without CNN | Scenarios better |
+|---|---|---:|---:|---:|---:|---:|
+| network | radio_only | +0.0018 | 25/30 | 6/6 | +0.0017 | 5/7 |
+| radio | network_only | +0.0193 | 27/30 | 6/6 | +0.0087 | 3/7 |
+
 ## Version 2 of trust-aware fusion against version 1 (post-hoc)
 
 Version 1 is the main method. Same test as above; Holm adjustment covers these three comparisons.

@@ -1,0 +1,3 @@
+target,baseline,mean_diff_macro_f1,runs_better,runs,architectures_better,mean_diff_macro_f1_without_cnn,scenarios_better,scenarios
+network,radio_only,0.001802,25,30,6,0.001673,5,7
+radio,network_only,0.019312,27,30,6,0.008656,3,7

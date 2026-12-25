@@ -11,7 +11,7 @@
 \maketitle
 
 \begin{abstract}
-Intrusion detection in Open Radio Access Networks (O-RAN) can combine network traffic with radio telemetry. A detector that uses both also depends on both, so a change in one stream at inference time may mislead it. We measure this dependence on the public NetsLab-5GORAN-IDD testbed data, aligned into 4,139 one-second windows from 35 capture scenarios. Six neural architectures are trained with five seeds on network, radio and combined features, and evaluated under 22 synthetic, label-independent manipulations of standardised features. Early fusion falls from a mean macro-F1 of 0.993 on clean data to 0.942 when network features are manipulated, 0.977 for radio and 0.895 for both. We evaluate a trust-aware late fusion that weights each modality by its deviation from clean training data. Under network manipulation it reaches 0.994, against 0.942 for early fusion and 0.966 for uniform late fusion, and is better in all seven test scenarios. The radio-only model scores 0.992 there, so the gain comes mainly from falling back to the intact sensor. Under radio manipulation the gain is small and inconsistent, and when both streams are manipulated there is none over uniform fusion. No scenario-level comparison with these baselines is significant after correction for multiple testing. One payload feature alone separates the classes perfectly on the test split. Removing it leaves most clean scores of classical models unchanged but lowers recall on some unseen attacks. Capture date is confounded with the label, which limits what near-perfect clean scores mean.
+Intrusion detection in Open Radio Access Networks (O-RAN) can combine network traffic with radio telemetry. A detector that uses both also depends on both, so a change in one stream at inference time may mislead it. We measure this dependence on the public NetsLab-5GORAN-IDD testbed data, aligned into 4,139 one-second windows from 35 capture scenarios. Six neural architectures are trained with five seeds on network, radio and combined features, and evaluated under 22 synthetic, label-independent manipulations of standardised features, whose physical feasibility was not tested. Early fusion falls from a mean macro-F1 of 0.993 on clean data to 0.942 when network features are manipulated, 0.977 for radio and 0.895 for both. We evaluate a trust-aware late fusion that weights each modality by its deviation from clean training data. Under network manipulation it reaches 0.994, against 0.942 for early fusion and 0.966 for uniform late fusion, and is more accurate in all seven test scenarios. The radio-only model scores 0.992 there, so the gain comes mainly from falling back to the intact sensor. The gain is small and inconsistent under radio manipulation, and there is none over uniform fusion when both streams are manipulated. No scenario-level comparison with these baselines is significant after correction for multiple testing. One payload feature alone separates the classes perfectly on the test split. Removing it leaves most clean scores of classical models unchanged but lowers recall on some unseen attacks. Capture date is confounded with the label, which limits what near-perfect clean scores mean.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -42,9 +42,9 @@ Robustness results are easy to overstate. Averages over many manipulations and s
 We do not claim the first multimodal detector on this dataset, nor a new fusion principle.
 
 \section{Related Work}
-\textbf{O-RAN security and detection.} Surveys describe the O-RAN architecture and its security problems \cite{polese2023oran,liyanage2022openran}, and Groen \emph{et al.} evaluate security mechanisms on its interfaces and platforms \cite{groen2024security}. 5G-NIDD provides labelled traffic from a 5G network \cite{samarakoon2022nidd}. NetsLab-5GORAN-IDD adds radio measurements to packet captures \cite{netslab2025dataset}; its authors use radio signals for detection in distributed applications \cite{civciss2025silent}. The closest study is by Fard \emph{et al.} \cite{fard2026crosslayer}, who fuse radio telemetry with flow records from the same dataset family under run-disjoint evaluation and find mixed gains from fusion. They address intact telemetry. We study what happens when it is manipulated.
+\textbf{O-RAN security and detection.} Surveys describe the O-RAN architecture and its security problems \cite{polese2023oran,liyanage2022openran}, and Groen \emph{et al.} evaluate security mechanisms on its interfaces and platforms \cite{groen2024security}. 5G-NIDD provides labelled traffic from a 5G network \cite{samarakoon2022nidd}. NetsLab-5GORAN-IDD adds radio measurements to packet captures \cite{netslab2025dataset}; its authors use radio signals for detection in distributed applications \cite{civciss2025silent}. The closest study is by Fard \emph{et al.} \cite{fard2026crosslayer}, who fuse radio telemetry with flow records from the same dataset family under run-disjoint evaluation and find mixed gains from fusion. They compare detection rates and time to detection across modalities; we study how such detectors behave when a modality is manipulated. Salavati \emph{et al.} \cite{salavati2026kpi} combine numerical KPI windows with text summaries for anomaly detection in 5G and Open RAN telemetry. Their text describes the same KPI window, whereas our two inputs come from separate sources.
 
-\textbf{Attacks on learning in O-RAN.} Chiejina \emph{et al.} analyse adversarial attacks on O-RAN intelligence and defences against them \cite{chiejina2024system}. Those attacks are optimised against a model. Ours are not, so our results are not a bound on what an adaptive attacker could achieve.
+\textbf{Attacks on learning in O-RAN.} Chiejina \emph{et al.} analyse adversarial attacks on O-RAN intelligence and defences against them \cite{chiejina2024system}. Aizikovich \emph{et al.} \cite{aizikovich2025rogue} show that a malicious cell can report false indicators to mislead traffic steering, and propose a detector for it. Dayaratne \emph{et al.} \cite{dayaratne2025robust} alter characters in control messages held in the shared data layer and report that autoencoder detectors stop working on them. These studies show that telemetry inside O-RAN can be a target. They do not compare fusion rules when one of two sensors is wrong. Optimised attacks also differ from ours, which are not adapted to a model, so our results are not a bound on what an adaptive attacker could achieve.
 
 \textbf{Fusion with unreliable inputs.} Trusted multi-view classification combines views by estimated uncertainty \cite{han2021trusted}, and later work gives conditions under which dynamic fusion of low-quality data helps \cite{zhang2023provable}. The rule evaluated here follows the same idea with simple statistical indicators and no additional training. We do not compare against these learned methods.
 
@@ -84,28 +84,39 @@ Windows from one scenario are never divided. Training, validation and test sets 
 The study has four stages: (i) train and select models on intact data; (ii) apply the manipulations to the frozen test set; (iii) compare fusion rules on identical manipulated inputs; and (iv) test how the results depend on scenarios, dates and attack groups. All models are frozen before stage (ii). The decision threshold is 0.5 throughout.
 
 \section{Classical and Deep Learning Architectures}
-The classical models are logistic regression, random forest \cite{breiman2001random} and XGBoost \cite{chen2016xgboost}. A small grid is searched on the validation set.
+The classical models are logistic regression, random forest \cite{breiman2001random} and XGBoost \cite{chen2016xgboost}. They are implemented with scikit-learn \cite{pedregosa2011scikit} and the XGBoost library. Hyperparameters are chosen by macro-F1 on the validation set from a small grid: $C\in\{0.01,0.1,1,10\}$ for logistic regression; depth 5, 10 or unlimited and leaf size 1 or 5 for random forest (300 trees); and depth 3 or 5 and learning rate 0.05 or 0.1 for XGBoost (200 trees). The tests on unseen conditions and on the payload feature use fixed settings instead: logistic regression ($C=0.1$), random forest (200 trees, depth 10) and histogram gradient boosting (200 iterations, depth 5, learning rate 0.1).
 
 The deep models are a multilayer perceptron (256, 128 and 64 units), a one-dimensional convolutional network (CNN; 32 and 64 channels), LSTM \cite{hochreiter1997lstm} and GRU \cite{cho2014gru} networks (64 units), a residual MLP (three blocks of width 96) and an FT-Transformer \cite{gorishniy2021revisiting} (two layers, four heads, token size 64). The CNN, LSTM and GRU process the \emph{feature vector} as a sequence. They do not see earlier windows and are not temporal models. The order of features has no physical meaning, which may explain the weak network-only CNN.
 
 Each deep model is trained on network, radio and combined features with seeds 101, 202, 303, 404 and 505, giving 90 models. Early fusion is the model trained on the 61 combined features.
 
 \section{Trust-Aware Fusion Methodology}
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{architecture.png}
-\caption{Trust-aware late fusion. Each modality has its own detector and trust estimator, fitted on clean training data.}
+\includegraphics[width=\textwidth]{architecture}
+\caption{Trust-aware late fusion. Detectors and anomaly references are fitted on clean training data; $\beta$ and $\tau$ are set on clean validation data.}
 \label{fig:architecture}
-\end{figure}
+\end{figure*}
 
 Fig.~\ref{fig:architecture} shows the method. Let $P_N$ and $P_R$ be the attack probabilities of the network-only and radio-only models. Uniform late fusion averages them. Trust-aware fusion computes
 \begin{equation}
 P_F=\frac{T_N P_N+T_R P_R}{T_N+T_R+\varepsilon},\qquad \varepsilon=10^{-8},
 \end{equation}
-where $T_m\in(0,1]$ is the trust in modality $m\in\{N,R\}$.
+where $T_m\in(0,1]$ is the trust in modality $m\in\{N,R\}$. If both trust values are practically zero, $P_F$ is the plain average.
 
 \subsection{Anomaly Indicators}
-Four indicators are computed for each modality: (1) the Mahalanobis distance to clean training data with a shrinkage covariance \cite{ledoit2004well}; (2) the mean of the largest 15\% of robust deviations; (3) the weighted share of features that equal their training median, which signals imputed or dropped values; and (4) the entropy of the detector output, related to confidence-based detection of abnormal inputs \cite{hendrycks2017baseline}. Each is converted to an excess $e$ over a high quantile of its clean training distribution and is zero below it. The anomaly score is
+Four indicators are computed for each modality from the standardised features $z_j$, $j=1,\dots,F$:
+\begin{enumerate}
+\item the Mahalanobis distance to clean training data, divided by $\sqrt{F}$, with a shrinkage covariance \cite{ledoit2004well};
+\item the mean of the largest 15\% of the deviations $|z_j-\mathrm{med}_j|/s_j$, where $s_j$ is a robust scale of at least 0.1;
+\item the weighted share of features that equal their training median, which signals imputed or dropped values. The weight is $-\ln p_j$, where $p_j$ is the smoothed rate at which feature $j$ equals its median in training;
+\item the binary entropy of the detector output, related to confidence-based detection of abnormal inputs \cite{hendrycks2017baseline}.
+\end{enumerate}
+Each raw value $r$ is converted to an excess over its clean training distribution,
+\begin{equation}
+e=\max\!\left(0,\frac{r-q}{s}\right),
+\end{equation}
+where $q$ is the 0.90 quantile (0.95 for the dropout indicator) and $s$ is the interquartile range divided by 1.349. If that range is close to zero, other dispersion estimates replace it. Values above 10 are compressed to $10+\ln(e-9)$. The anomaly score is
 \begin{equation}
 A_m=0.35\,e_{\mathrm{mah}}+0.25\,e_{\mathrm{tail}}+0.25\,e_{\mathrm{drop}}+0.15\,e_{\mathrm{ent}}.
 \end{equation}
@@ -119,10 +130,37 @@ T_m=\exp(-\beta_{\mathrm{eff}}A_m),\quad \beta_{\mathrm{eff}}=\beta\,(1+\gamma\,
 A window is marked uncertain if both trust values are below $\tau$, following the idea of a reject option \cite{chow1970reject}. Main metrics use the forced decision for every window, including uncertain ones.
 
 \subsection{Calibration}
-The rule chooses $\beta$ and $\tau$ from clean validation data and limits them to $[0.35,3]$ and $[0.05,0.45]$. In all 30 runs $\beta$ ended at its lower limit; without the limit it would be 0.08 to 0.09. $\tau$ ended at its upper limit in 16 runs. In effect $\beta=0.35$ is a fixed setting and not a learned value.
+Both parameters are set from clean validation data, separately for each architecture and seed:
+\begin{align}
+\beta&=\frac{-\ln 0.75}{\max(Q_{.95}(A_N),\,Q_{.95}(A_R),\,0.15)},\\
+\tau&=0.85\;Q_{.01}\bigl(\max(T_N,T_R)\bigr),
+\end{align}
+where $Q_p$ is the $p$ quantile over validation windows. The results are limited to $[0.35,3]$ and $[0.05,0.45]$. In all 30 runs $\beta$ ended at its lower limit; without the limit it would be 0.08 to 0.09. $\tau$ ended at its upper limit in 16 runs. In effect $\beta=0.35$ is a fixed setting and not a learned value.
 
 \section{Manipulation Evaluation Methodology}
-There are 22 configurations of eight types: Gaussian noise (4 levels), positive bias (3), negative bias (3), scaling (3), random corruption of features (3), partial dropout (2), complete dropout (1) and a combination of noise, bias and corruption (3). Dropout replaces values by the training median. Each configuration is applied to the network block, the radio block and both, with stored random seeds, and every model sees the same manipulated values.
+\begin{table}[t]
+\caption{The 22 manipulation settings, in units of standardised features. Shares are the part of the features in a block that is changed.}
+\label{tab:settings}
+\centering
+\begin{tabular}{ll}
+\toprule
+Type & Settings \\
+\midrule
+Gaussian noise & $\sigma=0.1,\,0.25,\,0.5,\,1$; all features \\
+Positive bias & $+0.5,\,+1,\,+2$; 25\% \\
+Negative bias & $-0.5,\,-1,\,-2$; 25\% \\
+Scaling & $\times0.5,\,\times2,\,\times4$; 25\% \\
+Corruption & 10\%, 25\%, 50\% \\
+Partial dropout & 25\%, 50\% \\
+Complete dropout & 100\% \\
+Combined, low & bias $0.5$, corruption 10\%, $\sigma=0.1$ \\
+Combined, medium & bias $1$, corruption 25\%, $\sigma=0.25$ \\
+Combined, high & bias $2$, corruption 50\%, $\sigma=0.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:settings} lists the 22 configurations of eight types. Corruption replaces values by standard normal draws, and dropout replaces them by the training median. The affected features are drawn once per type and block and are the same in every window. The combined type applies bias, corruption and noise in that order. Each configuration is applied to the network block, the radio block and both, with stored random seeds, and every model sees the same manipulated values.
 
 Two properties matter for interpretation. First, the values are not clipped to physical limits. Second, the dropout indicator of the defence looks for exactly the median values that the dropout manipulation inserts, so that case favours the defence.
 
@@ -143,13 +181,12 @@ We report macro-F1, false-positive rate (FPR) and evasion success rate (ESR), th
 Table~\ref{tab:clean} shows near-ceiling results for almost every model and input. The models selected on validation data reach 0.994 (random forest, network), 0.986 (XGBoost, radio) and 1.000 (logistic regression, multimodal). Because one feature alone reaches 1.000 (Section~\ref{sec:weaknesses}), these values do not show that the models learned attack behaviour. Section~\ref{sec:payload} tests how much depends on it. Radio models do not use that feature but may still use session differences. The table should not be used to rank architectures.
 
 \subsection{Effect of Manipulation}
-\begin{table}[t]
-\caption{Fusion methods on intact data and under manipulation of the network block, the radio block or both.}
+\begin{table*}[t]
+\caption{Fusion methods on intact data and under manipulation of the network block, the radio block or both. For macro-F1, $\pm$ gives the standard deviation over 30 runs (six architectures, five seeds); it does not reflect variation between scenarios.}
 \label{tab:fusion}
 \centering
-\setlength{\tabcolsep}{4pt}
 \input{tables/fusion}
-\end{table}
+\end{table*}
 
 \begin{figure*}[t]
 \centering
@@ -164,7 +201,7 @@ A single sensor that is not manipulated is unaffected by construction. The radio
 
 \subsection{Trust-Aware Fusion}
 \begin{table*}[t]
-\caption{Trust-aware fusion against its baselines. Positive differences favour trust-aware fusion. Counts give the runs, architectures and test scenarios in which it is better. The $p$ values come from an exact sign-flip test over seven scenarios.}
+\caption{Trust-aware fusion against its baselines. Positive differences favour trust-aware fusion. Counts give the runs, architectures and test scenarios in which it is better. Scenarios are compared by accuracy. The $p$ values come from an exact sign-flip test over seven scenarios. The last two rows compare with the model of the sensor that is not manipulated and are descriptive.}
 \label{tab:paired}
 \centering
 \input{tables/paired}
@@ -173,17 +210,17 @@ A single sensor that is not manipulated is unaffected by construction. The radio
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{scenario_differences}
-\caption{Accuracy difference between trust-aware fusion and each baseline per test scenario ($n$ is the number of windows).}
+\caption{Accuracy difference between trust-aware fusion and each baseline per test scenario, averaged over architectures, seeds and manipulations ($n$ is the number of windows).}
 \label{fig:scenarios}
 \end{figure*}
 
-\textbf{Network manipulated.} Trust-aware fusion reaches 0.994, 0.052 above early fusion and 0.028 above uniform fusion. It is better than both in all seven scenarios (Table~\ref{tab:paired}, Fig.~\ref{fig:scenarios}). Against uniform fusion, the gain holds for four of six architectures. The manipulated modality receives the lower trust in 92.8\% of windows. The margin over the radio-only model is only 0.002, so the method mainly recovers the performance of the intact sensor. Its advantage is that it does not need to be told which sensor is intact.
+\textbf{Network manipulated.} Trust-aware fusion reaches 0.994, 0.052 above early fusion and 0.028 above uniform fusion. It is more accurate than both in all seven scenarios (Table~\ref{tab:paired}, Fig.~\ref{fig:scenarios}). Against uniform fusion, the gain holds for four of six architectures. The manipulated modality receives the lower trust in 92.8\% of windows. The margin over the radio-only model is only 0.002, with higher accuracy in five of seven scenarios, so the method mainly recovers the performance of the intact sensor. Its advantage is that it does not need to be told which sensor is intact.
 
-\textbf{Radio manipulated.} The mean gain is 0.006 over early fusion and 0.009 over uniform fusion. The first appears in only two of six architectures and shrinks to 0.0004 without the CNN. We do not regard it as an improvement.
+\textbf{Radio manipulated.} The mean gain is 0.006 over early fusion and 0.009 over uniform fusion. The first appears in only two of six architectures and shrinks to 0.0004 without the CNN. We do not regard it as an improvement. Compared with the intact network-only model, the mean macro-F1 is 0.019 higher, but accuracy is higher in only three of seven scenarios.
 
-\textbf{Both manipulated.} Trust-aware fusion scores 0.907 and uniform fusion 0.908. If neither sensor is reliable, reweighting cannot help. The method marks 56.0\% of windows as uncertain. On the remaining windows its macro-F1 is 0.962, but this covers less than half of the data and is not comparable with the forced results.
+\textbf{Both manipulated.} Trust-aware fusion scores 0.907 and uniform fusion 0.908. With neither sensor reliable, this reweighting did not help. The method marks 56.0\% of windows as uncertain. On the remaining windows its macro-F1 is 0.962, but this covers less than half of the data and is not comparable with the forced results.
 
-\textbf{Cost on intact data.} The FPR is 0.011, against less than 0.001 for uniform fusion. It abstains on 0.4\% of windows.
+\textbf{Cost on intact data.} The FPR is 0.011, against less than 0.001 for uniform fusion. It abstains on 0.4\% of windows. In a stored single-thread CPU benchmark on one machine, computing the trust scores takes 2 to 3~$\mu$s per window in batches of 802. The full method takes between 0.8 and 2.7 times as long as early fusion, depending on the architecture.
 
 \begin{table*}[t]
 \caption{Mean macro-F1 by manipulation type for early fusion, uniform late fusion and trust-aware fusion.}
@@ -206,7 +243,7 @@ Table~\ref{tab:types} separates the manipulation types. Complete dropout of the 
 
 Table~\ref{tab:holdouts} reports classical models trained under stricter protocols. Leaving out one attack family while keeping related ones has a modest effect. Leaving out a capture date reduces multimodal recall to between 0.692 and 0.756. If all DDoS attacks are left out, recall depends strongly on model and modality: radio models detect between 1\% and 52\% of windows, multimodal models between 20\% and 76\%, and network models at least 93\%. If all DoS attacks are left out, the network models are the weak ones. Because attack groups were captured on different days, group and date effects cannot be separated.
 
-Trust-aware fusion does not solve this problem. With random-forest detectors on \emph{intact} data, its recall is 0.252 without DDoS and 0.217 without DoS in training. The better single sensor reaches 0.927 and 0.272, and early fusion 0.165 and 0.615. These detectors were trained on fewer windows than those in Table~\ref{tab:holdouts}, because validation windows were set aside for calibration, so the values differ. Trust measures deviation from training data, and a new attack also deviates.
+Trust-aware fusion does not solve this problem. With random-forest detectors on \emph{intact} data, its recall is 0.252 without DDoS and 0.217 without DoS in training. Uniform late fusion does better in both cases, with 0.379 and 0.311. The better single sensor reaches 0.927 and 0.272, and early fusion 0.165 and 0.615. Trust-aware fusion marks 82.5\% of windows as uncertain without DDoS, but only 25.2\% without DoS. These detectors were trained on fewer windows than those in Table~\ref{tab:holdouts}, because validation windows were set aside for calibration, so the values differ. Trust measures deviation from training data, and a new attack also deviates.
 
 \section{Ablations}
 \subsection{Trust Score}
@@ -216,7 +253,7 @@ We removed parts of the trust score while keeping $\beta$ and $\tau$. Under netw
 
 \textbf{Single indicators.} The Mahalanobis indicator alone keeps most of the gain under network manipulation (0.993), but falls to 0.972 for radio and 0.881 for both. The entropy indicator alone reaches 0.974, 0.979 and 0.912. Tail deviation and dropout alone are weaker under network manipulation (0.972 and 0.969).
 
-\textbf{Leaving one out.} Without entropy the scores are 0.993, 0.974 and 0.893. Removing the dropout indicator changes each mean by at most 0.0012, so the overall result does not rest on the indicator that matches the dropout manipulation.
+\textbf{Leaving one out.} Without entropy the scores are 0.993, 0.974 and 0.893. Removing the dropout indicator changes each mean by at most 0.0012, so the averages do not rest on the indicator that matches the dropout manipulation. It does matter for complete dropout of the radio block, where the score falls from 0.964 to 0.926 without it.
 
 \textbf{Calibration.} Tuning $\beta$ and $\gamma$ on manipulated validation data gives 0.994, 0.983 and 0.907, no better than clean calibration.
 
@@ -231,11 +268,11 @@ We removed parts of the trust score while keeping $\beta$ and $\tau$. Under netw
 
 In the main method, $\beta$ sits at its lower limit and is shared by both modalities. A later variant sets one $\beta$ per modality, so that the 95th percentile of the clean validation anomaly maps to a trust of 0.5. It also applies the disagreement term only to the more anomalous modality and lowers $\tau$. No calibrated value reaches a limit. The variant was designed after the test results of the main method were known, so this comparison is exploratory, and the main method was not replaced.
 
-Table~\ref{tab:variant} shows no useful gain. Results are practically unchanged on intact data and under network manipulation. Macro-F1 falls by 0.010 for radio manipulation and by 0.030 when both are manipulated, where the variant is less accurate in all seven scenarios. The changed disagreement term cannot explain this: up to $\varepsilon$, the fused score depends only on $T_N/T_R$, and both forms of the term give the same ratio. The difference in forced decisions therefore comes from the calibrated $\beta$ values, which average 0.22 for network and 0.44 for radio. When both are manipulated, the mean network weight rises from 0.72 to 0.78, although the network model is the weaker one there. The variant also marks far fewer windows as uncertain.
+Table~\ref{tab:variant} shows no useful gain. Results are practically unchanged on intact data and under network manipulation. Macro-F1 falls by about 0.01 for radio manipulation and by 0.030 when both are manipulated, where the variant is less accurate in all seven scenarios. The changed disagreement term cannot explain this: up to $\varepsilon$, the fused score depends only on $T_N/T_R$, and both forms of the term give the same ratio. The difference in forced decisions therefore comes from the calibrated $\beta$ values, which average 0.22 for network and 0.44 for radio. When both are manipulated, the mean network weight rises from 0.72 to 0.78, although the network model is the weaker one there. The variant also marks far fewer windows as uncertain.
 
 \subsection{Payload Feature}\label{sec:payload}
 \begin{table*}[t]
-\caption{Attack recall of classical models with and without the mean TCP payload. Unseen-family and unseen-date values are means over 9 and 3 folds.}
+\caption{Attack recall of classical models with and without the mean TCP payload. Unseen-family and unseen-date values are means over 9 and 3 folds. The runs with the feature were fitted again for this comparison, so some values differ slightly from Table~\ref{tab:holdouts}.}
 \label{tab:payload}
 \centering
 \input{tables/payload}
@@ -250,20 +287,20 @@ We refitted the classical models of Table~\ref{tab:holdouts} with and without th
 \section{Statistical Analysis}
 Windows are not independent. Within sequences, the mean lag-1 autocorrelation of the features is 0.24, which corresponds to a design effect of about 1.8, and all windows in a scenario share one label. The seeds repeat the training but not the data. We therefore use the seven test scenarios as units for the fusion comparison and average accuracy over architectures, seeds and manipulations before testing. An exact sign-flip test is applied with Holm correction over six comparisons.
 
-With seven units the smallest possible two-sided $p$ value is 0.016. Both network comparisons reach it, and both become 0.094 after correction. \emph{No comparison with a baseline is significant at the 0.05 level.} The result under network manipulation is consistent in direction, but the test set is too small for a stronger statement. This analysis was specified after the experiments and is exploratory.
+With seven units the smallest possible two-sided $p$ value is 0.016. One of the seven scenarios, a port scan, has only two windows but counts as much as the others. Both network comparisons reach the smallest value, and both become 0.094 after correction. \emph{No comparison with a baseline is significant at the 0.05 level.} The result under network manipulation is consistent in direction, but the test set is too small for a stronger statement. This analysis was specified after the experiments and is exploratory.
 
 An earlier seed-level analysis of manipulated against intact early-fusion results found 24 of 30 paired $t$-tests significant after correction, and none of 30 Wilcoxon tests, which have little power with five seeds. It describes variation in training, not in scenarios.
 
 \section{Discussion}
 \textbf{When fusion helps.} Multimodal input is not robust in itself. Early fusion was worse than the intact radio model when network features were wrong. Late fusion keeps the sensors separate and limits the damage, and trust weights help further if the manipulated sensor is clearly abnormal and the other one is good enough to decide alone.
 
-\textbf{When it does not.} The approach fails if both sensors are affected or if the trusted sensor cannot recognise the attack. It may also reduce the weight of the sensor that carries evidence of a new attack. An operator cannot tell manipulation from novelty using this score alone. Abstention at least makes the problem visible.
+\textbf{When it does not.} The approach fails if both sensors are affected or if the trusted sensor cannot recognise the attack. It may also reduce the weight of the sensor that carries evidence of a new attack. An operator cannot tell manipulation from novelty using this score alone. Abstention is only a partial warning: it flagged most windows when DDoS was unseen, but a quarter when DoS was unseen.
 
-\textbf{Clean accuracy.} The payload shortcut shows that a perfect score can come from how traffic was captured. Removing that one feature is not a cure: most scores stay high, and the confounding between date and label remains. The comparison between fusion rules is less exposed than the absolute scores, since all rules use the same inputs, but it is not immune: a different feature set could change how strong each sensor is.
+\textbf{Clean accuracy.} The payload shortcut shows that a perfect score can come from how traffic was captured. Removing that one feature is not a cure: most scores stay high, and the confounding between date and label remains. We expect the comparison between fusion rules to be less exposed than the absolute scores, since all rules use the same inputs, but we have not tested this. A different feature set could change how strong each sensor is.
 
 \section{Limitations}
 \begin{itemize}
-\item \textbf{One testbed and one split.} There are seven test scenarios. No external dataset was used.
+\item \textbf{One testbed and one split.} There are seven test scenarios, one of them with two windows. No external dataset was used.
 \item \textbf{One benign test scenario.} The FPR cannot be generalised. All benign data come from one day.
 \item \textbf{Shortcut and confounding.} The payload feature was removed only for classical models on intact data. The deep models, and all results on manipulation and fusion, still use it.
 \item \textbf{Synthetic, non-adaptive manipulation.} Changes are made in feature space without physical limits. An attacker who knows the trust score could try to stay below its thresholds.
@@ -278,9 +315,15 @@ Code, processed tables, the split, 90 model checkpoints, predictions on intact d
 A verification script recomputes the main results from stored predictions and confusion counts; all 30 checks pass. The checkpoints reproduce their stored probabilities on intact test data within $1.1\times10^{-7}$ with no changed decision. The per-window table of manipulated predictions (256~MB) is not in the repository, so results under manipulation can be recomputed from stored counts but not from individual predictions.
 
 \section{Conclusion and Future Work}
-We measured how manipulated telemetry affects multimodal intrusion detection on 5G Open RAN testbed data. Early fusion degraded most when network features or both modalities were manipulated. Trust-aware late fusion restored performance under network manipulation in all seven test scenarios, mainly by relying on the intact radio sensor. It gave no consistent gain under radio manipulation and none over uniform fusion when both sensors were affected. Unseen attack groups remained a problem with and without it.
+We measured how manipulated telemetry affects multimodal intrusion detection on 5G Open RAN testbed data. Early fusion degraded most when network features or both modalities were manipulated. Under network manipulation, trust-aware late fusion was more accurate than early and uniform fusion in all seven test scenarios, mainly by relying on the intact radio sensor. These differences were not significant after correction. It gave no consistent gain under radio manipulation and none over uniform fusion when both sensors were affected. Unseen attack groups remained a problem with and without it.
+
+These findings come from synthetic manipulations of one dataset. Capture date and label are confounded in it, and one payload feature separates the classes on the test split. They describe how the fusion rules behave on this data and do not show robustness in a deployed network.
 
 The most important next steps are retraining the deep models without the payload feature, benign data from other days, more test scenarios, comparison with learned fusion methods, and manipulations that respect physical limits.
+
+\section*{Acknowledgment}
+% TODO(team): confirm this statement, check it against the policy of the chosen venue, and add funding if any.
+Claude, an AI system by Anthropic, was used to draft and edit the text of all sections, to write the scripts that generate the tables, plots and verification report, and to check the reported numbers against the stored records.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
