@@ -18,4 +18,4 @@
 | Mamba Experiment 8, 400 fits | Complete and closed, V in part | `reports/experiment_8/` |
 | Mamba Experiment 1, 1,200 fits | **Proposed only** | `reports/experiment_1/` |
 
-Notebook 07 writes `trust_fusion_results_summary.csv`, `ablation_results_per_seed.csv` and `trust_fusion_report.md`. The committed files are named `defense_results.csv`, `ablation_results.csv` and `research_results.md`; the values match the per-seed records.
+Notebook 07 used to write `trust_fusion_results_summary.csv`, `ablation_results_per_seed.csv` and `trust_fusion_report.md`, and its saved outputs still show these names. The committed files, and the notebook code since 2026-12-25, use the names `defense_results.csv`, `ablation_results.csv` and `research_results.md`; the values match the per-seed records.

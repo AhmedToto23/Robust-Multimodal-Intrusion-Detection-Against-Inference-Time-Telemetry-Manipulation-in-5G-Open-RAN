@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25: work package 2, environment (local, awaiting review)
+
+Approved by the implementation owner. No model was trained, notebook 07 was not run, and no stored result, model or dataset was changed.
+
+- **D1** (open until the approved rerun): the code of notebook 07 uses the committed file names. Its saved outputs are unchanged.
+
 ## 2026-12-25: work package 1, evidence and documentation (local, awaiting approvals)
 
 Started with the implementation owner's approval. No model was trained, no manipulation was run and no result file was changed.
