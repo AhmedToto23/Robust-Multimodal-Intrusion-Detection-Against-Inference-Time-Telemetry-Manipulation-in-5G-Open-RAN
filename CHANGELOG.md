@@ -2,7 +2,7 @@
 
 ## 2026-12-25: completion branch `research-completion`
 
-No model was trained, no manipulation was run and no historical result file was changed.
+No manipulation was run and no historical result file was changed. The only new training is the approved experiment P1.
 
 ### Merged
 - Pull request 7: `trust_config.yaml`, architecture diagram and methodology. The documents moved from `documentation/` to `docs/` and the diagram script to `tools/`.
@@ -17,6 +17,7 @@ No model was trained, no manipulation was run and no historical result file was 
 - README rewritten under the original title. The previous text is in `docs/history/README_before_completion.md`.
 
 ### Added
+- `Results/payload_ablation_v1/` and `tools/run_payload_ablation.py`: experiment P1, 252 classical fits with and without `tcp_payload_mean`.
 - `tools/verify_results.py` with its report in `docs/evidence/`.
 - `tests/`: verifier, trust estimator, checkpoint reproduction and manuscript checks.
 - `paper/`: manuscript, bibliography, generated tables and figures.

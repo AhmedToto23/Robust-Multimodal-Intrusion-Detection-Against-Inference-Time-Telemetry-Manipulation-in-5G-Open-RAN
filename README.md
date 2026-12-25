@@ -19,7 +19,7 @@ Read these numbers with the limitations below. They describe one dataset, one sp
 
 ## Limitations that affect every result
 
-1. **Payload shortcut.** `tcp_payload_mean` is zero in all 2,955 attack windows and in only 9 of 1,184 benign windows. That one feature gives test macro-F1 1.0, so clean network and multimodal scores do not demonstrate attack-specific learning.
+1. **Payload shortcut.** `tcp_payload_mean` is zero in all 2,955 attack windows and in only 9 of 1,184 benign windows, and gives test macro-F1 1.0 on its own. Without it, most classical models keep their score on the official split, but recall on some unseen attacks drops sharply ([results](Results/payload_ablation_v1/README.md)). The deep models and all manipulation and fusion results still use it.
 2. **Date and label are confounded.** All benign data come from one day (2025-04-14) on which no attack was recorded.
 3. **One benign test scenario.** The false-positive rate rests on Benign4 (229 windows).
 4. **Manipulations are synthetic.** They are label-independent changes in standardised feature space, not validated physical attacks, and they do not adapt to the defence.
@@ -67,7 +67,8 @@ Rerunning notebooks 04 to 10 is not needed to check the results. Notebooks 06 an
 | [docs/methodology.md](docs/methodology.md) | Trust estimation, fusion, calibration, ablations |
 | [docs/DATA.md](docs/DATA.md) | Data source, licence, processing, known problems |
 | [docs/EXPERIMENT_STATUS.md](docs/EXPERIMENT_STATUS.md) | What was run, what was only proposed |
-| [docs/PROPOSED_EXPERIMENTS.md](docs/PROPOSED_EXPERIMENTS.md) | Minimal follow-up experiments, not run |
+| [Results/payload_ablation_v1/README.md](Results/payload_ablation_v1/README.md) | Classical models with and without the payload feature |
+| [docs/PROPOSED_EXPERIMENTS.md](docs/PROPOSED_EXPERIMENTS.md) | Follow-up experiments and their status |
 | [docs/KNOWN_GAPS.md](docs/KNOWN_GAPS.md) | Files that are cited but missing |
 | [docs/completion/COMPLETION_REPORT.md](docs/completion/COMPLETION_REPORT.md) | Audit outcome and open items |
 | [CHANGELOG.md](CHANGELOG.md) | Changes made during completion |

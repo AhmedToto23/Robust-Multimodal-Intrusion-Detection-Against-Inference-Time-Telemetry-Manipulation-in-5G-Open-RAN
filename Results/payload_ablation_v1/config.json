@@ -1,0 +1,11 @@
+{
+ "feature_removed": "tcp_payload_mean",
+ "seed": 42,
+ "threshold": 0.5,
+ "folds": 21,
+ "fits": 252,
+ "python": "3.14.7",
+ "scikit-learn": "1.9.1",
+ "pandas": "3.1.1",
+ "numpy": "2.5.5"
+}

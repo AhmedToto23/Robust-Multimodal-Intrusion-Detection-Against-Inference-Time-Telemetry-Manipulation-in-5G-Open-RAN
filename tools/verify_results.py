@@ -201,6 +201,22 @@ def check_mamba(c: Checks) -> None:
     c.true("mamba", "C0 selected for all eight architectures", "config_summary.csv", len(chosen) == 8 and (chosen.config == "C0").all())
 
 
+def check_payload_ablation(c: Checks) -> None:
+    folder = ROOT / "Results/payload_ablation_v1"
+    keys = ["protocol", "fold", "feature_set", "variant", "model"]
+    runs, scenarios = pd.read_csv(folder / "runs.csv"), pd.read_csv(folder / "scenarios.csv")
+    c.true("payload", "252 fits: 21 folds x 2 inputs x 2 variants x 3 models", "payload_ablation_v1/runs.csv", len(runs) == 252 and not runs.duplicated(keys).any())
+    wrong = scenarios.assign(wrong=scenarios.n * (1 - scenarios.accuracy)).groupby(keys).wrong.sum()
+    c.add("payload", "errors per run equal the sum over scenarios", "payload_ablation_v1/scenarios.csv", (runs.set_index(keys).eval("fp + fn") - wrong).abs().max(), 1e-6)
+    shifted = pd.read_csv(ROOT / "Results/temporal_diagnostics/cross_superfamily_results.csv")
+    stored = pd.concat([pd.read_csv(ROOT / "Results/diagnostics/runs_long.csv"), shifted.assign(fold=shifted.protocol.str[3:])])
+    j = runs[runs.variant == "with"].merge(stored, on=["protocol", "fold", "feature_set", "model"], suffixes=("", "_stored"))
+    changed = (j.fp - j.fp_stored).abs() + (j.fn - j.fn_stored).abs()
+    c.true("payload", "control runs: 110 of 126 repeat notebooks 08/09 exactly", "runs_long.csv + cross_superfamily_results.csv", len(j) == 126 and (changed == 0).sum() == 110)
+    c.true("payload", "other control runs differ in at most 2.3% of windows (PortScan: 2 of 8)", "runs_long.csv + cross_superfamily_results.csv",
+           (changed / j.n_test)[j.fold != "PortScan"].max() < 0.023 and changed[j.fold == "PortScan"].max() == 2)
+
+
 def run():
     c = Checks()
     facts = check_data(c)
@@ -209,6 +225,7 @@ def run():
     check_manipulation(c)
     mean, clean, paired = check_fusion(c)
     check_mamba(c)
+    check_payload_ablation(c)
     return pd.DataFrame(c.rows), facts, mean, clean, paired
 
 

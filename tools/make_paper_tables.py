@@ -82,6 +82,18 @@ def holdouts():
     write("holdouts", "lccc", "Protocol & Network & Radio & Multimodal", rows)
 
 
+def payload():
+    r = pd.read_csv(R / "payload_ablation_v1/runs.csv")
+    g = r.groupby(["protocol", "feature_set", "model", "variant"]).attack_recall.mean()
+    rows = []
+    for key, label in (("official_scenario_split", "Official split"), ("leave_one_attack_family", "Unseen attack family"), ("leave_one_date_out", "Unseen capture date"),
+                       ("no_DoS", "DoS group unseen"), ("no_DDoS", "DDoS group unseen")):
+        for m in ("network", "multimodal"):
+            rows.append([label if m == "network" else "", m.capitalize()] + [f(g[key, m, k, v]) for k in ("lr", "rf", "hgb") for v in ("with", "without")])
+    write("payload", "llcccccc", r"& & \multicolumn{2}{c}{Logistic regression} & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{Gradient boosting} \\"
+          "\nProtocol & Input & With & Without & With & Without & With & Without", rows)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     clean()
@@ -89,3 +101,4 @@ if __name__ == "__main__":
     paired()
     by_type()
     holdouts()
+    payload()

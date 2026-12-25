@@ -38,6 +38,6 @@ def test_labels_environments_and_files():
 def test_tables_match_records(tmp_path):
     module = runpy.run_path(str(ROOT / "tools" / "make_paper_tables.py"))
     module["write"].__globals__["OUT"] = tmp_path
-    for name in ("clean", "fusion", "paired", "by_type", "holdouts"):
+    for name in ("clean", "fusion", "paired", "by_type", "holdouts", "payload"):
         module[name]()
         assert (tmp_path / f"{name}.tex").read_text(encoding="utf-8") == (PAPER / "tables" / f"{name}.tex").read_text(encoding="utf-8")

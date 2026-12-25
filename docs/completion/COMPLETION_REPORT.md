@@ -16,6 +16,7 @@
 | Classical and deep results on intact data, from stored predictions | VERIFIED |
 | 90 deep checkpoints reproduce their clean predictions | VERIFIED |
 | Manipulation and fusion results, from stored per-seed counts | VERIFIED |
+| Payload ablation P1: run counts, scenario totals and control runs | VERIFIED |
 | Mamba Experiment 8 run counts and selected configurations | VERIFIED |
 | Recorded checksums; bounded-framework tests; requirements; title and README | FIXED AND VERIFIED |
 | Personal path in notebook 07 | FIXED at the branch tip; still in the public Git history |
@@ -27,9 +28,9 @@
 
 **4. Which experiments were already complete?** Classical baselines, deep comparison, manipulation study, fusion with ablations, diagnostics and Mamba Experiment 8. None had to be repeated.
 
-**5. Which additional experiments are necessary and approved?** None is approved and none was run. P1 (without the payload feature) is needed to support the clean-detection claims. P2 (benign data from another day) would strengthen the false-positive claims. See [PROPOSED_EXPERIMENTS.md](../PROPOSED_EXPERIMENTS.md).
+**5. Which additional experiments are necessary and approved?** P1 (classical models without the payload feature) was approved and run on 2026-12-25; see [the results](../../Results/payload_ablation_v1/README.md). P2 (benign data from another day) and P3 (deep models without the feature) are proposed in [PROPOSED_EXPERIMENTS.md](../PROPOSED_EXPERIMENTS.md) and not approved.
 
-**6. What remains unresolved?** The effect of the payload shortcut on trained models; date confounding; one benign test scenario; missing files ([KNOWN_GAPS.md](../KNOWN_GAPS.md)); a licence for the team's code; author list and venue.
+**6. What remains unresolved?** The effect of the payload shortcut on the deep models and the fusion results; date confounding; one benign test scenario; missing files ([KNOWN_GAPS.md](../KNOWN_GAPS.md)); a licence for the team's code; author list and venue.
 
 **7. What can be claimed?** On this dataset, early fusion loses performance under synthetic manipulation. Trust-aware late fusion is better than early and uniform fusion under network manipulation in 7 of 7 test scenarios, mainly because it falls back to the intact radio model. It is not shown to help under radio manipulation or when both streams are manipulated. No scenario-level comparison is significant after Holm correction (smallest adjusted p = 0.094).
 
@@ -37,13 +38,13 @@
 
 **9. Is it reproducible?** The reported numbers, tables and figures can be recomputed from this repository. Full retraining was not attempted. Manipulated per-window predictions and the Mamba study cannot be reproduced from it.
 
-**10. Is the manuscript ready for submission?** Not yet. It needs a compiled PDF, the author list and venue, a read-through by the team, and preferably experiment P1. Without P1 a reviewer can fairly say that the clean results rest on one artefact.
+**10. Is the manuscript ready for submission?** Not yet. It needs a compiled PDF, the author list and venue, a read-through by the team, and preferably experiment P3, since the manipulation and fusion results still use models trained with the payload feature.
 
 ## Treatment of each scientific issue
 
 | Issue | Affected claim | Can the records settle it? | Code fix | New experiment | Correction made |
 |---|---|---|---|---|---|
-| `tcp_payload_mean` shortcut | clean detection, network and multimodal | No; every such model used it | None; the feature is computed as designed | P1 | Disclosed in abstract, README and paper; claim withdrawn |
+| `tcp_payload_mean` shortcut | clean detection, network and multimodal | No; every such model used it | None; the feature is computed as designed | P1 done; P3 open | Disclosed; P1 shows most classical scores do not depend on it alone, but recall on some unseen attacks does |
 | Date equals label | all detection claims | Partly (notebooks 08 and 09) | None | P2 | Disclosed; date-holdout recall reported |
 | Few benign scenarios | false-positive rate | Partly (benign holdouts) | None | P2 | FPR limited to this split |
 | Dependence between windows | significance | Yes | None | No | Scenario-level test in place of window-level claims |

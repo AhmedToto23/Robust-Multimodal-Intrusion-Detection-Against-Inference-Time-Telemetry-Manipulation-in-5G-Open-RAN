@@ -11,6 +11,7 @@
 | Trust-aware fusion, ablations | Complete, V | `Results/trust_aware_fusion/` |
 | Confounding and unseen-group diagnostics | Complete; committed outputs, not rerun | `Results/diagnostics/`, `Results/temporal_diagnostics/` |
 | Fusion under unseen attack groups | Complete; committed outputs, not rerun | `Results/trust_fusion_shift/` |
+| Payload-feature ablation (P1), 252 fits | Complete, V; classical models on intact data only | `Results/payload_ablation_v1/` |
 | Bounded-attack framework | **Never run as an experiment.** Design, unit tests and small validation-only smoke tests exist. Its own final report says NO-GO. | `Results/bounded_attack_experiments/PHASE2H_INFRASTRUCTURE_REPORT.md` |
 | Mamba RC1 / RC2 | Documents, checksums and test logs only; the archives are not in Git | `docs/mamba/`, `manifests/` |
 | Mamba Experiment 8, 400 fits | Complete and closed, V in part | `reports/experiment_8/` |
