@@ -61,7 +61,7 @@ Ordered by priority for the discussion with the supervisor.
 | ID | Location | Item | Type | Blocks | Needs | State in this branch |
 |---|---|---|---|---|---|---|
 | R2 | `05_deep_learning_comparison.ipynb`, cell 18a | The cell that freezes model choices has no run record | Reproducibility | No | Independent check | Checksum rebuilt and equal (`docs/evidence/FROZEN_RECORD_CHECK.md`); the time of the freeze cannot be shown |
-| R3 | `requirements-lock.txt` | Lock file omits XGBoost, PyYAML, Jupyter and nbconvert, and is for Python 3.14 while the main notebooks ran on 3.12 | Reproducibility | No | One environment that runs everything | Open |
+| R3 | `requirements-lock.txt` | One Python 3.12 environment is now locked. All 14 notebooks start in it (imports only, not a full run). Two bounded-attack test files are still skipped because `evaluator_interface.py` and `reliable_output.py` were never committed, and the direct load of the radio model is an expected failure on Windows | Reproducibility | No | Decision on the two skipped files; R9 | Open |
 | R6 | dataset folders | Processing from the raw captures was never rerun; no checksums of the raw files were found | Reproducibility | No | Original download, or disclosure | Open |
 | R7 | `tools/verify_results.py` | Results of notebooks 08-10 were not rebuilt from their runs | Reproducibility | No | Independent check | 15 checks added. Abstention rates and the date-prediction score can only be compared with the stored value |
 | I1 | `Network Dataset/network_data_report.md` | Time-zone offset still called unverified | Documentation | No | Dataset lead's agreement | Dated note proposed |

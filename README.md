@@ -44,12 +44,13 @@ The CNN, LSTM and GRU read the feature vector as a sequence of columns. They are
 
 ## Install and verify
 
-Python 3.12 or newer.
+Python 3.12 or newer. `requirements-lock.txt` lists the exact versions of the last check.
 
 ```bash
 pip install -r requirements.txt
 python tools/verify_results.py          # recompute the main results from stored records
-python -m pytest tests                  # unit tests and clean checkpoint reproduction (about 20 s, CPU)
+python -m pytest tests                  # unit tests and clean checkpoint reproduction (about 30 s, CPU)
+python tools/check_notebooks.py         # imports of all 14 notebooks only; does not run them
 python tools/make_paper_figures.py      # redraw the manuscript figures
 python tools/make_paper_tables.py       # rewrite the manuscript tables from records
 ```

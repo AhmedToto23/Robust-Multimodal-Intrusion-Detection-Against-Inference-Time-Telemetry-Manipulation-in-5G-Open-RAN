@@ -4,6 +4,7 @@
 
 Approved by the implementation owner. No model was trained, notebook 07 was not run, and no stored result, model or dataset was changed.
 
+- **R3** (open): `requirements-lock.txt` lists all packages of one Python 3.12 environment. `tools/check_notebooks.py`: the imports of all 14 notebooks work. Two bounded-attack test files remain skipped because their source files were never committed.
 - **D1** (open until the approved rerun): the code of notebook 07 uses the committed file names. Its saved outputs are unchanged.
 
 ## 2026-12-25: work package 1, evidence and documentation (local, awaiting approvals)
