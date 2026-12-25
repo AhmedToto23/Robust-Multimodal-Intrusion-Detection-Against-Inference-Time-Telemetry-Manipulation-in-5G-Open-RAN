@@ -93,7 +93,7 @@ Observations:
 
 ## 6. Time and alignment (for Part 2)
 
-- Windows start on whole UTC seconds, so they pair naturally with 1 Hz radio data. `window_start_epoch_utc` uses the assumed offsets `GMT/UTC = 0` and **`IST = +1 h`**. The +1 h value came from the earlier radio / packet overlap check; real IST would be +5 h 30 min. **This is unverified and must be confirmed by the alignment notebook.** `window_start_wall_epoch` holds the timestamp as written in the file so the offset can be re-derived.
+- Windows start on whole UTC seconds, so they pair naturally with 1 Hz radio data. `window_start_epoch_utc` uses the assumed offsets `GMT/UTC = 0` and **`IST = +1 h`**. The +1 h value came from the earlier radio / packet overlap check; real IST would be +5 h 30 min. **This is unverified and must be confirmed by the alignment notebook.** *(Confirmed later; see the note in section 8, item 5.)* `window_start_wall_epoch` holds the timestamp as written in the file so the offset can be re-derived.
 - **The time-zone label is confounded with the attack type.** `IST` captures: all 6 Benign and all 12 DDoS captures. `GMT` captures: all DoS and all PortScan captures. Two consequences: (a) `tz_label`, the offset and absolute time must never be model inputs (they would separate DoS from DDoS/Benign); (b) a wrong offset would shift two of the three groups, so the alignment check should be done per group.
 - Benign was captured on a single day (2025-04-14), different from the attack days (notebook 01); absolute time would leak the label.
 - A **missing second means no packets**, not missing data. Benign captures contain 302 such seconds. When joining to radio data, absent network windows should be treated as zero traffic, not dropped as unmatched.
@@ -131,7 +131,7 @@ The differences (<= 0.001) are within what one run on 6 benign scenarios can res
 2. **PortScan has 8 windows and 6 of them are partial.** The three captures last 1.38, 2.42 and 0.98 s, so only two whole-second windows are fully covered (both in PortScan2); the other six cover as little as 0.02 s. (Derived from the capture start/end times in notebook 01.) Count-based features of those windows (`pkts`, `bytes`, `n_*`) are under-estimated. The 0.75 PortScan recall (6 of 8 windows) is not a reliable estimate. Treat PortScan separately, or merge it for macro-F1 and say so.
 3. **Endpoint-spread features reflect the testbed topology**: only a few distinct attackers (median `n_src` 1-5 in all attack classes). They separate attack types here but may not transfer to other networks.
 4. **Duplicate and capped exports** (section 3): the cleaned counts are what the dataset gives after removing exact duplicates; the authors' intended counts are unknown.
-5. **Time-zone confound and unverified IST offset** (section 6).
+5. **Time-zone confound and unverified IST offset** (section 6). *Note added 2026-12-25: the offset was checked later. All 35 scenarios pass in `Multimodal Datasets/alignment_report_v2.md`, section 5, which also says that this does not prove that the two clocks were synchronised.*
 6. **Version 1 is flooding-centred** (DoS/DDoS plus one scan type); conclusions should not be extended to other attack categories.
 7. Window features depend on the 1-s window length and on the inner-header choice for tunnelled packets (`FIELD_PICK`).
 
