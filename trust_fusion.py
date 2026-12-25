@@ -1,25 +1,45 @@
 """
-Trust-Aware Multimodal Fusion for 5G O-RAN Intrusion Detection (v2).
+Trust-Aware Multimodal Fusion for 5G O-RAN Intrusion Detection (v3).
 
 Design invariants:
     1. Fit all feature-distribution statistics STRICTLY on clean training data
        (partition == "train").
-    2. Calibrate per-modality normalization scales (val_scale_net, val_scale_rad),
-       per-modality trust decay rates (beta_network, beta_radio), and uncertainty
-       threshold (tau_unc) STRICTLY on validation data (partition == "validation").
+    2. Calibrate per-indicator validation scales (u_{b,k}), per-modality composite
+       scales (val_scale_net, val_scale_rad), per-modality trust decay rates
+       (beta_net, beta_rad), and uncertainty threshold (tau_unc) STRICTLY on
+       validation data (partition == "validation").
        Default calibration ("unsupervised_clean") uses ONLY clean validation
-       telemetry (zero attack prior).
+       telemetry (zero synthetic attacks and zero validation labels).
     3. Never inspect test data or test labels during fitting or calibration.
-    4. Exact fusion rule:
+    4. Exact fusion rule (Proposal Section 8.4):
            P_F = (pi_N * T_N * P_N + pi_R * T_R * P_R) / (pi_N * T_N + pi_R * T_R + eps)
        with an explicit "uncertain" fallback when max(T_N, T_R) < tau_unc.
-    5. Relative disagreement sharpening (applied exclusively to higher-anomaly modality):
-           s_b = beta_b * A_b
-           s_N_eff = s_N + gamma * D * max(0, s_N - s_R)
-           s_R_eff = s_R + gamma * D * max(0, s_R - s_N)
-           T_b = exp(-s_b_eff)
-       where D = |P_N - P_R|. Continuous at s_N == s_R, leaves max(T_N, T_R)
-       invariant to disagreement, and yields ln(T_N / T_R) = (1 + gamma * D) * (s_R - s_N).
+    5. Per-indicator clean-validation normalization (v3):
+       Each smooth-compressed indicator excess e_tilde_{b,k} is normalized by its
+       clean-validation 95th percentile u_{b,k} = max(q95_val(e_tilde_{b,k}), u_min)
+       before weighted aggregation. This prevents any single high-shift indicator
+       (e.g., Network Mahalanobis under scenario shift) from drowning out sparse
+       tail/dropout/confidence indicators or inducing a cross-modality beta skew.
+    6. Relative disagreement sharpening + smooth dual-corruption tempering (v3):
+       Given calibrated dimensionless severities s_b = beta_b * A_b, clean-p95
+       severity anchor s_anchor, and classifier disagreement D = |P_N - P_R|:
+           s_min = min(s_N, s_R)
+           d_N   = max(0, s_N - s_R),   d_R = max(0, s_R - s_N)
+           alpha_dual = exp(-lambda_dual * max(0, s_min / s_anchor - 1))
+           s_N_eff = s_min + alpha_dual * (1 + gamma * D) * d_N
+           s_R_eff = s_min + alpha_dual * (1 + gamma * D) * d_R
+       Properties:
+         - Strictly continuous everywhere (no discontinuity at s_N == s_R or s_min == s_anchor).
+         - Leaves the cleaner modality's trust untouched:
+               max(T_N, T_R) = exp(-min(s_N, s_R))
+           keeping abstention invariant to disagreement and dual tempering.
+         - When at least one sensor is within its clean validation envelope
+           (s_min <= s_anchor), alpha_dual == 1 and single-sensor suppression operates
+           at full strength.
+         - When BOTH sensors are simultaneously OOD (s_min > s_anchor), alpha_dual
+           decays smoothly, preventing noisy weight collapse onto one corrupted sensor
+           for forced decisions while preserving low trust on both sensors for abstention.
+         - Strictly preserves compromised-modality ordering (T_N < T_R iff s_N > s_R).
 
 Dependencies:
     numpy, scipy, scikit-learn
@@ -37,7 +57,9 @@ from sklearn.covariance import LedoitWolf
 EPS_PROB = 1e-12
 EPS_SCALE = 1e-3
 EPS_FUSION = 1e-8
-DEFAULT_HALF_TRUST_BETA = float(np.log(2.0))  # ~0.6931 -> T = 0.50 at clean val p95
+INDICATOR_NAMES: Tuple[str, ...] = ("mahalanobis", "tail", "dropout", "confidence")
+DEFAULT_CLEAN_P95_TRUST = 0.75
+DEFAULT_BASE_BETA = float(-np.log(DEFAULT_CLEAN_P95_TRUST))  # ~0.2877 -> T = 0.75 at clean val p95
 
 
 def binary_entropy_normalized(p: np.ndarray) -> np.ndarray:
@@ -62,6 +84,12 @@ def _robust_scale(x: np.ndarray, floor: float = EPS_SCALE) -> float:
     if np.isfinite(std_scale) and std_scale > floor:
         return std_scale
     return 1.0
+
+
+def _smooth_excess(ek: np.ndarray) -> np.ndarray:
+    """Strictly monotonic soft log-compression above 10 robust-scale units."""
+    ek = np.asarray(ek, dtype=np.float64)
+    return np.where(ek <= 10.0, ek, 10.0 + np.log1p(np.maximum(ek - 10.0, 0.0)))
 
 
 @dataclass
@@ -100,34 +128,48 @@ class TrustFusionConfig:
     # Tolerance for detecting exact training-median imputation in standardised space
     dropout_tol: float = 1e-4
 
+    # Per-indicator clean-validation normalization (prevents single high-shift indicator dominance)
+    normalize_indicators_val: bool = True
+    indicator_scale_floor: float = 1.0
+
     # Dimensionless base decay steepness applied to validation-normalized anomaly A_b / val_scale_b.
-    # Default ln(2) maps each modality's clean validation 95th percentile to T = 0.50.
-    beta: float = DEFAULT_HALF_TRUST_BETA
+    # Default -ln(0.75) (~0.2877) maps the clean validation 95th percentile to T = 0.75.
+    beta: float = DEFAULT_BASE_BETA
 
     # Calibrated per-modality effective decay rates (beta / val_scale_b). None until calibrated.
     beta_network: Optional[float] = None
     beta_radio: Optional[float] = None
 
-    # Floor on clean-validation 95th-percentile anomaly scale (prevents division by 0 on sparse indicators)
+    # Floor on clean-validation 95th-percentile composite anomaly scale (prevents div-by-0 on sparse ablations)
     val_scale_floor: float = 0.15
 
     # Relative disagreement-gated sharpening applied exclusively to the higher-anomaly modality
     gamma_disagree: float = 1.0
 
+    # Smooth dual-corruption tempering rate (lambda_dual >= 0) in clean-p95 units.
+    # Zero effect when min(s_N, s_R) <= beta_anchor (clean or single-sensor attack);
+    # damps noisy inter-sensor weight skew toward 0.5/0.5 when BOTH sensors are OOD.
+    dual_corruption_damping: float = 1.0
+
     # Disagreement sharpening mode:
-    #   "relative_excess"    (default, continuous): s_b_eff = s_b + gamma * D * max(0, s_b - s_other)
+    #   "relative_excess"    (default, continuous): s_b_eff = s_min + alpha_dual * (1 + gamma * D) * max(0, s_b - s_other)
     #   "relative_indicator" (hard indicator):      s_b_eff = s_b * (1 + gamma * D * I[s_b > s_other])
     #   "symmetric"          (legacy v1 ablation):  s_b_eff = s_b * (1 + gamma * D)
     disagreement_mode: str = "relative_excess"
 
     # Uncertainty fallback threshold: uncertain iff T_N < tau_unc AND T_R < tau_unc
-    tau_unc: float = 0.20
+    tau_unc: float = 0.55
 
-    # Target upper bound on single-sensor clean validation false-abstention rate during unsupervised calibration
-    target_clean_val_abstain: float = 0.01
+    # Scale-invariant severity margin (>= 1.0) applied to the clean-validation lower tail when setting tau_unc:
+    # tau_raw = (min(q_alpha(T_N), q_alpha(T_R))) ** tau_severity_margin
+    tau_severity_margin: float = 1.05
 
-    # Target trust at the 95th percentile of clean validation windows per modality (0.50 = half-trust anchor)
-    target_clean_val_p95_trust: float = 0.50
+    # Target upper bound on single-sensor clean validation lower-tail quantile during unsupervised calibration
+    # (0.02 single-sensor tail keeps clean dual-sensor false abstention near 0% while catching dual corruption)
+    target_clean_val_abstain: float = 0.02
+
+    # Target trust at the 95th percentile of clean validation windows per modality (0.75 = three-quarter-trust anchor)
+    target_clean_val_p95_trust: float = DEFAULT_CLEAN_P95_TRUST
 
     # Optional static modality priors (1.0, 1.0 = symmetric late fusion on clean data)
     prior_network: float = 1.0
@@ -163,6 +205,19 @@ class ModalityReliabilityEstimator:
 
     Fitted strictly on clean training telemetry Z_train (n_train, F) and optional
     clean training model probabilities p_train (n_train,).
+
+    Indicators:
+        1. mahalanobis: Ledoit-Wolf shrunk Mahalanobis distance divided by sqrt(F).
+           Sensitive to additive noise, shifts, scaling, and covariance-breaking
+           feature corruption.
+        2. tail: Mean of top-k per-feature robust deviations |z_j - med_j| / scale_j.
+           Sensitive to sparse subset bias/scaling/corruption on 10%-25% of features.
+        3. dropout: Information-theoretic surprisal-weighted fraction of features
+           matching the saved training imputation constant z_med.
+           Sensitive to partial/complete sensor dropout while ignoring discrete
+           or zero-inflated features that naturally sit at their training median.
+        4. confidence: Normalized binary entropy of the modality classifier's
+           predicted probability H(p)/ln(2).
     """
 
     def __init__(self, modality: str, config: Optional[TrustFusionConfig] = None):
@@ -182,10 +237,14 @@ class ModalityReliabilityEstimator:
         self.med_surprisal_sum_: float = 1.0
         self.baselines_: Dict[str, IndicatorBaseline] = {}
 
+        # Per-indicator clean-validation scales u_{b,k} (default 1.0 until validation calibration)
+        self.val_indicator_scales_: Dict[str, float] = {k: 1.0 for k in INDICATOR_NAMES}
+
     def shallow_clone_with_config(self, new_config: TrustFusionConfig) -> "ModalityReliabilityEstimator":
         """Create a lightweight clone sharing read-only fitted training statistics under a new config.
 
         Safe whenever `clean_quantile`, `tail_top_frac`, and `dropout_tol` are unchanged.
+        Per-indicator validation scales are reset to 1.0 so the clone must be calibrated freshly.
         """
         if not self._fitted:
             raise RuntimeError(f"{self.modality}: cannot clone an unfitted estimator.")
@@ -210,6 +269,7 @@ class ModalityReliabilityEstimator:
         clone.med_surprisal_ = self.med_surprisal_
         clone.med_surprisal_sum_ = self.med_surprisal_sum_
         clone.baselines_ = self.baselines_
+        clone.val_indicator_scales_ = {k: 1.0 for k in INDICATOR_NAMES}
         return clone
 
     def _fit_indicator_baseline(self, scores: np.ndarray, q: float) -> IndicatorBaseline:
@@ -258,6 +318,7 @@ class ModalityReliabilityEstimator:
 
         # 3. Empirical median-match surprisal weights for dropout detection
         med_hit = np.abs(Z - self.z_median_[None, :]) <= self.config.dropout_tol
+        # Laplace-smoothed empirical probability that feature j naturally equals z_med
         p_med = (med_hit.sum(axis=0) + 1.0) / (n + 2.0)
         self.med_surprisal_ = -np.log(np.clip(p_med, 1e-6, 1.0))
         self.med_surprisal_sum_ = float(np.sum(self.med_surprisal_))
@@ -265,11 +326,12 @@ class ModalityReliabilityEstimator:
             self.med_surprisal_ = np.ones(F, dtype=np.float64)
             self.med_surprisal_sum_ = float(F)
 
-        # Clean training raw indicator distributions -> excess baselines
+        # Compute clean training raw indicator distributions to calibrate excess baselines
         raw_train = self.compute_raw_indicators(Z, p_train)
         q = self.config.clean_quantile
         self.baselines_ = {}
         for name in ["mahalanobis", "tail", "dropout"]:
+            # Dropout uses a tighter 0.95 anchor because clean continuous features rarely snap simultaneously
             q_eff = max(q, 0.95) if name == "dropout" else q
             self.baselines_[name] = self._fit_indicator_baseline(raw_train[name], q=q_eff)
 
@@ -285,8 +347,33 @@ class ModalityReliabilityEstimator:
                 std=0.15,
             )
 
+        self.val_indicator_scales_ = {k: 1.0 for k in INDICATOR_NAMES}
         self._fitted = True
         return self
+
+    def calibrate_indicator_scales(
+        self,
+        Z_val: np.ndarray,
+        p_val: Optional[np.ndarray] = None,
+    ) -> Dict[str, float]:
+        """Calibrate per-indicator clean-validation 95th-percentile scales u_{b,k}.
+
+        When `config.normalize_indicators_val` is False, scales remain 1.0.
+        """
+        if not self._fitted:
+            raise RuntimeError(f"{self.modality}: estimator must be fitted before calibrating indicator scales.")
+        if not self.config.normalize_indicators_val:
+            self.val_indicator_scales_ = {k: 1.0 for k in INDICATOR_NAMES}
+            return dict(self.val_indicator_scales_)
+
+        excess_val = self.compute_excess_indicators(Z_val, p_val)
+        floor = max(EPS_SCALE, float(self.config.indicator_scale_floor))
+        scales: Dict[str, float] = {}
+        for k in INDICATOR_NAMES:
+            q95 = float(np.quantile(_smooth_excess(excess_val[k]), 0.95))
+            scales[k] = max(q95, floor)
+        self.val_indicator_scales_ = scales
+        return dict(self.val_indicator_scales_)
 
     def compute_raw_indicators(
         self,
@@ -317,7 +404,10 @@ class ModalityReliabilityEstimator:
         dropout = (med_hit @ self.med_surprisal_) / self.med_surprisal_sum_
 
         # 4. Predictive entropy (0 if p not provided)
-        conf = binary_entropy_normalized(p) if p is not None else np.zeros(n, dtype=np.float64)
+        if p is not None:
+            conf = binary_entropy_normalized(p)
+        else:
+            conf = np.zeros(n, dtype=np.float64)
 
         return {
             "mahalanobis": mahal,
@@ -343,15 +433,16 @@ class ModalityReliabilityEstimator:
         p: Optional[np.ndarray] = None,
         weights: Optional[Dict[str, float]] = None,
     ) -> Tuple[np.ndarray, Dict[str, np.ndarray]]:
-        """Weighted sum of clean-calibrated excess anomaly scores A_b(z) >= 0."""
+        """Weighted sum of clean-calibrated (and validation-normalized) excess anomaly scores A_b(z) >= 0."""
         excess = self.compute_excess_indicators(Z, p)
         w = self.config.active_weights() if weights is None else weights
+        use_val_norm = bool(self.config.normalize_indicators_val)
         anomaly = np.zeros(len(Z), dtype=np.float64)
         for k, wk in w.items():
             if wk > 0.0:
-                ek = excess[k]
-                # Soft log-compression above 10 robust scales; np.maximum prevents log1p domain warnings
-                ek_smooth = np.where(ek <= 10.0, ek, 10.0 + np.log1p(np.maximum(ek - 10.0, 0.0)))
+                ek_smooth = _smooth_excess(excess[k])
+                if use_val_norm:
+                    ek_smooth = ek_smooth / float(self.val_indicator_scales_.get(k, 1.0))
                 anomaly += wk * ek_smooth
         return anomaly, excess
 
@@ -398,7 +489,28 @@ class FusionOutput:
 
 
 class TrustAwareFusion:
-    """Two-sensor Trust-Aware Multimodal Fusion for 5G O-RAN Intrusion Detection."""
+    """Two-sensor Trust-Aware Multimodal Fusion for 5G O-RAN Intrusion Detection.
+
+    Combines predictions from a Network-only detector (P_N) and a Radio-only
+    detector (P_R) using per-indicator and per-modality calibrated inference-time
+    reliability scores:
+
+        s_b = beta_b * A_b = beta * (A_b / val_scale_b)
+        s_min = min(s_N, s_R)
+        alpha_dual = exp(-lambda_dual * max(0, s_min / beta_anchor - 1))
+        s_N_eff = s_min + alpha_dual * (1 + gamma * D) * max(0, s_N - s_R)
+        s_R_eff = s_min + alpha_dual * (1 + gamma * D) * max(0, s_R - s_N)
+        T_b = exp(-s_b_eff)
+        P_F = (pi_N * T_N * P_N + pi_R * T_R * P_R) / (pi_N * T_N + pi_R * T_R + eps)
+
+    where D = |P_N - P_R| and pi_N = pi_R = 1.0 by default.
+
+    Workflow:
+        1. fit_train(Z_net_train, Z_rad_train, z_med_net, z_med_rad, p_net_train, p_rad_train)
+        2. calibrate_validation_clean(Z_net_val, Z_rad_val, p_net_val, p_rad_val)
+           (or optional calibrate_validation_stress(...) for ablation comparison)
+        3. fuse(Z_net, Z_rad, p_net, p_rad) -> FusionOutput
+    """
 
     def __init__(self, config: Optional[TrustFusionConfig] = None):
         self.config = config if config is not None else TrustFusionConfig()
@@ -425,7 +537,7 @@ class TrustAwareFusion:
     def fork_for_ablation(self, config_updates: Dict) -> "TrustAwareFusion":
         """Create an independent, uncalibrated ablation clone sharing fitted training stats.
 
-        Allows every ablation preset to be cleanly recalibrated on validation data
+        Use this to recalibrate every ablation preset cleanly on validation data
         without refitting Ledoit-Wolf covariances or mutating the parent fuser.
         """
         new_cfg = deepcopy(self.config)
@@ -433,6 +545,7 @@ class TrustAwareFusion:
             if not hasattr(new_cfg, k):
                 raise ValueError(f"Unknown TrustFusionConfig field in ablation preset: {k}")
             setattr(new_cfg, k, v)
+        # Reset calibration fields so the variant must be calibrated freshly
         new_cfg.beta = float(-np.log(np.clip(new_cfg.target_clean_val_p95_trust, 0.20, 0.98)))
         new_cfg.beta_network = None
         new_cfg.beta_radio = None
@@ -451,47 +564,76 @@ class TrustAwareFusion:
         s_rad: np.ndarray,
         disagree: np.ndarray,
         gamma: float,
+        s_anchor: Optional[float] = None,
     ) -> Tuple[np.ndarray, np.ndarray]:
-        """Apply disagreement sharpening according to config.disagreement_mode."""
-        if gamma <= 0.0:
+        """Apply disagreement sharpening and smooth dual-corruption tempering."""
+        mode = self.config.disagreement_mode
+        lam = max(0.0, float(self.config.dual_corruption_damping))
+        g = max(0.0, float(gamma))
+
+        if mode == "relative_excess":
+            # Continuous relative sharpening on the higher-anomaly modality, smoothly
+            # tempered when BOTH sensors simultaneously exceed the clean-p95 envelope.
+            # Cleaner modality is strictly untouched: max(T_N, T_R) = exp(-min(s_N, s_R)).
+            s_min = np.minimum(s_net, s_rad)
+            d_net = np.maximum(0.0, s_net - s_rad)
+            d_rad = np.maximum(0.0, s_rad - s_net)
+
+            if lam > 0.0:
+                anchor = float(self.config.beta if s_anchor is None else s_anchor)
+                anchor = max(anchor, EPS_SCALE)
+                alpha_dual = np.exp(-lam * np.maximum(0.0, (s_min / anchor) - 1.0))
+            else:
+                alpha_dual = 1.0
+
+            mult = alpha_dual * (1.0 + g * disagree)
+            s_net_eff = s_min + mult * d_net
+            s_rad_eff = s_min + mult * d_rad
+            return s_net_eff, s_rad_eff
+
+        if g <= 0.0:
             return s_net, s_rad
 
-        mode = self.config.disagreement_mode
-        if mode == "relative_excess":
-            # Continuous relative sharpening strictly on the higher calibrated-anomaly modality.
-            # Leaves the cleaner modality untouched -> max(T_N, T_R) is invariant to disagreement.
-            s_net_eff = s_net + gamma * disagree * np.maximum(0.0, s_net - s_rad)
-            s_rad_eff = s_rad + gamma * disagree * np.maximum(0.0, s_rad - s_net)
-            return s_net_eff, s_rad_eff
-        elif mode == "relative_indicator":
-            # Hard-indicator relative sharpening on strictly higher calibrated-anomaly modality
-            s_net_eff = s_net * (1.0 + gamma * disagree * (s_net > s_rad))
-            s_rad_eff = s_rad * (1.0 + gamma * disagree * (s_rad > s_net))
+        if mode == "relative_indicator":
+            # Hard-indicator variant on strictly higher calibrated-anomaly modality
+            s_net_eff = s_net * (1.0 + g * disagree * (s_net > s_rad))
+            s_rad_eff = s_rad * (1.0 + g * disagree * (s_rad > s_net))
             return s_net_eff, s_rad_eff
         elif mode == "symmetric":
-            # Legacy v1 symmetric gate (retained strictly for ablation comparison)
-            mult = 1.0 + gamma * disagree
+            # Legacy v1 symmetric gate (kept strictly for comparative ablation)
+            mult = 1.0 + g * disagree
             return s_net * mult, s_rad * mult
         else:
             raise ValueError(f"Unsupported disagreement_mode: {mode!r}")
 
-    def _effective_betas(self, beta_override: Optional[float] = None) -> Tuple[float, float]:
-        """Resolve per-modality (beta_net, beta_rad) for scoring."""
+    def _effective_betas(self, beta_override: Optional[float] = None) -> Tuple[float, float, float]:
+        """Resolve per-modality (beta_net, beta_rad) and clean-p95 severity anchor."""
         if beta_override is not None:
-            # Sweep dimensionless steepness while preserving per-modality validation normalization
+            # Sweep dimensionless base steepness while preserving per-modality normalization
             b = float(beta_override)
-            return b / self.val_scale_net_, b / self.val_scale_rad_
-        bn = (
-            float(self.config.beta_network)
-            if self.config.beta_network is not None
-            else float(self.config.beta) / self.val_scale_net_
-        )
-        br = (
-            float(self.config.beta_radio)
-            if self.config.beta_radio is not None
-            else float(self.config.beta) / self.val_scale_rad_
-        )
-        return bn, br
+            return b / self.val_scale_net_, b / self.val_scale_rad_, b
+        bn = float(self.config.beta_network) if self.config.beta_network is not None else float(self.config.beta) / self.val_scale_net_
+        br = float(self.config.beta_radio) if self.config.beta_radio is not None else float(self.config.beta) / self.val_scale_rad_
+        return bn, br, float(self.config.beta)
+
+    def _calibrate_tau_from_clean(
+        self,
+        s_net_clean: np.ndarray,
+        s_rad_clean: np.ndarray,
+        tau_bounds: Tuple[float, float],
+    ) -> Tuple[float, float, float, float]:
+        """Calibrate scale-invariant tau_unc from single-sensor clean-validation lower tails."""
+        t_net_base = np.exp(-s_net_clean)
+        t_rad_base = np.exp(-s_rad_clean)
+        alpha = float(np.clip(self.config.target_clean_val_abstain, 1e-4, 0.25))
+        q_net_low = float(np.quantile(t_net_base, alpha))
+        q_rad_low = float(np.quantile(t_rad_base, alpha))
+        q_single_low = min(q_net_low, q_rad_low)
+        margin = max(1.0, float(self.config.tau_severity_margin))
+        # Scale-invariant margin in severity space: exp(-margin * s_q) == (q_single_low ** margin)
+        tau_raw = float(q_single_low ** margin)
+        tau_cal = float(np.clip(tau_raw, tau_bounds[0], tau_bounds[1]))
+        return tau_cal, tau_raw, q_net_low, q_rad_low
 
     def calibrate_validation_clean(
         self,
@@ -500,18 +642,25 @@ class TrustAwareFusion:
         p_net_val: Optional[np.ndarray] = None,
         p_rad_val: Optional[np.ndarray] = None,
         beta_bounds: Tuple[float, float] = (0.05, 5.0),
-        tau_bounds: Tuple[float, float] = (0.05, 0.45),
+        tau_bounds: Tuple[float, float] = (0.05, 0.85),
     ) -> Dict:
-        """Unsupervised per-modality clean-validation calibration (zero attack prior).
+        """Unsupervised per-indicator & per-modality clean-validation calibration (ZERO attack assumptions).
 
-        1. Computes modality-specific 95th-percentile clean validation scales
-           (val_scale_net, val_scale_rad) floored by config.val_scale_floor.
-        2. Calibrates per-modality (beta_network, beta_radio) so each modality's clean
-           validation 95th percentile maps to target_clean_val_p95_trust (default 0.50).
-        3. Calibrates tau_unc from the single-sensor clean lower tail
-           min(q_alpha(T_N_base), q_alpha(T_R_base)) so BOTH clean telemetry and
-           single-sensor attacks preserve false-abstention <= target_clean_val_abstain.
+        Sets:
+          - Per-indicator clean-validation scales u_{b,k} = max(q95_val(e_tilde_{b,k}), indicator_scale_floor)
+            so no single high-shift indicator dominates composite anomaly scores.
+          - val_scale_net, val_scale_rad from each modality's own 95th-percentile clean
+            validation composite anomaly score (floored by config.val_scale_floor).
+          - beta_network, beta_radio so that each modality's 95th-percentile clean
+            validation window maps to target_clean_val_p95_trust (default 0.75),
+            guaranteeing matched clean trust and balanced (~0.50/0.50) clean weights.
+          - tau_unc via a scale-invariant severity margin on min(q_alpha(T_N), q_alpha(T_R))
+            so clean and single-sensor false abstention stay tightly bounded while
+            dual-sensor corruption triggers selective abstention reliably.
         """
+        u_net = self.net_est.calibrate_indicator_scales(Z_net_val, p_net_val)
+        u_rad = self.rad_est.calibrate_indicator_scales(Z_rad_val, p_rad_val)
+
         a_net, _ = self.net_est.compute_anomaly_score(Z_net_val, p_net_val)
         a_rad, _ = self.rad_est.compute_anomaly_score(Z_rad_val, p_rad_val)
 
@@ -532,6 +681,7 @@ class TrustAwareFusion:
         self.config.beta_network = beta_net_cal
         self.config.beta_radio = beta_rad_cal
 
+        # Clean validation severities and trusts (including configured disagreement gate & dual tempering)
         s_net = beta_net_cal * a_net
         s_rad = beta_rad_cal * a_rad
         disagree = (
@@ -539,32 +689,34 @@ class TrustAwareFusion:
             if (p_net_val is not None and p_rad_val is not None)
             else np.zeros(len(Z_net_val), dtype=np.float64)
         )
-        s_net_eff, s_rad_eff = self._apply_disagreement_gate(s_net, s_rad, disagree, self.config.gamma_disagree)
+        s_net_eff, s_rad_eff = self._apply_disagreement_gate(
+            s_net, s_rad, disagree, self.config.gamma_disagree, s_anchor=beta_base
+        )
         t_net = np.exp(-s_net_eff)
         t_rad = np.exp(-s_rad_eff)
 
-        # Single-sensor clean lower tail (base unsharpened trust matches clean sensor under single-sensor attack)
-        t_net_base = np.exp(-s_net)
-        t_rad_base = np.exp(-s_rad)
-        alpha = float(self.config.target_clean_val_abstain)
-        q_net_low = float(np.quantile(t_net_base, alpha))
-        q_rad_low = float(np.quantile(t_rad_base, alpha))
-        q_single_low = min(q_net_low, q_rad_low)
-        tau_raw = 0.85 * q_single_low
-        tau_cal = float(np.clip(tau_raw, tau_bounds[0], tau_bounds[1]))
+        tau_cal, tau_raw, q_net_low, q_rad_low = self._calibrate_tau_from_clean(s_net, s_rad, tau_bounds)
         self.config.tau_unc = tau_cal
 
         w_denom = t_net + t_rad + self.config.eps
         self.calibration_info_ = {
-            "mode": "unsupervised_clean_per_modality",
+            "mode": "unsupervised_clean_per_indicator_and_modality",
             "val_q95_anomaly_net": q95_net_raw,
             "val_q95_anomaly_rad": q95_rad_raw,
             "val_scale_net": self.val_scale_net_,
             "val_scale_rad": self.val_scale_rad_,
+            "val_u_mahal_net": u_net["mahalanobis"],
+            "val_u_mahal_rad": u_rad["mahalanobis"],
+            "val_u_tail_net": u_net["tail"],
+            "val_u_tail_rad": u_rad["tail"],
+            "val_u_dropout_net": u_net["dropout"],
+            "val_u_dropout_rad": u_rad["dropout"],
+            "val_u_conf_net": u_net["confidence"],
+            "val_u_conf_rad": u_rad["confidence"],
             "beta_base": beta_base,
             "beta_net_calibrated": beta_net_cal,
             "beta_rad_calibrated": beta_rad_cal,
-            "beta_calibrated": float(0.5 * (beta_net_cal + beta_rad_cal)),
+            "beta_calibrated": float(0.5 * (beta_net_cal + beta_rad_cal)),  # legacy summary alias
             "beta_net_clipped": bool(beta_net_cal != beta_net_raw),
             "beta_rad_clipped": bool(beta_rad_cal != beta_rad_raw),
             "tau_unc_raw": tau_raw,
@@ -588,20 +740,23 @@ class TrustAwareFusion:
         p_net_val: np.ndarray,
         p_rad_val: np.ndarray,
         val_stress_batches: List[Dict],
-        beta_grid: Iterable[float] = (0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0),
+        beta_grid: Iterable[float] = (0.15, 0.25, DEFAULT_BASE_BETA, 0.50, 0.75, 1.0, 1.5, 2.0),
         gamma_grid: Iterable[float] = (0.0, 0.5, 1.0, 2.0),
         beta_bounds: Tuple[float, float] = (0.05, 5.0),
-        tau_bounds: Tuple[float, float] = (0.05, 0.45),
+        tau_bounds: Tuple[float, float] = (0.05, 0.85),
     ) -> Dict:
         """Optional validation-only stress calibration (for ablation comparison).
 
-        First normalizes each modality by its clean-validation 95th percentile so
-        cross-modality scales stay matched, then searches dimensionless (beta, gamma)
+        First normalizes each indicator and each modality on clean validation so
+        cross-modality scales stay balanced, then searches dimensionless (beta, gamma)
         strictly on validation clean + single-sensor stress batches.
         """
         from sklearn.metrics import f1_score
 
         y_val = np.asarray(y_val, dtype=int)
+        u_net = self.net_est.calibrate_indicator_scales(Z_net_val, p_net_val)
+        u_rad = self.rad_est.calibrate_indicator_scales(Z_rad_val, p_rad_val)
+
         a_net_clean, _ = self.net_est.compute_anomaly_score(Z_net_val, p_net_val)
         a_rad_clean, _ = self.rad_est.compute_anomaly_score(Z_rad_val, p_rad_val)
         d_clean = np.abs(p_net_val - p_rad_val)
@@ -624,17 +779,18 @@ class TrustAwareFusion:
         best_pair = (self.config.beta, self.config.gamma_disagree)
 
         for beta_base in beta_grid:
-            bn = float(np.clip(beta_base / self.val_scale_net_, beta_bounds[0], beta_bounds[1]))
-            br = float(np.clip(beta_base / self.val_scale_rad_, beta_bounds[0], beta_bounds[1]))
+            bb = float(beta_base)
+            bn = float(np.clip(bb / self.val_scale_net_, beta_bounds[0], beta_bounds[1]))
+            br = float(np.clip(bb / self.val_scale_rad_, beta_bounds[0], beta_bounds[1]))
             for gamma in gamma_grid:
-                sn_c, sr_c = self._apply_disagreement_gate(bn * a_net_clean, br * a_rad_clean, d_clean, float(gamma))
+                sn_c, sr_c = self._apply_disagreement_gate(bn * a_net_clean, br * a_rad_clean, d_clean, float(gamma), s_anchor=bb)
                 tn_c, tr_c = np.exp(-sn_c), np.exp(-sr_c)
                 pf_c = (tn_c * p_net_val + tr_c * p_rad_val) / (tn_c + tr_c + eps)
                 f1_clean = f1_score(y_val, (pf_c >= thr).astype(int), average="macro", labels=[0, 1], zero_division=0)
 
                 stress_f1s = []
                 for an, ar, pn, pr, dd in precomp:
-                    sn, sr = self._apply_disagreement_gate(bn * an, br * ar, dd, float(gamma))
+                    sn, sr = self._apply_disagreement_gate(bn * an, br * ar, dd, float(gamma), s_anchor=bb)
                     tn, tr = np.exp(-sn), np.exp(-sr)
                     pf = (tn * pn + tr * pr) / (tn + tr + eps)
                     stress_f1s.append(f1_score(y_val, (pf >= thr).astype(int), average="macro", labels=[0, 1], zero_division=0))
@@ -642,30 +798,45 @@ class TrustAwareFusion:
                 obj = 0.25 * f1_clean + 0.75 * float(np.mean(stress_f1s)) if stress_f1s else f1_clean
                 if obj > best_score:
                     best_score = obj
-                    best_pair = (float(beta_base), float(gamma))
+                    best_pair = (bb, float(gamma))
 
         self.config.beta, self.config.gamma_disagree = best_pair
-        self.config.beta_network = float(np.clip(self.config.beta / self.val_scale_net_, beta_bounds[0], beta_bounds[1]))
-        self.config.beta_radio = float(np.clip(self.config.beta / self.val_scale_rad_, beta_bounds[0], beta_bounds[1]))
+        beta_net_raw = self.config.beta / self.val_scale_net_
+        beta_rad_raw = self.config.beta / self.val_scale_rad_
+        self.config.beta_network = float(np.clip(beta_net_raw, beta_bounds[0], beta_bounds[1]))
+        self.config.beta_radio = float(np.clip(beta_rad_raw, beta_bounds[0], beta_bounds[1]))
 
-        t_net_base = np.exp(-self.config.beta_network * a_net_clean)
-        t_rad_base = np.exp(-self.config.beta_radio * a_rad_clean)
-        alpha = float(self.config.target_clean_val_abstain)
-        q_single_low = min(float(np.quantile(t_net_base, alpha)), float(np.quantile(t_rad_base, alpha)))
-        self.config.tau_unc = float(np.clip(0.85 * q_single_low, tau_bounds[0], tau_bounds[1]))
+        s_net_clean = self.config.beta_network * a_net_clean
+        s_rad_clean = self.config.beta_radio * a_rad_clean
+        tau_cal, tau_raw, q_net_low, q_rad_low = self._calibrate_tau_from_clean(s_net_clean, s_rad_clean, tau_bounds)
+        self.config.tau_unc = tau_cal
 
         self.calibration_info_ = {
-            "mode": "validation_stress_per_modality",
+            "mode": "validation_stress_per_indicator_and_modality",
             "val_q95_anomaly_net": q95_net_raw,
             "val_q95_anomaly_rad": q95_rad_raw,
             "val_scale_net": self.val_scale_net_,
             "val_scale_rad": self.val_scale_rad_,
+            "val_u_mahal_net": u_net["mahalanobis"],
+            "val_u_mahal_rad": u_rad["mahalanobis"],
+            "val_u_tail_net": u_net["tail"],
+            "val_u_tail_rad": u_rad["tail"],
+            "val_u_dropout_net": u_net["dropout"],
+            "val_u_dropout_rad": u_rad["dropout"],
+            "val_u_conf_net": u_net["confidence"],
+            "val_u_conf_rad": u_rad["confidence"],
             "beta_base": self.config.beta,
             "beta_net_calibrated": self.config.beta_network,
             "beta_rad_calibrated": self.config.beta_radio,
             "beta_calibrated": float(0.5 * (self.config.beta_network + self.config.beta_radio)),
+            "beta_net_clipped": bool(self.config.beta_network != beta_net_raw),
+            "beta_rad_clipped": bool(self.config.beta_radio != beta_rad_raw),
             "gamma_calibrated": self.config.gamma_disagree,
+            "tau_unc_raw": tau_raw,
             "tau_unc_calibrated": self.config.tau_unc,
+            "tau_unc_clipped": bool(tau_cal != tau_raw),
+            "val_q_alpha_trust_net": q_net_low,
+            "val_q_alpha_trust_rad": q_rad_low,
             "val_objective": best_score,
             "n_val_stress_batches": len(val_stress_batches),
         }
@@ -692,13 +863,14 @@ class TrustAwareFusion:
         a_rad, exc_rad = self.rad_est.compute_anomaly_score(Z_rad, p_rad, weights=weights_override)
 
         disagree = np.abs(p_net - p_rad)
-        beta_net, beta_rad = self._effective_betas(beta_override=beta_override)
+        beta_net, beta_rad, s_anchor = self._effective_betas(beta_override=beta_override)
         gamma = self.config.gamma_disagree if gamma_override is None else float(gamma_override)
         tau_unc = self.config.tau_unc if tau_unc_override is None else float(tau_unc_override)
 
+        # Calibrated dimensionless anomaly severities + relative disagreement sharpening + dual tempering
         s_net = beta_net * a_net
         s_rad = beta_rad * a_rad
-        s_net_eff, s_rad_eff = self._apply_disagreement_gate(s_net, s_rad, disagree, gamma)
+        s_net_eff, s_rad_eff = self._apply_disagreement_gate(s_net, s_rad, disagree, gamma, s_anchor=s_anchor)
 
         t_net = np.exp(-s_net_eff)
         t_rad = np.exp(-s_rad_eff)
@@ -707,11 +879,14 @@ class TrustAwareFusion:
             t_net = np.clip(t_net, self.config.trust_floor, 1.0)
             t_rad = np.clip(t_rad, self.config.trust_floor, 1.0)
 
+        # Adaptive fusion: P_F = (pi_N * T_N * P_N + pi_R * T_R * P_R) / (pi_N * T_N + pi_R * T_R + eps)
         w_n_raw = self.config.prior_network * t_net
         w_r_raw = self.config.prior_radio * t_rad
         denom = w_n_raw + w_r_raw + self.config.eps
 
         p_fused = (w_n_raw * p_net + w_r_raw * p_rad) / denom
+        # Numerical safeguard if both T_N == 0 and T_R == 0 (extreme double corruption):
+        # fall back to unweighted average for forced-decision metric while flagging is_uncertain=True
         both_zero = (w_n_raw + w_r_raw) < (10.0 * self.config.eps)
         if np.any(both_zero):
             p_fused = np.where(both_zero, 0.5 * (p_net + p_rad), p_fused)
@@ -757,7 +932,20 @@ def trust_diagnostic_metrics(
     t_clean_net: Optional[np.ndarray] = None,
     t_clean_rad: Optional[np.ndarray] = None,
 ) -> Dict[str, float]:
-    """Diagnostics measuring whether trust scores correctly identify manipulated sensors."""
+    """Diagnostics measuring whether trust scores correctly identify manipulated sensors.
+
+    Metrics:
+      - mean_trust_net, mean_trust_rad: mean reliability scores
+      - mean_weight_net, mean_weight_rad: mean effective fusion weights
+      - abstain_rate: fraction of windows marked uncertain
+      - cmia (Compromised-Modality Identification Accuracy):
+          For target == 'network': P(T_N < T_R)
+          For target == 'radio':   P(T_R < T_N)
+          For target in ('clean', 'both'): NaN
+      - trust_gap: mean(T_clean_sensor - T_attacked_sensor) on single-sensor attacks
+      - sensor_ood_auroc: AUROC distinguishing manipulated vs clean sensor trust
+          (when clean reference trust arrays are provided)
+    """
     from sklearn.metrics import roc_auc_score
 
     res = {
@@ -843,45 +1031,66 @@ ABLATION_PRESETS: Dict[str, Dict] = {
     "full_trust": {
         "w_mahalanobis": 0.35, "w_tail": 0.25, "w_dropout": 0.25, "w_confidence": 0.15,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
+    },
+    "no_dual_damping": {
+        "w_mahalanobis": 0.35, "w_tail": 0.25, "w_dropout": 0.25, "w_confidence": 0.15,
+        "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 0.0, "normalize_indicators_val": True,
+    },
+    "no_per_indicator_val_norm": {
+        "w_mahalanobis": 0.35, "w_tail": 0.25, "w_dropout": 0.25, "w_confidence": 0.15,
+        "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": False,
     },
     "equal_weights": {
         "w_mahalanobis": 0.25, "w_tail": 0.25, "w_dropout": 0.25, "w_confidence": 0.25,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
     "no_disagreement_gate": {
         "w_mahalanobis": 0.35, "w_tail": 0.25, "w_dropout": 0.25, "w_confidence": 0.15,
         "gamma_disagree": 0.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
     "symmetric_disagreement_gate": {
         "w_mahalanobis": 0.35, "w_tail": 0.25, "w_dropout": 0.25, "w_confidence": 0.15,
         "gamma_disagree": 1.0, "disagreement_mode": "symmetric",
+        "dual_corruption_damping": 0.0, "normalize_indicators_val": True,
     },
     "mahalanobis_plus_confidence": {
         "w_mahalanobis": 0.50, "w_tail": 0.0, "w_dropout": 0.0, "w_confidence": 0.50,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
     "no_dropout_indicator": {
         "w_mahalanobis": 0.45, "w_tail": 0.35, "w_dropout": 0.0, "w_confidence": 0.20,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
     "input_only_no_confidence": {
         "w_mahalanobis": 0.40, "w_tail": 0.30, "w_dropout": 0.30, "w_confidence": 0.0,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
     "mahalanobis_only": {
         "w_mahalanobis": 1.0, "w_tail": 0.0, "w_dropout": 0.0, "w_confidence": 0.0,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
     "tail_only": {
         "w_mahalanobis": 0.0, "w_tail": 1.0, "w_dropout": 0.0, "w_confidence": 0.0,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
     "dropout_only": {
         "w_mahalanobis": 0.0, "w_tail": 0.0, "w_dropout": 1.0, "w_confidence": 0.0,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
     "confidence_only": {
         "w_mahalanobis": 0.0, "w_tail": 0.0, "w_dropout": 0.0, "w_confidence": 1.0,
         "gamma_disagree": 1.0, "disagreement_mode": "relative_excess",
+        "dual_corruption_damping": 1.0, "normalize_indicators_val": True,
     },
 }
