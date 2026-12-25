@@ -1,0 +1,40 @@
+# Trust-aware fusion settings, read by 07_trust_aware_fusion.ipynb.
+# These are the values behind the saved results in Results/trust_aware_fusion/.
+# Do not tune any of them on the test partition.
+
+experiment:
+  threshold: 0.5            # attack if probability >= threshold
+  attack_seed: 20260        # same as the attack notebook (06)
+  val_calib_seed: 90901     # validation-only stress calibration (ablation)
+
+trust:
+  # Indicator weights (normalised to sum to 1 in code)
+  w_mahalanobis: 0.35
+  w_tail: 0.25
+  w_dropout: 0.25
+  w_confidence: 0.15
+
+  # Indicator settings
+  clean_quantile: 0.90      # fitted on train; the dropout indicator uses at least 0.95
+  tail_top_frac: 0.15
+  dropout_tol: 1.0e-4
+
+  # Trust and fusion
+  beta: 0.85                # starting value, REPLACED by validation calibration
+  gamma_disagree: 1.0
+  tau_unc: 0.20             # starting value, REPLACED by validation calibration
+  prior_network: 1.0
+  prior_radio: 1.0
+  eps: 1.0e-8
+  trust_floor: 0.0
+
+  # Calibration targets (clean validation data only)
+  target_clean_val_p95_trust: 0.75
+  target_clean_val_abstain: 0.01
+
+calibration:
+  # Calibrated values are clipped to these ranges.
+  # In the saved run, beta hit the lower limit in 30/30 runs and
+  # tau_unc hit the upper limit in 16/30 runs.
+  beta_bounds: [0.35, 3.0]
+  tau_bounds: [0.05, 0.45]

@@ -12,7 +12,7 @@ Design invariants:
        with an explicit "uncertain" fallback when max(T_N, T_R) < tau_unc.
 
 Dependencies:
-    numpy, scipy, scikit-learn
+    numpy, scipy, scikit-learn, pyyaml (only for from_yaml)
 """
 
 from __future__ import annotations
@@ -128,6 +128,19 @@ class TrustFusionConfig:
         if total <= 0.0:
             raise ValueError("At least one indicator weight must be strictly positive.")
         return {k: v / total for k, v in raw.items()}
+
+    @classmethod
+    def from_yaml(cls, path, **overrides) -> "TrustFusionConfig":
+        """Build a config from the `trust` section of a YAML file."""
+        import yaml
+
+        with open(path, encoding="utf-8") as fh:
+            values = dict(yaml.safe_load(fh)["trust"])
+        values.update(overrides)
+        unknown = set(values) - set(cls.__dataclass_fields__)
+        if unknown:
+            raise ValueError(f"Unknown keys in {path}: {sorted(unknown)}")
+        return cls(**values)
 
     def to_dict(self) -> Dict:
         return asdict(self)
