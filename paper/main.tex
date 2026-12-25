@@ -303,7 +303,7 @@ An earlier seed-level analysis of manipulated against intact early-fusion result
 \section{Limitations}
 \begin{itemize}
 \item \textbf{One testbed and one split.} There are seven test scenarios, one of them with two windows. No external dataset was used.
-\item \textbf{One benign test scenario.} The FPR cannot be generalised. When single benign scenarios were held out from the classical models, the worst case was 3.8\% for multimodal models and 13.6\% for radio-only models, on which the fusion relies when network features are manipulated. All benign data come from one day.
+\item \textbf{One benign test scenario.} The FPR cannot be generalised. When single benign scenarios were held out from the classical models, the worst case was 3.8\% for multimodal models and 13.6\% for radio-only models. The fusion rule relies on radio when network features are manipulated, but this test was not run for the deep models it uses. All benign data come from one day.
 \item \textbf{Shortcut and confounding.} The payload feature was removed only for classical models on intact data. The deep models, and all results on manipulation and fusion, still use it.
 \item \textbf{Synthetic, non-adaptive manipulation.} Changes are made in feature space without physical limits. An attacker who knows the trust score could try to stay below its thresholds. Gradual drift, replayed telemetry and manipulation of only some windows were not evaluated.
 \item \textbf{Baselines.} Learned uncertainty-aware fusion methods were not compared.
