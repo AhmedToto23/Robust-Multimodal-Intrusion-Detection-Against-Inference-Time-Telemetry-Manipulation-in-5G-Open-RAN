@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-25: work package 1, evidence and documentation (local, awaiting approvals)
+
+Started with the implementation owner's approval. No model was trained, no manipulation was run and no result file was changed.
+
+- **R2**: `tools/check_frozen_record.py` rebuilds the frozen record of notebook 05; its checksum equals the stored one.
+- **R7**: `tools/verify_results.py` has 15 new checks for notebooks 08-10 (45 in total).
+- **Correction**: the paper gave 3.8% as the worst false-positive rate on a held-out benign scenario. That is the multimodal value; radio-only models reach 13.6%. The mistake came with commit `e745f11`.
+- **N1** (needs all authors): the paper, README and completion report now say that the verifier covers the main results. The paper also says that the design effect uses lags 1, 5 and 15.
+- **I1** (needs the dataset lead): notes in the network data report point to the later time-zone validation.
+- **I4** (needs the repository owner): 11 issues added to the register, with a table of the 38 master IDs.
+
 ## 2026-12-25: documentation errors from the issue register (local, for review)
 
 No experiment was run; no code, model or result file was changed.
