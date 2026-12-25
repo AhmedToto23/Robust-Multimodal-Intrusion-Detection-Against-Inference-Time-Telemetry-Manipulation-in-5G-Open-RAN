@@ -44,12 +44,18 @@ def fusion():
     d = pd.read_csv(R / "trust_aware_fusion/trust_fusion_results_per_seed.csv")
     c = pd.read_csv(R / "trust_aware_fusion/clean_comparison_per_seed.csv").groupby("method").mean(numeric_only=True)
     g = d.groupby(["attack_target", "method"])[["macro_f1", "fpr", "esr"]].mean()
+    runs = d.groupby(["attack_target", "method", "architecture", "seed"]).macro_f1.mean().groupby(["attack_target", "method"]).std()
+    clean_std = pd.read_csv(R / "trust_aware_fusion/clean_comparison_per_seed.csv").groupby("method").macro_f1.std()
     rows = []
     for metric, title in (("macro_f1", "Macro-F1"), ("fpr", "FPR"), ("esr", "ESR")):
         rows += [r"\midrule"] if rows else []
         for key, label in METHODS.items():
             first = "--" if metric == "esr" else f(c.loc[key, metric])
-            rows.append([title if key == "network_only" else "", label, first] + [f(g.loc[(t, key), metric]) for t in ("network", "radio", "both")])
+            cells = [first] + [f(g.loc[(t, key), metric]) for t in ("network", "radio", "both")]
+            if metric == "macro_f1":
+                spread = [clean_std[key]] + [runs[t, key] for t in ("network", "radio", "both")]
+                cells = [f"{x} $\\pm$ {f(s)}" for x, s in zip(cells, spread)]
+            rows.append([title if key == "network_only" else "", label] + cells)
     write("fusion", "llcccc", "Metric & Method & Clean & Network & Radio & Both", rows)
 
 
@@ -57,6 +63,9 @@ def paired():
     p = pd.read_csv(ROOT / "docs/evidence/fusion_paired_comparison.csv")
     rows = [[r.target.capitalize(), METHODS[r.baseline], signed(r.mean_diff_macro_f1), signed(r.mean_diff_macro_f1_without_cnn), f"{r.runs_better}/{r.runs}",
              f"{r.architectures_better}/6", f"{r.scenarios_better}/{r.scenarios}", f(r.p_sign_flip), f(r.p_holm)] for r in p.itertuples()]
+    single = pd.read_csv(ROOT / "docs/evidence/fusion_single_sensor_comparison.csv")
+    rows += [r"\midrule"] + [[r.target.capitalize(), METHODS[r.baseline] + " (intact)", signed(r.mean_diff_macro_f1), signed(r.mean_diff_macro_f1_without_cnn),
+                              f"{r.runs_better}/{r.runs}", f"{r.architectures_better}/6", f"{r.scenarios_better}/{r.scenarios}", "--", "--"] for r in single.itertuples()]
     write("paired", "llccccccc", r"Manipulated & Baseline & $\Delta$ macro-F1 & $\Delta$ without CNN & Runs & Architectures & Scenarios & $p$ & $p_\mathrm{Holm}$", rows)
 
 
@@ -94,6 +103,16 @@ def payload():
           "\nProtocol & Input & With & Without & With & Without & With & Without", rows)
 
 
+def variant():
+    c = [pd.read_csv(R / folder / "clean_comparison_per_seed.csv").query("method == 'trust_aware_fusion'") for folder in ("trust_aware_fusion", "trust_aware_fusion_v2")]
+    v = pd.read_csv(ROOT / "docs/evidence/fusion_v2_comparison.csv").itertuples()
+    rows = [["None"] + [f(d.macro_f1.mean()) for d in c] + [f"{100 * d.abstain_rate.mean():.1f}" for d in c] + ["--", "--"]]
+    rows += [[r.target.capitalize(), f(r.v1_macro_f1), f(r.v2_macro_f1), f"{100 * r.v1_abstain:.1f}", f"{100 * r.v2_abstain:.1f}",
+              f"{r.scenarios_better}/{r.scenarios}", f(r.p_holm)] for r in v]
+    write("variant", "lcccccc", r"& \multicolumn{2}{c}{Macro-F1} & \multicolumn{2}{c}{Abstention (\%)} & Scenarios & \\"
+          "\nManipulated & Main & Variant & Main & Variant & better & $p_\\mathrm{Holm}$", rows)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     clean()
@@ -102,3 +121,4 @@ if __name__ == "__main__":
     by_type()
     holdouts()
     payload()
+    variant()

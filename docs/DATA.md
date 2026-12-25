@@ -31,4 +31,5 @@ Packets were de-duplicated and aggregated into 1-second windows; radio records w
 3. **Idle benign seconds are missing.** Benign captures contain 302 seconds without packets. They have no network window, so false positives during idle periods are not measured.
 4. **PortScan has 8 windows** in three scenarios.
 5. **Two windows of DDOSICMP2 lack PUSCH SNR.** They are imputed with training medians.
-6. **Some source exports look truncated**, as several end at round row counts. See `Network Dataset/network_data_report.md`.
+6. **Clock difference.** Network and radio clocks may differ by a few seconds. No correction was applied (`Multimodal Datasets/alignment_report_v2.md`, section 11).
+7. **Some source exports look truncated**, as several end at round row counts. See `Network Dataset/network_data_report.md`.

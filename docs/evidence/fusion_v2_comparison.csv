@@ -1,0 +1,4 @@
+target,v1_macro_f1,v2_macro_f1,v1_abstain,v2_abstain,runs_better,runs,scenarios_better,scenarios,p_sign_flip,p_holm
+network,0.993979,0.994370,0.007984,0.000006,20,30,4,7,0.781250,1.000000
+radio,0.982854,0.972355,0.130210,0.001024,4,30,4,7,0.718750,1.000000
+both,0.907475,0.877239,0.559724,0.066570,3,30,0,7,0.015625,0.046875

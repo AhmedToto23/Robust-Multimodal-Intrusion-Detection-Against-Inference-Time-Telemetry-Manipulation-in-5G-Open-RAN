@@ -70,7 +70,39 @@ def scenario_differences():
 
 
 
+def architecture():
+    """Compact version of docs/figures/architecture.png, readable at the width of a page."""
+    fig, ax = plt.subplots(figsize=(7.1, 2.3))
+    ax.set(xlim=(0, 71), ylim=(0, 23))
+    ax.axis("off")
+
+    def box(x, y, w, h, title, body, color):
+        ax.add_patch(plt.Rectangle((x, y), w, h, fc=color, ec=MUTED, lw=0.8))
+        ax.text(x + w / 2, y + h - 1.6, title, ha="center", va="center", fontsize=7, weight="bold")
+        ax.text(x + w / 2, y + (h - 2.6) / 2, body, ha="center", va="center", fontsize=7, linespacing=1.3)
+
+    def arrow(*points):
+        ax.plot(*zip(*points[:-1]), color=MUTED, lw=0.9) if len(points) > 2 else None
+        ax.annotate("", xy=points[-1], xytext=points[-2], arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.9, shrinkA=0, shrinkB=0, mutation_scale=8))
+
+    for y, name, k, n, color in ((12.5, "Network", "N", 29, "#dbeafe"), (0.5, "Radio", "R", 32, "#dcfce7")):
+        box(0, y + 1.5, 13, 7, f"{name} features", f"{n} values,\nstandardised", color)
+        box(15.5, y + 1.5, 13, 7, f"{name} detector", f"attack\nprobability $P_{k}$", color)
+        box(31, y, 15, 10, f"{name} anomaly $A_{k}$", "distance, tail,\ndropout, entropy", color)
+        arrow((13, y + 5), (15.5, y + 5))
+        arrow((28.5, y + 5), (31, y + 5))
+        arrow((6, y + 1.5), (6, y + 0.5), (31, y + 0.5))
+        arrow((46, y + 5), (47.5, y + 5), (47.5, 13 if k == "N" else 10), (49, 13 if k == "N" else 10))
+    box(49, 6.5, 9, 10, "Trust", "$T_N$, $T_R$\nwith\n" + r"$\beta_{\mathrm{eff}}$", "#fef3c7")
+    box(61, 13.5, 10, 9, "Fusion", "$P_N$, $P_R$\nweighted by\ntrust: $P_F$", "#fef3c7")
+    box(61, 0.5, 10, 9, "Uncertain", "if $T_N$ and\n" + r"$T_R$ below $\tau$", "#fef3c7")
+    arrow((58, 13.5), (59.5, 13.5), (59.5, 18), (61, 18))
+    arrow((58, 9.5), (59.5, 9.5), (59.5, 5), (61, 5))
+    save(fig, "architecture")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    architecture()
     fusion_methods()
     scenario_differences()

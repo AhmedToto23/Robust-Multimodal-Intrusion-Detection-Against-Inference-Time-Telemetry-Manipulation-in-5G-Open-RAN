@@ -1,5 +1,6 @@
 """The stored records must support the published numbers, and the checker must be able to fail."""
 import numpy as np
+import pandas as pd
 import pytest
 
 import verify_results as vr
@@ -29,3 +30,14 @@ def test_sign_flip_and_holm():
     assert vr.exact_sign_flip_p([1.0] * 7) == pytest.approx(2 / 128)
     assert vr.exact_sign_flip_p([1.0, -1.0]) == 1.0
     assert np.allclose(vr.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+
+
+def test_metrics_from_counts_and_gap():
+    frame = pd.DataFrame({"tn": [1, 0], "fp": [1, 0], "fn": [0, 1], "tp": [2, 3]})
+    m = vr.metrics_from_counts(frame)
+    assert m.macro_f1[0] == pytest.approx((2 / 3 + 0.8) / 2)
+    assert m.attack_recall.tolist() == [1.0, 0.75]
+    assert m.fpr[0] == 0.5 and np.isnan(m.fpr[1])
+    assert vr.largest_gap(m, m) == 0
+    assert vr.largest_gap(m, m.fillna(0)) == float("inf")
+    assert vr.largest_gap(m, m.iloc[:1]) == float("inf")

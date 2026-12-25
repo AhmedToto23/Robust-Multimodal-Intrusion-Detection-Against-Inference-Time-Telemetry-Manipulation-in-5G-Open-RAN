@@ -4,6 +4,8 @@ This document describes what is implemented in `trust_fusion.py` and `07_trust_a
 
 **Notebook name.** The work specification calls the defence notebook `06_trust_aware_fusion.ipynb`. In the repository it is `07_trust_aware_fusion.ipynb`, because `06` is the attack notebook. Some text inside notebook 07 still uses the old name.
 
+**Statements in notebook 07 that need care.** The notebook is kept as run. Its "18 saved checkpoints" are 18 files that hold 90 trained models. Its ablation heading calls the dropout indicator "essential"; the results show that removing it changes each mean by at most 0.0012 and matters mainly for complete dropout of the radio block (0.964 to 0.926).
+
 ## 1. Question
 
 Can trust-aware adaptive fusion reduce the effect of inference-time telemetry manipulation compared with standard multimodal fusion?
@@ -117,6 +119,19 @@ The disagreement gate gives no measurable benefit. There is no separate ablation
 
 Sensitivity sweeps over β and τ_unc use one seed per architecture **on the test set**. They are descriptive only and must not be used to choose values.
 
+### Version 2: per-modality calibration (comparison only)
+
+Version 1, described above, is the main method. Version 2 is a later variant by Hesham Kamh from the branch `hopes-and-prayers`. It calibrates one β per modality, applies the disagreement term only to the more anomalous modality, and lowers τ_unc.
+
+| Manipulated | Version 1 | Version 2 | Scenarios where version 2 is better |
+|---|---|---|---|
+| None | 0.9961 | 0.9964 | - |
+| Network | 0.9940 | 0.9944 | 4 of 7 |
+| Radio | 0.9829 | 0.9724 | 4 of 7 |
+| Both | 0.9075 | 0.8772 | 0 of 7 |
+
+It was designed after the test results of version 1 were known, so the comparison is exploratory. The new disagreement term gives the same fused score as the old one; the drop comes from the per-modality β. Records: [`Results/trust_aware_fusion_v2/`](../Results/trust_aware_fusion_v2/README.md).
+
 ## 8. Metrics
 
 Accuracy, precision, recall, F1, macro-F1, ROC-AUC, PR-AUC, false-positive and false-negative rate, change from clean, abstention rate and selective macro-F1. Also:
@@ -144,14 +159,14 @@ Mean macro-F1 over architectures, seeds and attacks:
 
 - **7 test scenarios, only 1 of them benign.** The false-positive rate rests on one benign scenario, and windows within a scenario are not independent.
 - **5 seeds.** Seeds vary model training, not the data.
-- **UTC-second alignment only.** No packet-to-UE correspondence.
+- **UTC-second alignment only.** The clocks may differ by a few seconds. No packet-to-UE correspondence.
 - **Synthetic attacks in standardised feature space.** They are not validated physical attacks. No claim of real-world 5G/O-RAN robustness is made.
 - **Session confounding.** All benign data comes from one capture date (`Results/diagnostics/summary.md`), and a single network feature separates the classes on the official test split.
-- **Unseen attack superfamilies.** Detection degrades sharply when DoS or DDoS is left out of training, with or without trust-aware fusion (`Results/trust_fusion_shift/summary.md`).
+- **Unseen attack superfamilies.** Detection degrades sharply when DoS or DDoS is left out of training, with or without trust-aware fusion. Uniform late fusion has the higher recall in both cases (`Results/trust_fusion_shift/summary.md`).
 
 ## 11. Reproducibility caveats
 
-- The committed folder holds `defense_results.csv`, `ablation_results.csv` and `research_results.md`. Notebook 07 as written saves `trust_fusion_results_summary.csv`, `ablation_results_per_seed.csv` and `trust_fusion_report.md` instead. The files were probably renamed by hand; the team should confirm and document this.
-- `trust_config.yaml` was checked field by field against the values previously hard-coded in the notebook. The notebook was **not re-executed end to end** after the change.
-- A partial run in a different environment (PyTorch 2.5.1 CPU with MKL; the repository records 2.15.0+cpu) showed probability differences up to 3.115e-06, above the notebook's 1e-6 tolerance. At that tolerance 87 of 90 checkpoints pass.
+- The committed folder holds `defense_results.csv`, `ablation_results.csv` and `research_results.md`. Until 2026-12-25 notebook 07 saved the same tables as `trust_fusion_results_summary.csv`, `ablation_results_per_seed.csv` and `trust_fusion_report.md`; the files were probably renamed by hand, which the team should confirm. The notebook code now uses the committed names. Its saved outputs are from the earlier run and still show the old names.
+- `trust_config.yaml` was checked field by field against the values previously hard-coded in the notebook. The notebook was first re-executed end to end after the change on 2026-12-25: all confusion counts are equal, some ROC-AUC and PR-AUC values differ by up to 0.0087 (`docs/evidence/R1_NOTEBOOK07_RERUN.md`).
+- A partial run in a different environment (PyTorch 2.5.1 CPU with MKL; the repository records 2.15.0+cpu) showed probability differences up to 3.115e-06, above the notebook's 1e-6 tolerance. At that tolerance 87 of 90 checkpoints pass. In the locked environment (`requirements-lock.txt`) all 90 pass with 1, 4 and 6 CPU threads; the largest difference is 2.2e-07 (`docs/evidence/MODEL_REPRODUCTION.md`).
 - `trust_config.yaml` adds a dependency on **PyYAML**.

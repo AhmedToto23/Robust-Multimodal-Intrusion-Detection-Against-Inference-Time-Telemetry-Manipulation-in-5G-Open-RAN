@@ -1,4 +1,6 @@
 """Behaviour of trust_fusion.py on small synthetic arrays."""
+import importlib.util
+import sys
 import re
 
 import numpy as np
@@ -62,3 +64,19 @@ def test_yaml_values_equal_code_defaults():
 def test_from_yaml():
     pytest.importorskip("yaml")
     assert tf.TrustFusionConfig.from_yaml(ROOT / "trust_config.yaml") == tf.TrustFusionConfig()
+
+
+def test_version_2_gate_gives_the_same_fused_score_as_the_original_gate():
+    path = ROOT / "Results" / "trust_aware_fusion_v2" / "trust_fusion_v2.py"
+    spec = importlib.util.spec_from_file_location("trust_fusion_v2", path)
+    v2 = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = v2
+    spec.loader.exec_module(v2)
+    rng = np.random.default_rng(0)
+    s_net, s_rad, p_net, p_rad = rng.uniform(0, 3, 500), rng.uniform(0, 3, 500), rng.random(500), rng.random(500)
+    fused = []
+    for mode in ("relative_excess", "symmetric"):
+        fuser = v2.TrustAwareFusion(v2.TrustFusionConfig(disagreement_mode=mode))
+        t_net, t_rad = (np.exp(-s) for s in fuser._apply_disagreement_gate(s_net, s_rad, np.abs(p_net - p_rad), 1.0))
+        fused.append((t_net * p_net + t_rad * p_rad) / (t_net + t_rad))
+    assert np.allclose(*fused, atol=1e-12)
