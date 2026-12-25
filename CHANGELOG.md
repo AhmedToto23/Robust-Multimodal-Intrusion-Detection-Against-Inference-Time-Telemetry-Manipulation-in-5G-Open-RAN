@@ -6,6 +6,7 @@ Supervisor approval was reported by the implementation owner; the written approv
 
 - **R1** (awaiting the supervisor): notebook 07 ran in full. All confusion counts are equal; some ranking scores differ by up to 0.0087, and the cause is not proved for every row. New tools: `compare_rerun.py`, `check_tied_scores.py`. See `docs/evidence/R1_NOTEBOOK07_RERUN.md`.
 - **D1** (awaiting an independent check): the rerun wrote the 18 documented file names.
+- **R8** (awaiting the supervisor): 126 control models refitted in five environments. The historical cause is not established. New tools: `rerun_payload_controls.py`, `check_control_threads.py`. See `docs/evidence/R8_CONTROL_RERUN.md`.
 
 ## 2026-12-25: work package 2, environment (local, awaiting review)
 
