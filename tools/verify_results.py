@@ -1,0 +1,251 @@
+"""Recompute the reported results from the stored experiment records.
+
+Read-only with respect to every historical artifact. No model is trained and no telemetry is
+manipulated: the script only re-derives metrics and summaries from committed prediction files,
+per-seed tables and scenario tables, and compares them with the published numbers.
+
+    python tools/verify_results.py                 # writes docs/evidence/*
+    python tools/verify_results.py --check         # exit 1 if a check fails, writes nothing
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import itertools
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import average_precision_score, confusion_matrix, f1_score, roc_auc_score
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "Results"
+OUT = ROOT / "docs" / "evidence"
+SPLIT_SHA256 = "e9090530e0ee8b753402d58d9829e662edafed307535d03f2deed7be25454c9e"
+TARGETS = ["network", "radio", "both"]
+METHODS = ["network_only", "radio_only", "early_fusion", "uniform_late_fusion", "trust_aware_fusion"]
+
+
+def binary_metrics(y_true, y_pred, probability=None) -> dict:
+    tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
+    result = {
+        "macro_f1": f1_score(y_true, y_pred, average="macro", labels=[0, 1], zero_division=0),
+        "recall": tp / (tp + fn), "fpr": fp / (fp + tn),
+        "tn": tn, "fp": fp, "fn": fn, "tp": tp,
+    }
+    if probability is not None:
+        result["pr_auc"] = average_precision_score(y_true, probability)
+        result["roc_auc"] = roc_auc_score(y_true, probability)
+    return result
+
+
+def exact_sign_flip_p(differences) -> float:
+    """Two-sided exact paired sign-flip test on the mean; units are scenarios."""
+    d = np.asarray(differences, dtype=float)
+    signs = np.array(list(itertools.product([1.0, -1.0], repeat=len(d))))
+    return float((np.abs((signs * d).mean(axis=1)) >= abs(d.mean()) - 1e-12).mean())
+
+
+def holm(p_values) -> np.ndarray:
+    p = np.asarray(p_values, dtype=float)
+    order = np.argsort(p)
+    adjusted = np.empty_like(p)
+    running = 0.0
+    for rank, index in enumerate(order):
+        running = max(running, min(1.0, (len(p) - rank) * p[index]))
+        adjusted[index] = running
+    return adjusted
+
+
+def markdown_table_rows(path: Path, first_cells: int) -> dict:
+    """Map the first `first_cells` cells of each pipe-table row to its remaining cells."""
+    rows = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("|") and not re.match(r"^\|[-| :]+\|$", line):
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            rows.setdefault(tuple(cells[:first_cells]), cells[first_cells:])
+    return rows
+
+
+class Checks:
+    def __init__(self):
+        self.rows = []
+
+    def add(self, area, claim, source, difference, tolerance):
+        self.rows.append({"area": area, "claim": claim, "source": source, "max_abs_difference": float(difference),
+                          "tolerance": tolerance, "status": "VERIFIED" if difference <= tolerance else "FAILED"})
+
+    def true(self, area, claim, source, condition):
+        self.add(area, claim, source, 0.0 if bool(condition) else 1.0, 0.0)
+
+
+def check_data(c: Checks) -> dict:
+    data = pd.read_csv(ROOT / "Multimodal Datasets" / "multimodal_dataset_v2.csv")
+    split = pd.read_csv(RESULTS / "split_manifest.csv")
+    src = "multimodal_dataset_v2.csv + split_manifest.csv"
+    digest = hashlib.sha256((RESULTS / "split_manifest.csv").read_bytes()).hexdigest()
+    c.true("data", "split manifest SHA-256 equals the value stored with the deep-learning runs", "configuration_used.json", digest == SPLIT_SHA256)
+    c.true("data", "manifest rows map one-to-one onto dataset rows", src, (split.sample_id.values == data.window_id.values).all())
+    c.true("data", "no scenario spans two partitions", src, (split.groupby("scenario").partition.nunique() == 1).all())
+    c.true("data", "2,702 / 635 / 802 windows and 22 / 6 / 7 scenarios", src,
+           [int((split.partition == p).sum()) for p in ("train", "validation", "test")] == [2702, 635, 802]
+           and [split[split.partition == p].scenario.nunique() for p in ("train", "validation", "test")] == [22, 6, 7])
+    dates = pd.to_datetime(data.timestamp_s, unit="s").dt.date
+    benign = data.is_attack == 0
+    c.true("data", "no capture date contains both classes", src, not set(dates[benign]) & set(dates[~benign]))
+    zero = data.tcp_payload_mean <= 0
+    facts = {"attack_windows": int((~benign).sum()), "attack_zero_payload": int((zero & ~benign).sum()),
+             "benign_windows": int(benign.sum()), "benign_zero_payload": int((zero & benign).sum())}
+    c.true("data", "tcp_payload_mean is zero in every attack window and in 9 benign windows", src,
+           facts["attack_zero_payload"] == facts["attack_windows"] and facts["benign_zero_payload"] == 9)
+    rule = binary_metrics(data.is_attack[split.partition == "test"], zero[split.partition == "test"].astype(int))
+    c.add("data", "one-feature rule (payload <= 0) has test macro-F1 1.0", src, abs(rule["macro_f1"] - 1.0), 0)
+    return facts
+
+
+def check_classical(c: Checks) -> None:
+    table = pd.read_csv(RESULTS / "baseline_results.csv")
+    for modality in ("network", "radio", "multimodal"):
+        p = pd.read_csv(RESULTS / f"{modality}_test_predictions.csv")
+        row = table[(table.modality == modality) & table.selected].iloc[0]
+        m = binary_metrics(p.y_true, p.y_pred, p.p_attack)
+        c.add("classical", f"{modality}: test metrics of the selected model", "baseline_results.csv",
+              max(abs(m[k] - row[f"test_{k}"]) for k in m if f"test_{k}" in row), 1e-9)
+
+
+def check_deep_learning(c: Checks) -> None:
+    base = RESULTS / "deep_learning_comparison"
+    p = pd.read_csv(base / "test_predictions.csv")
+    table = pd.read_csv(base / "per_seed_metrics.csv").set_index(["architecture", "modality", "seed"])
+    worst, count = 0.0, 0
+    for key, g in p[p.partition == "test"].groupby(["architecture", "modality", "seed"]):
+        m = binary_metrics(g.y_true, g.y_pred, g.y_probability)
+        worst = max(worst, *(abs(v - table.loc[key, f"test_{k}"]) for k, v in m.items()))
+        count += 1
+    c.true("deep learning", "90 runs = 6 architectures x 3 inputs x 5 seeds", "test_predictions.csv", count == 90)
+    c.add("deep learning", "per-seed test metrics recomputed from predictions", "per_seed_metrics.csv", worst, 1e-6)
+
+
+def check_manipulation(c: Checks) -> None:
+    base = RESULTS / "inference_time_attacks_release"
+    d = pd.read_csv(base / "attack_results_per_seed.csv")
+    c.true("manipulation", "3,300 evaluations, 22 configurations, 5 conditions", "attack_results_per_seed.csv",
+           len(d) == 3300 and d.attack_id.nunique() == 22 and d.cond.nunique() == 5)
+    rec = d.tp / (d.tp + d.fn)
+    f1a = 2 * d.tp / (2 * d.tp + d.fp + d.fn)
+    f1b = (2 * d.tn / (2 * d.tn + d.fp + d.fn)).fillna(0)
+    c.add("manipulation", "macro-F1 recomputed from stored confusion counts", "attack_results_per_seed.csv", ((f1a + f1b) / 2 - d.macro_f1).abs().max(), 1e-6)
+    c.add("manipulation", "recall recomputed from stored confusion counts", "attack_results_per_seed.csv", (rec - d.recall).abs().max(), 1e-6)
+    rows = markdown_table_rows(base / "attack_report.md", 2)
+    mean = d.groupby(["architecture", "cond"]).macro_f1.mean()
+    worst = max(abs(value - float(rows[key][1])) for key, value in mean.items())
+    c.add("manipulation", "report section 4: attacked macro-F1 (30 rows)", "attack_report.md", worst, 5.1e-5)
+
+
+def check_fusion(c: Checks):
+    base = RESULTS / "trust_aware_fusion"
+    d = pd.read_csv(base / "trust_fusion_results_per_seed.csv")
+    clean = pd.read_csv(base / "clean_comparison_per_seed.csv")
+    rows = markdown_table_rows(base / "research_results.md", 2)
+    mean = d.groupby(["attack_target", "method"])[["macro_f1", "recall", "fpr", "esr"]].mean()
+    worst = max(max(abs(v.macro_f1 - float(rows[k][0])), abs(v.recall - float(rows[k][2])), abs(v.fpr - float(rows[k][3])), abs(v.esr - float(rows[k][4])))
+                for k, v in mean.iterrows())
+    c.add("fusion", "report section 2: all method x target means (15 rows)", "research_results.md", worst, 5.1e-5)
+    rows1 = markdown_table_rows(base / "research_results.md", 1)
+    cm = clean.groupby("method").macro_f1.mean()
+    c.add("fusion", "report section 1: clean macro-F1", "research_results.md", max(abs(cm[m] - float(rows1[(m,)][1])) for m in METHODS), 5.1e-5)
+    ab = pd.read_csv(base / "ablation_results.csv")
+    ab_mean = ab.groupby(["ablation", "attack_target"]).macro_f1.mean().unstack()
+    c.add("fusion", "report section 3: ablation macro-F1", "research_results.md",
+          max(abs(ab_mean.loc[a, t] - float(rows1[(a,)][i])) for a in ab_mean.index for i, t in enumerate(["clean", *TARGETS])), 5.1e-5)
+    other = pd.read_csv(RESULTS / "inference_time_attacks_release" / "attack_results_per_seed.csv")
+    a = other[other.modality == "multimodal"].set_index(["architecture", "seed", "attack_target", "attack_id"]).macro_f1.sort_index()
+    b = d[d.method == "early_fusion"].set_index(["architecture", "seed", "attack_target", "attack_id"]).macro_f1.sort_index()
+    if set(a.index) == set(b.index):
+        c.add("fusion", "early-fusion rows equal the independent notebook-06 records", "attack_results_per_seed.csv", (a - b.reindex(a.index)).abs().max(), 1e-6)
+    else:
+        c.true("fusion", "early-fusion rows share keys with the notebook-06 records", "attack_results_per_seed.csv", False)
+    cal = pd.read_csv(base / "validation_calibration_summary.csv")
+    c.true("fusion", "calibrated beta sits on its lower bound 0.35 in 30/30 runs", "validation_calibration_summary.csv", np.allclose(cal.beta_calibrated, 0.35))
+
+    s = pd.read_csv(base / "trust_fusion_scenario_results.csv")
+    acc = s.groupby(["attack_target", "scenario_id", "method"]).attacked_accuracy.mean().unstack()
+    runs = d.groupby(["attack_target", "architecture", "seed", "method"]).macro_f1.mean().unstack()
+    records = []
+    for target in TARGETS:
+        for baseline in ("early_fusion", "uniform_late_fusion"):
+            ds = acc.loc[target].trust_aware_fusion - acc.loc[target][baseline]
+            dr = runs.loc[target].trust_aware_fusion - runs.loc[target][baseline]
+            arch = dr.groupby("architecture").mean()
+            records.append({"target": target, "baseline": baseline, "mean_diff_macro_f1": dr.mean(),
+                            "runs_better": int((dr > 0).sum()), "runs": len(dr), "architectures_better": int((arch > 0).sum()),
+                            "mean_diff_macro_f1_without_cnn": arch.drop("cnn").mean(),
+                            "mean_diff_scenario_accuracy": ds.mean(), "scenarios_better": int((ds > 0).sum()),
+                            "scenarios": len(ds), "p_sign_flip": exact_sign_flip_p(ds)})
+    paired = pd.DataFrame(records)
+    paired["p_holm"] = holm(paired.p_sign_flip)
+    return mean, cm, paired
+
+
+def check_mamba(c: Checks) -> None:
+    base = ROOT / "reports" / "experiment_8"
+    fits = pd.read_csv(base / "per_fit_results.csv")
+    errors = pd.read_csv(base / "config_summary.csv")
+    c.true("mamba", "400 distinct fits: 8 architectures x 5 configurations x 2 seeds x 5 folds", "per_fit_results.csv",
+           len(fits) == 400 and not fits.duplicated(["arch", "config", "seed", "fold"]).any())
+    c.true("mamba", "71 of 400 fits reached the 100-epoch cap", "per_fit_results.csv", int((~fits.stopped_early.astype(bool)).sum()) == 71)
+    chosen = errors[errors.selected.astype(bool)]
+    c.true("mamba", "C0 selected for all eight architectures", "config_summary.csv", len(chosen) == 8 and (chosen.config == "C0").all())
+
+
+def run():
+    c = Checks()
+    facts = check_data(c)
+    check_classical(c)
+    check_deep_learning(c)
+    check_manipulation(c)
+    mean, clean, paired = check_fusion(c)
+    check_mamba(c)
+    return pd.DataFrame(c.rows), facts, mean, clean, paired
+
+
+def write(checks, facts, paired) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    checks.to_csv(OUT / "verification_checks.csv", index=False, lineterminator="\n")
+    paired.to_csv(OUT / "fusion_paired_comparison.csv", index=False, float_format="%.6f", lineterminator="\n")
+    lines = ["# Evidence verification", "", "Generated by `python tools/verify_results.py`. Historical artifacts are read, never written.", "",
+             "| Area | Claim | Compared with | Max abs. difference | Status |", "|---|---|---|---:|---|"]
+    lines += [f"| {r.area} | {r.claim} | `{r.source}` | {r.max_abs_difference:.2g} | {r.status} |" for r in checks.itertuples()]
+    lines += ["", "## Trust-aware fusion against its baselines (post-hoc re-analysis of stored records)", "",
+              "Positive = trust-aware fusion is better. Macro-F1 is averaged over 22 manipulations per run (6 architectures x 5 seeds = 30 runs). "
+              "The test uses the 7 test scenarios as units (accuracy averaged over architectures, seeds and manipulations); "
+              "its smallest attainable two-sided p-value is 0.0156, and Holm adjustment covers the six comparisons.", "",
+              "| Manipulated | Baseline | Macro-F1 diff. | Runs better | Archs better | Diff. without CNN | Scenarios better | p | p (Holm) |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    lines += [f"| {r.target} | {r.baseline} | {r.mean_diff_macro_f1:+.4f} | {r.runs_better}/{r.runs} | {r.architectures_better}/6 | "
+              f"{r.mean_diff_macro_f1_without_cnn:+.4f} | {r.scenarios_better}/{r.scenarios} | {r.p_sign_flip:.4f} | {r.p_holm:.4f} |" for r in paired.itertuples()]
+    lines += ["", "## Payload shortcut", "",
+              f"`tcp_payload_mean` is zero in {facts['attack_zero_payload']:,} of {facts['attack_windows']:,} attack windows and in "
+              f"{facts['benign_zero_payload']} of {facts['benign_windows']:,} benign windows.", ""]
+    (OUT / "VERIFICATION.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="do not write files; only set the exit code")
+    args = parser.parse_args()
+    checks, facts, _, _, paired = run()
+    if not args.check:
+        write(checks, facts, paired)
+    failed = checks[checks.status != "VERIFIED"]
+    print(f"{len(checks) - len(failed)}/{len(checks)} checks verified")
+    if len(failed):
+        print(failed.to_string(index=False))
+    return int(bool(len(failed)))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
