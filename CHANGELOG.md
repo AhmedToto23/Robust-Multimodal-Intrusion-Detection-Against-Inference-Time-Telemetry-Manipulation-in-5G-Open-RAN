@@ -6,6 +6,7 @@ Approved by the implementation owner. No model was trained, notebook 07 was not 
 
 - **R3** (open): `requirements-lock.txt` lists all packages of one Python 3.12 environment. `tools/check_notebooks.py`: the imports of all 14 notebooks work. Two bounded-attack test files remain skipped because their source files were never committed.
 - **R4** (awaiting an independent check): `tools/check_models.py`: 90 of 90 deep models are within 1e-6 with 1, 4 and 6 threads.
+- **R9** (open): the radio XGBoost file, saved on Linux, does not load directly on Windows. Its trees reproduce the stored predictions.
 - **D1** (open until the approved rerun): the code of notebook 07 uses the committed file names. Its saved outputs are unchanged.
 - **Paper** (needs all authors): reproduction difference given as 2.2e-7 and not 1.1e-7, because it depends on the number of threads.
 

@@ -23,7 +23,7 @@
 | Personal path in notebook 07 | FIXED at the branch tip; still in the public Git history |
 | Notebooks 08 to 10 | PARTIALLY VERIFIED: committed outputs read, not rerun |
 | Notebook 07 after pull request 7 | PARTIALLY VERIFIED: clean fusion scores reproduced, notebook not rerun |
-| Radio XGBoost model file | PARTIALLY VERIFIED: metrics recomputed from predictions, model not loaded (xgboost not installed) |
+| Radio XGBoost model file | PARTIALLY VERIFIED: its trees reproduce all stored predictions, but the file, saved on Linux, does not load directly on Windows (`docs/evidence/MODEL_REPRODUCTION.md`) |
 | Per-window manipulated predictions | UNRESOLVED: the 256 MB table is not in Git |
 | Physical realism of the manipulations | NOT APPLICABLE: not claimed |
 
