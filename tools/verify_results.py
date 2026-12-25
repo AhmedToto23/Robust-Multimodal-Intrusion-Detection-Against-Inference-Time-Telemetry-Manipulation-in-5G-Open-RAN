@@ -190,6 +190,31 @@ def check_fusion(c: Checks):
     return mean, cm, paired
 
 
+def check_fusion_v2(c: Checks) -> pd.DataFrame:
+    """Per-modality calibration variant (version 2) against version 1; returns the paired comparison."""
+    data = {v: (pd.read_csv(RESULTS / folder / "trust_fusion_results_per_seed.csv"), pd.read_csv(RESULTS / folder / "trust_fusion_scenario_results.csv"))
+            for v, folder in ((1, "trust_aware_fusion"), (2, "trust_aware_fusion_v2"))}
+    keys, counts = ["architecture", "seed", "attack_target", "attack_id", "method"], ["tn", "fp", "fn", "tp"]
+    d1, d2 = (data[v][0].set_index(keys).sort_index() for v in (1, 2))
+    same = d1.index.get_level_values("method") != "trust_aware_fusion"
+    c.true("fusion v2", "the four baseline methods have the same counts as in version 1", "trust_aware_fusion_v2/trust_fusion_results_per_seed.csv",
+           d1.index.equals(d2.index) and (d1.loc[same, counts] == d2.loc[same, counts]).all(axis=None))
+    macro = (2 * d2.tp / (2 * d2.tp + d2.fp + d2.fn) + 2 * d2.tn / (2 * d2.tn + d2.fp + d2.fn)) / 2
+    c.add("fusion v2", "macro-F1 recomputed from stored confusion counts", "trust_aware_fusion_v2/trust_fusion_results_per_seed.csv", (macro - d2.macro_f1).abs().max(), 1e-9)
+    trust = {v: d[d.method == "trust_aware_fusion"] for v, (d, _) in data.items()}
+    runs = {v: t.groupby(["attack_target", "architecture", "seed"]).macro_f1.mean() for v, t in trust.items()}
+    scenarios = {v: s[s.method == "trust_aware_fusion"].groupby(["attack_target", "scenario_id"]).attacked_accuracy.mean() for v, (_, s) in data.items()}
+    records = []
+    for target in TARGETS:
+        dr, ds = runs[2][target] - runs[1][target], scenarios[2][target] - scenarios[1][target]
+        records.append({"target": target, "v1_macro_f1": runs[1][target].mean(), "v2_macro_f1": runs[2][target].mean(),
+                        "v1_abstain": trust[1][trust[1].attack_target == target].abstain_rate.mean(), "v2_abstain": trust[2][trust[2].attack_target == target].abstain_rate.mean(),
+                        "runs_better": int((dr > 0).sum()), "runs": len(dr), "scenarios_better": int((ds > 1e-12).sum()), "scenarios": len(ds), "p_sign_flip": exact_sign_flip_p(ds)})
+    table = pd.DataFrame(records)
+    table["p_holm"] = holm(table.p_sign_flip)
+    return table
+
+
 def check_mamba(c: Checks) -> None:
     base = ROOT / "reports" / "experiment_8"
     fits = pd.read_csv(base / "per_fit_results.csv")
@@ -224,12 +249,13 @@ def run():
     check_deep_learning(c)
     check_manipulation(c)
     mean, clean, paired = check_fusion(c)
+    v2 = check_fusion_v2(c)
     check_mamba(c)
     check_payload_ablation(c)
-    return pd.DataFrame(c.rows), facts, mean, clean, paired
+    return pd.DataFrame(c.rows), facts, mean, clean, paired, v2
 
 
-def write(checks, facts, paired) -> None:
+def write(checks, facts, paired, v2) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     checks.to_csv(OUT / "verification_checks.csv", index=False, lineterminator="\n")
     paired.to_csv(OUT / "fusion_paired_comparison.csv", index=False, float_format="%.6f", lineterminator="\n")
@@ -244,6 +270,13 @@ def write(checks, facts, paired) -> None:
               "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     lines += [f"| {r.target} | {r.baseline} | {r.mean_diff_macro_f1:+.4f} | {r.runs_better}/{r.runs} | {r.architectures_better}/6 | "
               f"{r.mean_diff_macro_f1_without_cnn:+.4f} | {r.scenarios_better}/{r.scenarios} | {r.p_sign_flip:.4f} | {r.p_holm:.4f} |" for r in paired.itertuples()]
+    v2.to_csv(OUT / "fusion_v2_comparison.csv", index=False, float_format="%.6f", lineterminator="\n")
+    lines += ["", "## Version 2 of trust-aware fusion against version 1 (post-hoc)", "",
+              "Version 1 is the main method. Same test as above; Holm adjustment covers these three comparisons.", "",
+              "| Manipulated | Macro-F1 v1 | Macro-F1 v2 | Abstention v1 | Abstention v2 | Runs v2 better | Scenarios v2 better | p | p (Holm) |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines += [f"| {r.target} | {r.v1_macro_f1:.4f} | {r.v2_macro_f1:.4f} | {r.v1_abstain:.1%} | {r.v2_abstain:.1%} | {r.runs_better}/{r.runs} | "
+              f"{r.scenarios_better}/{r.scenarios} | {r.p_sign_flip:.4f} | {r.p_holm:.4f} |" for r in v2.itertuples()]
     lines += ["", "## Payload shortcut", "",
               f"`tcp_payload_mean` is zero in {facts['attack_zero_payload']:,} of {facts['attack_windows']:,} attack windows and in "
               f"{facts['benign_zero_payload']} of {facts['benign_windows']:,} benign windows.", ""]
@@ -254,9 +287,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="do not write files; only set the exit code")
     args = parser.parse_args()
-    checks, facts, _, _, paired = run()
+    checks, facts, _, _, paired, v2 = run()
     if not args.check:
-        write(checks, facts, paired)
+        write(checks, facts, paired, v2)
     failed = checks[checks.status != "VERIFIED"]
     print(f"{len(checks) - len(failed)}/{len(checks)} checks verified")
     if len(failed):

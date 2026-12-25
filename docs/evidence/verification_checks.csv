@@ -20,6 +20,8 @@ fusion,report section 1: clean macro-F1,research_results.md,4.2525130274029266e-
 fusion,report section 3: ablation macro-F1,research_results.md,4.825785564133156e-05,5.1e-05,VERIFIED
 fusion,early-fusion rows equal the independent notebook-06 records,attack_results_per_seed.csv,0.0,1e-06,VERIFIED
 fusion,calibrated beta sits on its lower bound 0.35 in 30/30 runs,validation_calibration_summary.csv,0.0,0.0,VERIFIED
+fusion v2,the four baseline methods have the same counts as in version 1,trust_aware_fusion_v2/trust_fusion_results_per_seed.csv,0.0,0.0,VERIFIED
+fusion v2,macro-F1 recomputed from stored confusion counts,trust_aware_fusion_v2/trust_fusion_results_per_seed.csv,0.0,1e-09,VERIFIED
 mamba,400 distinct fits: 8 architectures x 5 configurations x 2 seeds x 5 folds,per_fit_results.csv,0.0,0.0,VERIFIED
 mamba,71 of 400 fits reached the 100-epoch cap,per_fit_results.csv,0.0,0.0,VERIFIED
 mamba,C0 selected for all eight architectures,config_summary.csv,0.0,0.0,VERIFIED

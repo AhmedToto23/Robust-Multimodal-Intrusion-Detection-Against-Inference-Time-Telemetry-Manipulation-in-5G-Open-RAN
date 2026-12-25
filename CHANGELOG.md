@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25: version 2 of trust-aware fusion added as an ablation
+
+- `Results/trust_aware_fusion_v2/`: records and code of version 2, copied unchanged from commit `95629fd` (branch `hopes-and-prayers`, by Hesham Kamh). Version 1 stays the main method and its files are untouched.
+- Paper, methodology and experiment status: short comparison of the two versions. `tools/verify_results.py` has two more checks and a comparison table.
+- No manipulation was run and no model was trained.
+
 ## 2026-12-25: completion branch `research-completion`
 
 No manipulation was run and no historical result file was changed. The only new training is the approved experiment P1.

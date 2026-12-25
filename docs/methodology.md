@@ -117,6 +117,19 @@ The disagreement gate gives no measurable benefit. There is no separate ablation
 
 Sensitivity sweeps over β and τ_unc use one seed per architecture **on the test set**. They are descriptive only and must not be used to choose values.
 
+### Version 2: per-modality calibration (comparison only)
+
+Version 1, described above, is the main method. Version 2 is a later variant by Hesham Kamh from the branch `hopes-and-prayers`. It calibrates one β per modality, applies the disagreement term only to the more anomalous modality, and lowers τ_unc.
+
+| Manipulated | Version 1 | Version 2 | Scenarios where version 2 is better |
+|---|---|---|---|
+| None | 0.9961 | 0.9964 | - |
+| Network | 0.9940 | 0.9944 | 4 of 7 |
+| Radio | 0.9829 | 0.9724 | 4 of 7 |
+| Both | 0.9075 | 0.8772 | 0 of 7 |
+
+It was designed after the test results of version 1 were known, so the comparison is exploratory. The new disagreement term gives the same fused score as the old one; the drop comes from the per-modality β. Records: [`Results/trust_aware_fusion_v2/`](../Results/trust_aware_fusion_v2/README.md).
+
 ## 8. Metrics
 
 Accuracy, precision, recall, F1, macro-F1, ROC-AUC, PR-AUC, false-positive and false-negative rate, change from clean, abstention rate and selective macro-F1. Also:

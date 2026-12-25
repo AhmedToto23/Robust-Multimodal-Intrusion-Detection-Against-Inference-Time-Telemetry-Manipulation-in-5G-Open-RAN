@@ -9,6 +9,7 @@
 | Inference-time manipulation, 3,300 evaluations | Complete, V from stored confusion counts. The per-window table (256 MB) is not in Git. | `Results/inference_time_attacks_release/`, `Results/attack_audit/` |
 | Individual and simultaneous manipulation | Complete, V (same records) | as above |
 | Trust-aware fusion, ablations | Complete, V | `Results/trust_aware_fusion/` |
+| Trust-aware fusion, version 2 (per-modality calibration) | Complete, V; reported as an ablation, not as the main method | `Results/trust_aware_fusion_v2/` |
 | Confounding and unseen-group diagnostics | Complete; committed outputs, not rerun | `Results/diagnostics/`, `Results/temporal_diagnostics/` |
 | Fusion under unseen attack groups | Complete; committed outputs, not rerun | `Results/trust_fusion_shift/` |
 | Payload-feature ablation (P1), 252 fits | Complete, V; classical models on intact data only | `Results/payload_ablation_v1/` |

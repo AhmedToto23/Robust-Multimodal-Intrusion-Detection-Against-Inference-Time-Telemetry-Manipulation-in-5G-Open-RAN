@@ -17,6 +17,7 @@
 | 90 deep checkpoints reproduce their clean predictions | VERIFIED |
 | Manipulation and fusion results, from stored per-seed counts | VERIFIED |
 | Payload ablation P1: run counts, scenario totals and control runs | VERIFIED |
+| Trust-aware fusion version 2 (ablation), from stored per-seed counts | VERIFIED |
 | Mamba Experiment 8 run counts and selected configurations | VERIFIED |
 | Recorded checksums; bounded-framework tests; requirements; title and README | FIXED AND VERIFIED |
 | Personal path in notebook 07 | FIXED at the branch tip; still in the public Git history |
@@ -32,7 +33,7 @@
 
 **6. What remains unresolved?** The effect of the payload shortcut on the deep models and the fusion results; date confounding; one benign test scenario; missing files ([KNOWN_GAPS.md](../KNOWN_GAPS.md)); a licence for the team's code; author list and venue.
 
-**7. What can be claimed?** On this dataset, early fusion loses performance under synthetic manipulation. Trust-aware late fusion is better than early and uniform fusion under network manipulation in 7 of 7 test scenarios, mainly because it falls back to the intact radio model. It is not shown to help under radio manipulation or when both streams are manipulated. No scenario-level comparison is significant after Holm correction (smallest adjusted p = 0.094).
+**7. What can be claimed?** On this dataset, early fusion loses performance under synthetic manipulation. Trust-aware late fusion is better than early and uniform fusion under network manipulation in 7 of 7 test scenarios, mainly because it falls back to the intact radio model. It is not shown to help under radio manipulation or when both streams are manipulated. No scenario-level comparison with the baselines is significant after Holm correction (smallest adjusted p = 0.094).
 
 **8. What are the limitations?** One testbed, one split, seven test scenarios, a payload shortcut, date confounding, synthetic non-adaptive manipulation and no learned fusion baseline.
 

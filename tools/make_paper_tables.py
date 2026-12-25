@@ -94,6 +94,16 @@ def payload():
           "\nProtocol & Input & With & Without & With & Without & With & Without", rows)
 
 
+def variant():
+    c = [pd.read_csv(R / folder / "clean_comparison_per_seed.csv").query("method == 'trust_aware_fusion'") for folder in ("trust_aware_fusion", "trust_aware_fusion_v2")]
+    v = pd.read_csv(ROOT / "docs/evidence/fusion_v2_comparison.csv").itertuples()
+    rows = [["None"] + [f(d.macro_f1.mean(), 4) for d in c] + [f"{100 * d.abstain_rate.mean():.1f}" for d in c] + ["--", "--"]]
+    rows += [[r.target.capitalize(), f(r.v1_macro_f1, 4), f(r.v2_macro_f1, 4), f"{100 * r.v1_abstain:.1f}", f"{100 * r.v2_abstain:.1f}",
+              f"{r.scenarios_better}/{r.scenarios}", f(r.p_holm)] for r in v]
+    write("variant", "lcccccc", r"& \multicolumn{2}{c}{Macro-F1} & \multicolumn{2}{c}{Abstention (\%)} & Scenarios & \\"
+          "\nManipulated & Main & Variant & Main & Variant & better & $p_\\mathrm{Holm}$", rows)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     clean()
@@ -102,3 +112,4 @@ if __name__ == "__main__":
     by_type()
     holdouts()
     payload()
+    variant()
