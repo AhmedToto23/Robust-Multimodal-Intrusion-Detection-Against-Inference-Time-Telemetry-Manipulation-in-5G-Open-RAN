@@ -26,7 +26,7 @@ Collected from the reports in this repository and the readiness review of the pa
 |---|---|---|---|---|---|
 | B1 | `paper/main.tex` line 10; `CITATION.cff` | Authors, order, affiliations, contributions, funding | None | Yes | Team and supervisor |
 | B2 | whole paper | Target venue, and with it length, template and anonymity rules | None | Yes | Supervisor |
-| B3 | `paper/` | PDF never compiled; layout unchecked | None | Yes | Whoever prepares the submission |
+| B3 | `paper/` | Final PDF. Only a labelled trial build in the generic IEEE layout exists (2026-12-25); no venue is chosen, so no venue rule was checked | None | Yes | Whoever prepares the submission |
 | B4 | `paper/main.tex`, Acknowledgment | Statement on AI use is a draft | Integrity | Yes | All authors |
 | B5 | `paper/main.tex`, Introduction | Four research questions not compared with the proposal, which is not in the repository | Medium | Yes | Supervisor |
 | B6 | repository root | No licence for the team's code | None | Only if the venue asks | All code authors |

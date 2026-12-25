@@ -1,6 +1,7 @@
 \documentclass[journal]{IEEEtran}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,graphicx,cite,url}
+\usepackage{amsmath,amssymb,booktabs,graphicx,cite}
+\usepackage[hyphens]{url}
 \graphicspath{{figures/}}
 
 \begin{document}
@@ -177,6 +178,7 @@ We report macro-F1, false-positive rate (FPR) and evasion success rate (ESR), th
 \caption{Test macro-F1 on intact telemetry. Deep models: mean $\pm$ standard deviation over five seeds.}
 \label{tab:clean}
 \centering
+\setlength{\tabcolsep}{5pt}
 \input{tables/clean}
 \end{table}
 
