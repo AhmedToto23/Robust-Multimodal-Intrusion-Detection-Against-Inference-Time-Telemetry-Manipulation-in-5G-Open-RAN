@@ -415,6 +415,14 @@ def _status(checks: Mapping[str, bool], errors: Sequence[str], metadata: Optiona
     )
 
 
+# Documented missing cells: two DDOSICMP2 windows have no PUSCH SNR reading. The frozen pipeline
+# imputes them with training medians (Results/baseline_report.md, section 2), so exactly these
+# counts are expected; any other missing value is still an error.
+KNOWN_MISSING_COUNTS = {
+    ("multimodal", f"puschSnr_{statistic}"): 2 for statistic in ("mean", "std", "min", "max")
+}
+
+
 def _numeric_column_errors(dataset_name: str, frame: pd.DataFrame, columns: Sequence[str]) -> list[str]:
     errors: list[str] = []
     for column in dict.fromkeys(str(value) for value in columns):
@@ -428,7 +436,7 @@ def _numeric_column_errors(dataset_name: str, frame: pd.DataFrame, columns: Sequ
             errors.append(f"{dataset_name}.{column} contains a malformed numeric value: {exc}")
             continue
         missing_count = int(np.isnan(values).sum())
-        if missing_count:
+        if missing_count != KNOWN_MISSING_COUNTS.get((dataset_name, column), 0):
             errors.append(f"{dataset_name}.{column} contains {missing_count} unexpected missing value(s)")
         infinite_count = int(np.isinf(values).sum())
         if infinite_count:

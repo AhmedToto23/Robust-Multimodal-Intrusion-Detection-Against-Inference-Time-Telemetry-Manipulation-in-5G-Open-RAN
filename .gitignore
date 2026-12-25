@@ -23,3 +23,6 @@ env/
 .coverage
 /Results/inference_time_attacks/attack_predictions.csv
 /Results/inference_time_attacks_release/attack_predictions.csv
+
+# created by tests
+/Results/bounded_attack_experiments/pilot_results/

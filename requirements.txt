@@ -1,1 +1,14 @@
-portalocker>=4.4,<5
+# Runtime for notebooks 04-10, trust_fusion.py, tools/ and tests/.
+# Python 3.12 or newer. Exact versions used for the last verification: requirements-lock.txt
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.9,<1.10   # the saved classical pipelines were pickled with 1.9.1
+xgboost>=3.4,<4           # needed for Results/Models/radio_model.pkl and notebook 04
+torch>=2.5
+matplotlib>=3.9
+joblib>=1.4
+PyYAML>=6.0               # trust_config.yaml
+jupyter
+nbconvert
+pytest>=8

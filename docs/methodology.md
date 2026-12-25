@@ -1,6 +1,6 @@
 # Methodology: Trust-Aware Multimodal Fusion
 
-This document describes what is implemented in `trust_fusion.py` and `07_trust_aware_fusion.ipynb`, and reports numbers from the CSV files in `Results/trust_aware_fusion/`. It can be moved to the repository root as `methodology.md` if the team prefers.
+This document describes what is implemented in `trust_fusion.py` and `07_trust_aware_fusion.ipynb`, and reports numbers from the CSV files in `Results/trust_aware_fusion/`.
 
 **Notebook name.** The work specification calls the defence notebook `06_trust_aware_fusion.ipynb`. In the repository it is `07_trust_aware_fusion.ipynb`, because `06` is the attack notebook. Some text inside notebook 07 still uses the old name.
 

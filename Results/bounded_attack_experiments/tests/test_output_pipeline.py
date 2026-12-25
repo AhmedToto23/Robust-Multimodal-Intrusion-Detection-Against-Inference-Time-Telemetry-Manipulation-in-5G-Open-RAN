@@ -27,6 +27,7 @@ def blank_row(schema_name, **overrides):
 
 class PilotOutputPipelineTests(unittest.TestCase):
     def setUp(self):
+        PILOT_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         self.output_dir = Path(tempfile.mkdtemp(prefix="test_pilot_", dir=PILOT_RESULTS_DIR))
         self.pipeline = PilotOutputPipeline(self.output_dir)
 

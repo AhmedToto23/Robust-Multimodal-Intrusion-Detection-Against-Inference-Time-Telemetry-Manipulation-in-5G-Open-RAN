@@ -1,6 +1,6 @@
 """Draw architecture.png: the trust-aware fusion flow of trust_fusion.py + 07_trust_aware_fusion.ipynb.
 
-Run from the repository root:  python generate_architecture.py
+Run from the repository root:  python tools/generate_architecture.py
 """
 import matplotlib
 
@@ -67,5 +67,5 @@ arrow(6.72, 1.6, 7.68, 1.6)
 ax.text(6.5, 0.55, "Fitted on clean training data: reference statistics.   "
         "Calibrated on clean validation data: β and τ_unc (limited to set ranges).",
         ha="center", fontsize=10, style="italic")
-fig.savefig("architecture.png", dpi=160, bbox_inches="tight", facecolor="white")
-print("wrote architecture.png")
+fig.savefig("docs/figures/architecture.png", dpi=160, bbox_inches="tight", facecolor="white")
+print("wrote docs/figures/architecture.png")
